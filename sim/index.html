@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Open Mangal — 3D simulator</title>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css?v=risk1">
+</head>
+<body>
+<div id="view"></div>
+<div id="labels"></div>
+
+<header id="bar">
+  <div class="brand"><b>Open Mangal</b><span>3D simulator</span></div>
+  <div class="sp"></div>
+  <button id="onlineBtn" title="Who else is looking"></button>
+  <button id="specChip" title="Size and weight"></button>
+  <button id="costChip" title="Build cost"></button>
+</header>
+
+<!-- everything that floats over the 3D lives in the stage: the free area left of the panel (above the sheet on phones) -->
+<div id="stage">
+  <div id="followBar"></div>
+  <div id="alarm" role="alert" aria-live="assertive"></div>
+
+  <!-- the camera frames whatever the machine is doing (the director in main.js): one tap on the 3D view, not in a menu -->
+  <div id="dirIns" aria-label="Other things happening now"><div id="heatCard" hidden aria-live="off"></div></div>
+  <button id="foodCam" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="8" width="11" height="9" rx="2"/><path d="m13.5 11.5 4-2.5v7l-4-2.5"/><path d="M19.5 7.5 22 5m-2.5 11.5L22 19M20.5 12H23" /></svg><span>Follow action</span><em>On</em></button>
+  <button id="railBtn" title="What to show: X-ray, part names, temperatures, camera" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span>View</span></button>
+  <div id="rail" role="toolbar" aria-label="What to show">
+    <button id="xray" title="See through the casing"><svg viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9" stroke-dasharray="2 2.2"/></svg><span>X-ray</span></button>
+    <button id="explode" title="Pull the parts apart"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M3 3l4 4M21 3l-4 4M3 21l4-4M21 21l-4-4M3 3h3M3 3v3M21 3h-3M21 3v3M3 21h3M3 21v-3M21 21h-3M21 21v-3"/></svg><span>Explode</span></button>
+    <button id="namesBtn" class="on" title="Show what each part is called"><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 7z"/><circle cx="7.5" cy="8.5" r="1.4"/></svg><span>Names</span></button>
+    <button id="labelsBtn" class="on" title="Temperature tags over grills and skewers"><svg viewBox="0 0 24 24"><path d="M10 14.5V5a2 2 0 1 1 4 0v9.5a4 4 0 1 1-4 0z"/><path d="M12 11v6"/></svg><span>Temps</span></button>
+    <button id="heatBtn" title="Heat and air: every airflow coloured by temperature, hot and cold zones, the heat budget"><svg viewBox="0 0 24 24"><path d="M3 8c2.2-2 3.8-2 6 0s3.8 2 6 0 3.8-2 6 0"/><path d="M3 13c2.2-2 3.8-2 6 0s3.8 2 6 0 3.8-2 6 0"/><path d="M3 18c2.2-2 3.8-2 6 0s3.8 2 6 0 3.8-2 6 0"/></svg><span>Heat &amp; air</span></button>
+    <button id="camBtn" title="Camera"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="m16 11 5-3v8l-5-3z"/></svg><span>Camera</span></button>
+    <div id="camPop" role="menu">
+      <div class="cp-h">Look at</div>
+      <div id="camList"></div>
+      <button id="autoCamBtn" class="sw"><i></i><span>Camera follows the action</span></button>
+    </div>
+    <select id="cam" aria-label="Camera view" hidden aria-hidden="true">
+      <option value="all">Whole line</option>
+      <option value="grill">Grill module</option>
+      <option value="coal">Fuel and ash drawers</option>
+      <option value="fridge">Fridge</option>
+      <option value="robot">Robot</option>
+      <option value="pass">Pass and output port</option>
+      <option value="post">Toppings</option>
+      <option value="control">Control and water</option>
+    </select>
+  </div>
+
+  <div id="lower">
+  <div id="stepNote"></div>
+  <div id="log" class="min"><div class="lgh"><b>What happened</b><button id="logX">Close</button></div><div id="logList"></div></div>
+
+  <div id="dock">
+    <div class="tp">
+      <button id="play" class="on" title="Pause the simulation" aria-label="Pause"></button>
+      <div id="speeds" role="radiogroup" aria-label="Simulation speed"></div>
+      <select id="speed" aria-label="Speed" hidden aria-hidden="true">
+        <option value="1">1×</option><option value="5">5×</option>
+        <option value="10" selected>10×</option><option value="30">30×</option><option value="60">60×</option>
+      </select>
+      <span id="clock" title="Time since the line started">0:00</span>
+    </div>
+    <button id="lamp" title="The signal tower on the hood"><i></i><span>Running</span></button>
+    <button id="logBtn" title="Everything that happened" aria-label="Show everything that happened"><svg viewBox="0 0 24 24"><path d="M8 6.5h12M8 12h12M8 17.5h12"/><path d="M4 6.5h.01M4 12h.01M4 17.5h.01" stroke-width="2.4"/></svg><span>Log</span></button>
+    <button id="logHead" title="Show / hide everything that happened"><span id="logLast">Nothing has happened yet</span><span id="logN"></span></button>
+    <button id="soundBtn" title=""><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="m16 9 6 6m0-6-6 6"/></svg></button>
+    <button id="tourNextD" title="Go on to the next step of the run">Next</button>
+    <button id="tourBtn" class="tour">Run full process</button>
+  </div>
+  </div>
+</div>
+
+<div id="onlinePop"></div>
+
+<aside id="panel" data-mode="run">
+  <div class="grab" aria-hidden="true"></div>
+  <header class="phd">
+    <nav id="modes">
+      <button data-mode="run" class="on">Run</button>
+      <button data-mode="parts">Parts</button>
+      <button data-mode="build">Build</button>
+      <button data-mode="recipes">Recipes</button>
+    </nav>
+    <button id="tallBtn" title="Make the panel taller" aria-label="Make the panel taller"><svg viewBox="0 0 24 24"><path d="m7 11 5-5 5 5M7 18l5-5 5 5"/></svg></button>
+    <button id="collapse" title="Hide the panel" aria-label="Hide the panel"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+  </header>
+  <!-- what is selected in the 3D: stays here in every mode, so tapping a part never takes the controls away -->
+  <div id="sel" aria-live="polite"></div>
+  <nav id="tabs">
+    <button data-tab="try" data-m="run" class="on">Try it</button>
+    <button data-tab="order" data-m="run">Orders</button>
+    <button data-tab="status" data-m="run">Machine</button>
+    <button data-tab="versions" data-m="build">Line</button>
+    <button data-tab="bom" data-m="build">Cost</button>
+  </nav>
+  <section id="tab-try" class="tab on"></section>
+  <section id="tab-info" class="tab"></section>
+  <section id="tab-bom" class="tab"></section>
+  <section id="tab-order" class="tab"></section>
+  <section id="tab-status" class="tab"></section>
+  <section id="tab-profiles" class="tab"></section>
+  <section id="tab-versions" class="tab">
+    <h2>Your line</h2>
+    <p class="lead">What this line is made of. Every change rebuilds the 3D and the cost.</p>
+    <div id="lineCfg">
+      <label class="fld"><span>Grills</span><select id="size" title="Line size">
+        <option value="2">2 grills · 8 skewers</option>
+        <option value="4" selected>4 grills · 16 skewers</option>
+        <option value="8">8 grills · 32 skewers</option>
+      </select></label>
+      <label class="fld"><span>Fridges</span><select id="fridges" title="Fridge modules">
+        <option value="1">1 fridge</option>
+        <option value="2" selected>2 fridges</option>
+        <option value="3">3 fridges</option>
+        <option value="4">4 fridges</option>
+      </select></label>
+      <label class="fld"><span>Add-on</span><select id="addon" title="Modules bolted to the pass's output port">
+        <option value="1">Toppings module</option>
+        <option value="0">None</option>
+      </select></label>
+      <label class="fld"><span>Open flame</span><select id="flameG" title="Grills with the wood-pellet flame kit (the ones next to the pass)">
+        <option value="0">No flame grill</option>
+        <option value="1">1 flame grill</option>
+        <option value="2">2 flame grills</option>
+        <option value="all">Every grill</option>
+      </select></label>
+    </div>
+    <div id="verBody"></div>
+  </section>
+</aside>
+
+<div id="alarmEdge"></div>
+<div id="tip"></div>
+<div id="loading"><div><b>Open Mangal</b><span>Building the line…</span></div></div>
+
+<!-- shown once, on the first visit in this browser, and never again after it is closed -->
+<dialog id="risk" aria-labelledby="riskH">
+  <h2 id="riskH">This is a design, not a tested machine</h2>
+  <p>Nobody has built Open Mangal yet. The 3D shows how the design should behave, and its heat figures are estimates.</p>
+  <p>You are free to use, change, build or sell it, <b>at your own risk</b>. It burns charcoal, so a real one needs fire, gas and food safety checks by qualified people.</p>
+  <p>We have not checked whether any part of it is covered by someone else's patent.</p>
+  <form method="dialog"><button class="primary" autofocus>I understand</button></form>
+</dialog>
+<script>
+(() => {
+  const KEY = 'riskSeen', d = document.getElementById('risk');
+  try { if (localStorage.getItem(KEY)) return; } catch {}
+  d.addEventListener('close', () => { try { localStorage.setItem(KEY, '1'); } catch {} });
+  d.showModal();
+})();
+</script>
+<script type="module" src="main.js?v=tank4"></script>
+</body>
+</html>

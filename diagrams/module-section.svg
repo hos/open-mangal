@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+    <marker id="arb" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b6cb0"/></marker>
+    <linearGradient id="coal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a1a"/><stop offset="1" stop-color="#7a1f00"/></linearGradient>
+    <pattern id="ash" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#d9d6cf"/><circle cx="2" cy="2" r="1" fill="#9a958b"/><circle cx="6" cy="5" r="1" fill="#9a958b"/></pattern>
+  </defs>
+  <rect width="1600" height="1000" fill="#fbfaf6"/>
+  <text x="40" y="52" font-size="30" font-weight="bold" fill="#222">Grill module — side section</text>
+  <text x="40" y="84" font-size="19" fill="#555">Front (operator side) on the left, rear on the right. One of four skewer slots shown. Not to scale.</text>
+
+  <!-- hood + camera -->
+  <path d="M300,120 L1060,120 L1010,175 L350,175 z" fill="#e8e6e0" stroke="#555" stroke-width="2"/>
+  <text x="680" y="152" font-size="17" text-anchor="middle" fill="#444">hood → exhaust fan, grease filter</text>
+  <rect x="650" y="178" width="60" height="26" rx="4" fill="#2d3748"/>
+  <path d="M660,204 L587,385 M700,204 L784,385" stroke="#2d3748" stroke-dasharray="6,6" stroke-width="1.5"/>
+  <text x="725" y="198" font-size="16" fill="#2d3748">thermal + colour camera (air-purged window)</text>
+
+  <!-- gantry fork parked -->
+  <rect x="300" y="232" width="690" height="14" fill="#a0aec0" stroke="#4a5568"/>
+  <path d="M330,246 L330,276 L350,276" fill="none" stroke="#4a5568" stroke-width="5"/>
+  <path d="M960,246 L960,276 L940,276" fill="none" stroke="#4a5568" stroke-width="5"/>
+  <text x="1050" y="226" font-size="16" fill="#4a5568">robot fork: 2 hooks lift skewer by bare ends</text>
+
+  <!-- front cool bay -->
+  <rect x="60" y="300" width="170" height="430" fill="#edf2f7" stroke="#4a5568" stroke-width="2"/>
+  <text x="145" y="325" font-size="16" text-anchor="middle" fill="#2d3748" font-weight="bold">COOL BAY</text>
+  <text x="145" y="345" font-size="14" text-anchor="middle" fill="#2d3748">filtered air fan</text>
+  <!-- linear rail + lift motor -->
+  <rect x="96" y="360" width="10" height="330" fill="#718096"/>
+  <rect x="86" y="690" width="40" height="34" fill="#2d3748"/>
+  <text x="140" y="712" font-size="13" fill="#2d3748">lift stepper</text>
+  <line x1="111" y1="380" x2="111" y2="690" stroke="#2d3748" stroke-width="3" stroke-dasharray="3,3"/>
+  <!-- rotation motor on carriage -->
+  <rect x="120" y="392" width="56" height="44" fill="#2d3748"/>
+  <text x="152" y="458" font-size="13" text-anchor="middle" fill="#2d3748">rotation</text>
+  <text x="152" y="474" font-size="13" text-anchor="middle" fill="#2d3748">stepper 1:27</text>
+  <!-- heat shield -->
+  <rect x="226" y="300" width="10" height="430" fill="#cbd5e0" stroke="#4a5568"/>
+
+  <!-- firebox -->
+  <path d="M236,300 L236,770 L1010,770 L1010,300" fill="none" stroke="#333" stroke-width="5"/>
+  <path d="M246,300 L246,760 L1000,760 L1000,300" fill="none" stroke="#999" stroke-width="2" stroke-dasharray="8,5"/>
+
+  <!-- lift carriage U-frame -->
+  <path d="M176,414 L250,414 M250,404 L250,424" stroke="#4a5568" stroke-width="4"/>
+  <path d="M250,414 L250,470 L975,470 L975,414" fill="none" stroke="#4a5568" stroke-width="3" stroke-dasharray="10,6"/>
+  <text x="420" y="492" font-size="15" fill="#4a5568">stainless U-carriage — moves up/down with the skewer</text>
+
+  <!-- skewer -->
+  <line x1="150" y1="414" x2="985" y2="414" stroke="#555" stroke-width="5"/>
+  <circle cx="250" cy="414" r="22" fill="none" stroke="#c05621" stroke-width="4"/>
+  <rect x="242" y="390" width="16" height="16" fill="#fbfaf6" stroke="#c05621" stroke-width="2"/>
+  <path d="M962,430 L975,412 L988,430" fill="none" stroke="#c05621" stroke-width="4"/>
+  <g fill="#9b2c2c" stroke="#5a1a1a">
+    <rect x="360" y="392" width="56" height="44" rx="14"/><rect x="424" y="390" width="56" height="48" rx="14"/>
+    <rect x="488" y="392" width="56" height="44" rx="14"/><rect x="552" y="390" width="56" height="48" rx="14"/>
+    <rect x="616" y="392" width="56" height="44" rx="14"/><rect x="680" y="390" width="56" height="48" rx="14"/>
+  </g>
+  <text x="118" y="382" font-size="12" fill="#555">handle + DataMatrix</text>
+  <text x="270" y="366" font-size="14" fill="#c05621">notched drive wheel</text>
+  <text x="900" y="388" font-size="14" fill="#c05621">rear V-notch</text>
+
+  <!-- heat flux gauge -->
+  <rect x="760" y="408" width="34" height="8" fill="#111"/>
+  <line x1="777" y1="416" x2="777" y2="520" stroke="#111" stroke-width="1.5"/>
+  <text x="770" y="535" font-size="14" fill="#111" text-anchor="end">heat-flux disc at meat level</text>
+
+  <!-- cooking bed -->
+  <rect x="260" y="612" width="520" height="38" fill="url(#coal)"/>
+  <g fill="#555"><polygon points="270,660 282,650 294,660"/><polygon points="310,660 322,650 334,660"/><polygon points="350,660 362,650 374,660"/><polygon points="390,660 402,650 414,660"/><polygon points="430,660 442,650 454,660"/><polygon points="470,660 482,650 494,660"/><polygon points="510,660 522,650 534,660"/><polygon points="550,660 562,650 574,660"/><polygon points="590,660 602,650 614,660"/><polygon points="630,660 642,650 654,660"/><polygon points="670,660 682,650 694,660"/><polygon points="710,660 722,650 734,660"/><polygon points="750,660 762,650 774,660"/></g>
+  <text x="340" y="604" font-size="16" fill="#7a1f00" font-weight="bold">COOKING BED — even ~5 cm embers</text>
+  <text x="264" y="682" font-size="14" fill="#333">shaker grate (triangular bars rocked by actuator)</text>
+  <circle cx="420" cy="632" r="5" fill="#ffd700" stroke="#333"/><circle cx="640" cy="632" r="5" fill="#ffd700" stroke="#333"/>
+  <text x="430" y="572" font-size="13" fill="#333">● thermocouples</text>
+
+  <!-- flare / mist -->
+  <path d="M995,476 L930,600" stroke="#2b6cb0" stroke-width="2" stroke-dasharray="4,4" marker-end="url(#arb)"/>
+  <rect x="992" y="460" width="22" height="18" fill="#2b6cb0"/>
+  <text x="965" y="452" font-size="14" fill="#2b6cb0" text-anchor="end">water-mist nozzle (flare-ups)</text>
+
+  <!-- baffle + pre-burn chamber -->
+  <rect x="784" y="540" width="10" height="120" fill="#555"/>
+  <rect x="800" y="600" width="190" height="50" fill="#5a4a42"/>
+  <rect x="800" y="600" width="80" height="50" fill="url(#coal)"/>
+  <text x="845" y="590" font-size="15" text-anchor="middle" fill="#333" font-weight="bold">PRE-BURN</text>
+  <text x="895" y="540" font-size="13" text-anchor="middle" fill="#333">fresh fuel lights here and</text>
+  <text x="895" y="558" font-size="13" text-anchor="middle" fill="#333">burns down to white coals</text>
+  <rect x="930" y="660" width="40" height="14" fill="#e53e3e"/>
+  <text x="1025" y="694" font-size="15" fill="#e53e3e">ceramic igniter (Si₃N₄ ~300 W) in air tube</text>
+  <!-- plough -->
+  <rect x="972" y="604" width="8" height="44" fill="#2d3748"/>
+  <line x1="980" y1="626" x2="1440" y2="626" stroke="#2d3748" stroke-width="5"/>
+  <path d="M960,626 L820,626" stroke="#333" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="1025" y="654" font-size="15" fill="#2d3748">spreader plough → pushes ready embers onto bed</text>
+  <rect x="1440" y="612" width="50" height="30" fill="#2d3748"/><text x="1498" y="633" font-size="13" fill="#2d3748">stepper</text>
+  <!-- rear flue -->
+  <path d="M1000,300 L1000,250 L1040,250 L1040,300" fill="none" stroke="#555" stroke-width="3"/>
+
+  <!-- hopper + ram -->
+  <rect x="1060" y="300" width="200" height="230" fill="#e2e8f0" stroke="#333" stroke-width="3"/>
+  <text x="1160" y="328" font-size="16" text-anchor="middle" font-weight="bold">FUEL CARTRIDGE</text>
+  <text x="1160" y="350" font-size="14" text-anchor="middle">~10 kg uniform cubes</text>
+  <text x="1160" y="368" font-size="14" text-anchor="middle">≈ one shift</text>
+  <g fill="#333"><rect x="1080" y="420" width="18" height="18"/><rect x="1102" y="420" width="18" height="18"/><rect x="1124" y="420" width="18" height="18"/><rect x="1146" y="420" width="18" height="18"/><rect x="1168" y="420" width="18" height="18"/><rect x="1190" y="420" width="18" height="18"/><rect x="1212" y="420" width="18" height="18"/><rect x="1090" y="442" width="18" height="18"/><rect x="1112" y="442" width="18" height="18"/><rect x="1134" y="442" width="18" height="18"/><rect x="1156" y="442" width="18" height="18"/><rect x="1178" y="442" width="18" height="18"/><rect x="1200" y="442" width="18" height="18"/></g>
+  <rect x="1236" y="306" width="18" height="10" fill="#38a169"/><text x="1270" y="316" font-size="13" fill="#38a169">ToF level</text>
+  <path d="M1060,530 L1120,530 L1120,600 L1010,600 M1260,530 L1200,530 L1200,600" fill="none" stroke="#333" stroke-width="3"/>
+  <rect x="1150" y="565" width="46" height="30" fill="#4a5568"/>
+  <line x1="1150" y1="580" x2="1015" y2="580" stroke="#4a5568" stroke-width="6"/>
+  <rect x="1270" y="565" width="60" height="30" fill="#2d3748"/><line x1="1196" y1="580" x2="1270" y2="580" stroke="#2d3748" stroke-width="4"/>
+  <text x="1340" y="574" font-size="14" fill="#2d3748">feeder ram (NEMA23)</text>
+  <text x="1340" y="592" font-size="13" fill="#2d3748">closes chute = no burn-back</text>
+
+  <!-- air plenum + fan -->
+  <path d="M260,690 L780,690 L620,760 L420,760 z" fill="url(#ash)" stroke="#555" stroke-width="2"/>
+  <rect x="160" y="770" width="70" height="40" fill="#2b6cb0"/>
+  <path d="M230,790 L330,720" stroke="#2b6cb0" stroke-width="3" marker-end="url(#arb)"/>
+  <text x="70" y="840" font-size="15" fill="#2b6cb0">24 V blower + damper</text>
+  <text x="70" y="858" font-size="13" fill="#2b6cb0">(PWM raises heat, damper dims)</text>
+  <text x="790" y="725" font-size="14" fill="#555">ash funnel</text>
+
+  <!-- ash screw -->
+  <rect x="380" y="790" width="280" height="44" rx="22" fill="#e2e8f0" stroke="#333" stroke-width="2"/>
+  <path d="M400,812 q15,-20 30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0" fill="none" stroke="#333" stroke-width="2"/>
+  <line x1="520" y1="760" x2="520" y2="790" stroke="#555" stroke-width="3" marker-end="url(#ar)"/>
+  <text x="520" y="895" font-size="16" text-anchor="middle" font-weight="bold">ASH SCREW — runs under all modules → one ash bin at the end of the line</text>
+
+  <!-- dims -->
+  <line x1="320" y1="420" x2="320" y2="608" stroke="#c05621" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+  <text x="328" y="540" font-size="14" fill="#c05621">60–250 mm</text>
+
+  <!-- legend -->
+  <rect x="1300" y="720" width="270" height="160" fill="#fff" stroke="#ccc"/>
+  <text x="1316" y="746" font-size="15" font-weight="bold">Per module</text>
+  <text x="1316" y="770" font-size="14">4 slots × (lift + rotation)</text>
+  <text x="1316" y="792" font-size="14">1 coal unit: ram, igniter,</text>
+  <text x="1316" y="812" font-size="14">  plough, grate, fan, damper</text>
+  <text x="1316" y="836" font-size="14">3 thermocouples, flux disc</text>
+  <text x="1316" y="860" font-size="14">1 controller board on CAN</text>
+
+  <text x="40" y="960" font-size="15" fill="#777">Open Mangal concept v0.1 · 2026-11-27</text>
+</svg>

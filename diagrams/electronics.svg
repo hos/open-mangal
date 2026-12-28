@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker></defs>
+<rect width="1600" height="1000" fill="#fbfaf6"/>
+<text x="40" y="52" font-size="30" font-weight="bold" fill="#1a202c">Electronics &amp; control — block diagram</text>
+<text x="40" y="82" font-size="18" fill="#4a5568">One host computer, one CAN-FD chain through every module, each module safe on its own if the host goes silent.</text>
+<rect x="40" y="120" width="300" height="150" rx="8" fill="#f0fff4" stroke="#2f855a" stroke-width="2"/>
+<text x="52" y="144" font-size="16" font-weight="bold" fill="#1a202c">API clients</text>
+<text x="52" y="166" font-size="13" fill="#2d3748">POS / kiosk / delivery app</text>
+<text x="52" y="184" font-size="13" fill="#2d3748">POST /v1/orders  "3 pork + 2 veg"</text>
+<text x="52" y="202" font-size="13" fill="#2d3748">WS /v1/events → order ready</text>
+<text x="52" y="220" font-size="13" fill="#2d3748">API key + Idempotency-Key</text>
+<rect x="40" y="300" width="300" height="110" rx="8" fill="#f0fff4" stroke="#2f855a" stroke-width="2"/>
+<text x="52" y="324" font-size="16" font-weight="bold" fill="#1a202c">Operator</text>
+<text x="52" y="346" font-size="13" fill="#2d3748">touch panel (local web UI)</text>
+<text x="52" y="364" font-size="13" fill="#2d3748">phone: alerts, swap bin / fuel</text>
+<rect x="420" y="120" width="520" height="290" rx="8" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="2"/>
+<text x="432" y="144" font-size="16" font-weight="bold" fill="#1a202c">HOST — Raspberry Pi 5 8 GB + Hailo-8L, NVMe</text>
+<text x="432" y="166" font-size="14" fill="#2d3748"><tspan font-weight="bold" fill="#2b6cb0">api</tspan><tspan x="502">REST + WebSocket (FastAPI)</tspan></text>
+<text x="432" y="184" font-size="14" fill="#2d3748"><tspan font-weight="bold" fill="#2b6cb0">planner</tspan><tspan x="502">back-schedules so an order finishes together</tspan></text>
+<text x="432" y="202" font-size="14" fill="#2d3748"><tspan font-weight="bold" fill="#2b6cb0">cook</tspan><tspan x="502">per-skewer profile runner, doneness model</tspan></text>
+<text x="432" y="220" font-size="14" fill="#2d3748"><tspan font-weight="bold" fill="#2b6cb0">fire</tspan><tspan x="502">bed setpoint → fan, damper, feed</tspan></text>
+<text x="432" y="238" font-size="14" fill="#2d3748"><tspan font-weight="bold" fill="#2b6cb0">robot</tspan><tspan x="502">gantry moves, pick / place / unload</tspan></text>
+<text x="432" y="256" font-size="14" fill="#2d3748"><tspan font-weight="bold" fill="#2b6cb0">vision</tspan><tspan x="502">assortment, browning, flare, DataMatrix</tspan></text>
+<text x="432" y="274" font-size="14" fill="#2d3748"><tspan font-weight="bold" fill="#2b6cb0">store</tspan><tspan x="502">SQLite: orders, profiles, logs</tspan></text>
+<text x="432" y="292" font-size="14" fill="#2d3748"><tspan font-weight="bold" fill="#2b6cb0">bus</tspan><tspan x="502">internal MQTT ↔ CAN gateway</tspan></text>
+<text x="432" y="398" font-size="12" fill="#2b6cb0">runs fully offline · simulator replaces CAN for development</text>
+<line x1="340" y1="190" x2="418" y2="190" stroke="#2f855a" stroke-width="2" marker-end="url(#ar)"/>
+<text x="350" y="180" font-size="13" fill="#2f855a" text-anchor="start">LAN / Wi-Fi</text>
+<line x1="340" y1="350" x2="418" y2="350" stroke="#2f855a" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="1010" y="120" width="260" height="150" rx="8" fill="#fffaf0" stroke="#c05621" stroke-width="2"/>
+<text x="1022" y="144" font-size="16" font-weight="bold" fill="#1a202c">Cameras (USB / CSI)</text>
+<text x="1022" y="166" font-size="13" fill="#2d3748">FLIR Lepton 3.5 thermal ×1 per 2G</text>
+<text x="1022" y="184" font-size="13" fill="#2d3748">colour cam ×1 per 2G (browning)</text>
+<text x="1022" y="202" font-size="13" fill="#2d3748">magazine cam (assortment)</text>
+<text x="1022" y="220" font-size="13" fill="#2d3748">gripper cam (DataMatrix)</text>
+<line x1="1008" y1="195" x2="942" y2="195" stroke="#c05621" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="1010" y="300" width="260" height="110" rx="8" fill="#fff5f5" stroke="#c53030" stroke-width="2"/>
+<text x="1022" y="324" font-size="16" font-weight="bold" fill="#1a202c">Safety chain (hard-wired)</text>
+<text x="1022" y="346" font-size="13" fill="#2d3748">E-stop, door interlocks</text>
+<text x="1022" y="364" font-size="13" fill="#2d3748">CO + smoke sensors</text>
+<text x="1022" y="382" font-size="13" fill="#2d3748">→ contactor drops motors + igniter</text>
+<line x1="80" y1="470" x2="1540" y2="470" stroke="#6b46c1" stroke-width="6"/>
+<text x="80" y="458" font-size="15" font-weight="bold" fill="#6b46c1">CAN-FD 1 Mbit/2 Mbit, daisy-chained through each module (+24 V in the same cable), terminated at both ends</text>
+<line x1="900" y1="410" x2="900" y2="466" stroke="#6b46c1" stroke-width="3" marker-end="url(#ar)"/>
+<text x="910" y="445" font-size="13" fill="#6b46c1" text-anchor="start">USB-CAN FD adapter</text>
+<line x1="190" y1="470" x2="190" y2="510" stroke="#6b46c1" stroke-width="4"/>
+<rect x="60" y="510" width="260" height="194" rx="8" fill="#faf5ff" stroke="#6b46c1" stroke-width="2"/>
+<text x="72" y="534" font-size="16" font-weight="bold" fill="#1a202c">Grill module board ×N</text>
+<text x="72" y="556" font-size="13" fill="#2d3748">STM32G4</text>
+<text x="72" y="574" font-size="13" fill="#2d3748">8× TMC2209: 4 lift + 4 spin</text>
+<text x="72" y="592" font-size="13" fill="#2d3748">3× TMC2209: ram, plough, grate</text>
+<text x="72" y="610" font-size="13" fill="#2d3748">3× MAX31856 thermocouple</text>
+<text x="72" y="628" font-size="13" fill="#2d3748">flux disc (ADC)</text>
+<text x="72" y="646" font-size="13" fill="#2d3748">SSR → 300 W igniter</text>
+<text x="72" y="664" font-size="13" fill="#2d3748">PWM blower, damper servo</text>
+<text x="72" y="682" font-size="13" fill="#2d3748">mist solenoid, ToF fuel level</text>
+<line x1="470" y1="470" x2="470" y2="510" stroke="#6b46c1" stroke-width="4"/>
+<rect x="340" y="510" width="260" height="158" rx="8" fill="#faf5ff" stroke="#6b46c1" stroke-width="2"/>
+<text x="352" y="534" font-size="16" font-weight="bold" fill="#1a202c">Gantry board</text>
+<text x="352" y="556" font-size="13" fill="#2d3748">STM32G4</text>
+<text x="352" y="574" font-size="13" fill="#2d3748">X: NEMA23 + rack</text>
+<text x="352" y="592" font-size="13" fill="#2d3748">Z: NEMA23 + ball screw</text>
+<text x="352" y="610" font-size="13" fill="#2d3748">gripper servo + clamp</text>
+<text x="352" y="628" font-size="13" fill="#2d3748">home + limit switches</text>
+<text x="352" y="646" font-size="13" fill="#2d3748">StallGuard collision stop</text>
+<line x1="750" y1="470" x2="750" y2="510" stroke="#6b46c1" stroke-width="4"/>
+<rect x="620" y="510" width="260" height="140" rx="8" fill="#faf5ff" stroke="#6b46c1" stroke-width="2"/>
+<text x="632" y="534" font-size="16" font-weight="bold" fill="#1a202c">Magazine board</text>
+<text x="632" y="556" font-size="13" fill="#2d3748">STM32G4</text>
+<text x="632" y="574" font-size="13" fill="#2d3748">compressor relay, 2× NTC</text>
+<text x="632" y="592" font-size="13" fill="#2d3748">lid motor + sensors</text>
+<text x="632" y="610" font-size="13" fill="#2d3748">lane presence sensors</text>
+<text x="632" y="628" font-size="13" fill="#2d3748">lane LEDs</text>
+<line x1="1030" y1="470" x2="1030" y2="510" stroke="#6b46c1" stroke-width="4"/>
+<rect x="900" y="510" width="260" height="158" rx="8" fill="#faf5ff" stroke="#6b46c1" stroke-width="2"/>
+<text x="912" y="534" font-size="16" font-weight="bold" fill="#1a202c">Pass + ash board</text>
+<text x="912" y="556" font-size="13" fill="#2d3748">STM32G4</text>
+<text x="912" y="574" font-size="13" fill="#2d3748">shelf heater SSR + NTC</text>
+<text x="912" y="592" font-size="13" fill="#2d3748">order LEDs</text>
+<text x="912" y="610" font-size="13" fill="#2d3748">ash screw motor</text>
+<text x="912" y="628" font-size="13" fill="#2d3748">bin load cell (HX711)</text>
+<text x="912" y="646" font-size="13" fill="#2d3748">bin temp, lid switch</text>
+<rect x="1200" y="510" width="360" height="150" rx="8" fill="#fff5f5" stroke="#c53030" stroke-width="2"/>
+<text x="1212" y="534" font-size="16" font-weight="bold" fill="#1a202c">Watchdog on every board</text>
+<text x="1212" y="556" font-size="13" fill="#2d3748">host silent 2 s → safe state:</text>
+<text x="1212" y="574" font-size="13" fill="#2d3748">raise all skewers to top</text>
+<text x="1212" y="592" font-size="13" fill="#2d3748">stop fuel feed, igniter off</text>
+<text x="1212" y="610" font-size="13" fill="#2d3748">close damper, blower low</text>
+<text x="1212" y="628" font-size="13" fill="#2d3748">beep + red lamp</text>
+<rect x="40" y="760" width="1520" height="160" rx="8" fill="#f7fafc" stroke="#4a5568" stroke-width="2"/>
+<text x="52" y="784" font-size="16" font-weight="bold" fill="#1a202c">Power</text>
+<rect x="70" y="810" width="200" height="60" rx="6" fill="#fff" stroke="#4a5568"/>
+<text x="82" y="835" font-size="14" font-weight="bold" fill="#1a202c">230 V mains</text>
+<text x="82" y="855" font-size="12" fill="#4a5568"></text>
+<rect x="300" y="810" width="200" height="60" rx="6" fill="#fff" stroke="#4a5568"/>
+<text x="312" y="835" font-size="14" font-weight="bold" fill="#1a202c">RCD 30 mA</text>
+<text x="312" y="855" font-size="12" fill="#4a5568">+ MCBs</text>
+<rect x="530" y="810" width="200" height="60" rx="6" fill="#fff" stroke="#4a5568"/>
+<text x="542" y="835" font-size="14" font-weight="bold" fill="#1a202c">Main contactor</text>
+<text x="542" y="855" font-size="12" fill="#4a5568">opened by safety chain</text>
+<rect x="800" y="810" width="290" height="60" rx="6" fill="#fff" stroke="#4a5568"/>
+<text x="812" y="835" font-size="14" font-weight="bold" fill="#1a202c">2× 24 V 600 W PSU</text>
+<text x="812" y="855" font-size="12" fill="#4a5568">motors · boards · igniters · fans</text>
+<rect x="1140" y="810" width="250" height="60" rx="6" fill="#fff" stroke="#4a5568"/>
+<text x="1152" y="835" font-size="14" font-weight="bold" fill="#1a202c">230 V branch</text>
+<text x="1152" y="855" font-size="12" fill="#4a5568">from contactor: fridge, hood fan</text>
+<line x1="270" y1="840" x2="298" y2="840" stroke="#4a5568" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="500" y1="840" x2="528" y2="840" stroke="#4a5568" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="730" y1="840" x2="798" y2="840" stroke="#4a5568" stroke-width="2" marker-end="url(#ar)"/>
+
+<text x="1400" y="900" font-size="13" fill="#4a5568" text-anchor="end">4G line peak ≈ 2.5 kW (igniters dominate; they run only at light-up)</text>
+<text x="40" y="976" font-size="13" fill="#888">Open Mangal concept v0.1 · 2026-11-27</text>
+</svg>

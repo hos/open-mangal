@@ -1,0 +1,8 @@
+# local working files
+.archive/
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+*.bak*
+.DS_Store
+node_modules/

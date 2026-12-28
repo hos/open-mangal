@@ -1,0 +1,3395 @@
+{
+ "g_frame": {
+  "unit_usd": 950,
+  "basis": "The list's basis (1.2 m2) does not match its own 42 kg: 42 kg of 1.5 mm 304 is about 3.5 m2. Material at job-shop rates is about $5/kg x 42 kg + 30% scrap = about $270 (retail is far higher: a Zoro 16 ga 2B 4x8 sheet is $650.99 + $115 delivery). Add about $650 for laser cutting, about 20 bends and TIG corners: about $950.",
+  "buy": [],
+  "custom": true,
+  "fab": [
+   {
+    "service": "SendCutSend",
+    "url": "https://sendcutsend.com/stainless-steel",
+    "process": "laser cut + CNC bend 1.5 mm (0.060\") 304; parts up to 30×44\" instant quote",
+    "est_usd": "$300–450",
+    "lead": "4–8 days"
+   },
+   {
+    "service": "JLCCNC",
+    "url": "https://jlccnc.com/sheet-metal-fabrication",
+    "process": "laser cut + bend 1.5 mm 304, optional welding/brushing",
+    "est_usd": "$200–350 + $60–120 shipping",
+    "lead": "8–15 days"
+   },
+   {
+    "service": "Xometry",
+    "url": "https://www.xometry.com/capabilities/sheet-metal-fabrication/stainless-steel/",
+    "process": "sheet metal incl. welded assembly",
+    "est_usd": "$450–800",
+    "lead": "7–12 days"
+   }
+  ],
+  "alt": "Any local laser-cut + press-brake shop can do this from DXF/STEP; welding the box locally is usually cheaper than ordering a welded assembly online.",
+  "chk": {
+   "v": "fab",
+   "why": "A custom 304 sheet box. Its 1030 x 1220 mm panels are longer than JLCCNC's limit (about 800 mm) and probably too big for SendCutSend's instant quote, so it needs Xometry (quoted) or a local laser, press-brake and TIG shop.",
+   "date": "2026-11-29"
+  },
+  "fit": "This is the base structure that everything else bolts into, so it is built and squared first. It includes the front drive box (back wall, top with four mast slots, motor deck, electronics plate and the rail backing bars, welded in) and its removable front service panel. A shop TIG-welds the corners, and the side flanges are drilled for the module-to-module bolts. It needs a press brake and TIG (a shop job), then only hand tools to assemble."
+ },
+ "g_firebox": {
+  "unit_usd": 800,
+  "basis": "About 0.6 m2 of 3 mm 310. At Zoro retail ($371.99 per 12 x 24 in sheet, about $1,240/m2) the material is about $740; a shop buying wholesale pays well under that. Add laser, bending and TIG with ER310 filler: about $800 at a job shop.",
+  "buy": [],
+  "custom": true,
+  "fab": [
+   {
+    "service": "Xometry",
+    "url": "https://www.xometry.com/capabilities/sheet-metal-fabrication/stainless-steel/",
+    "process": "custom quote, specify 310S 3 mm, laser + bend + TIG weld",
+    "est_usd": "$350–600",
+    "lead": "10–15 days"
+   },
+   {
+    "service": "PCBWay sheet metal",
+    "url": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/welding.html",
+    "process": "laser cut 3 mm + bend + weld, request 310S in notes",
+    "est_usd": "$200–400 + shipping",
+    "lead": "10–20 days"
+   },
+   {
+    "service": "SendCutSend (fallback material)",
+    "url": "https://sendcutsend.com/stainless-steel",
+    "process": "3 mm (0.119\") 304 laser + bend — cheaper but scales/warps above ~850 °C",
+    "est_usd": "$120–200",
+    "lead": "4–8 days"
+   }
+  ],
+  "alt": "A local fabricator who buys 310S/253MA plate is usually the cheapest route for a 1-off; 304 works for a short-life prototype.",
+  "chk": {
+   "v": "check",
+   "why": "310S is the right alloy, but no online fab service offers it: SendCutSend, JLCCNC and Xometry's instant quote list only 304/316, and PCBWay takes it only as a note. $300 is also low for about 15 kg of 3 mm 310S. Fix: get a job-shop quote using 310 sheet the shop stocks or you supply (McMaster, Zoro and Continental Steel stock it), or accept 304 as a replaceable liner.",
+   "date": "2026-11-29"
+  },
+  "fit": "Sits inside the frame on stand-offs, wrapped in the 25 mm blanket with an air gap. All four walls are solid and rise 110 mm above the coal top; the front wall's top edge is rolled inwards. Nothing passes through a wall: the skewers and their carriage bars ride over the rim. It goes in before the drive box, the slots and the coal unit. A shop job: 3 mm laser, press brake and TIG with 310 filler."
+ },
+ "g_insulation": {
+  "unit_usd": 45,
+  "basis": "Home Depot listing UniTherm 8 lb 2300 °F blanket 1\"×24\"×60\" (≈0.93 m²) at $44.89; larger 25 ft rolls (~$158 at Zoro) bring it to ~$34/m²",
+  "buy": [
+   {
+    "label": "Home Depot – UniTherm ceramic fiber blanket 1\"×24\"×60\" 8 lb",
+    "url": "https://www.homedepot.com/p/UniTherm-Ceramic-Fiber-Insulation-Blanket-Roll-8-Density-2300F-1in-x24in-x60in-for-Kilns-Ovens-Furnaces-Forges-Stoves-CF8-1-24X60in/305879916",
+    "price": "$44.89"
+   },
+   {
+    "label": "Amazon – search: ceramic fiber blanket 1 inch 8lb 2300F roll",
+    "url": "https://www.amazon.com/s?k=ceramic+fiber+blanket+1+inch+8lb+2300F+roll",
+    "price": "$40–160"
+   }
+  ],
+  "custom": false,
+  "alt": "Buy a 25 ft roll for a 4G line (~$34/m²). Encapsulate the fibre (stainless foil/sheet) — loose RCF fibre must not reach the food zone.",
+  "chk": {
+   "v": "ok",
+   "why": "Home Depot lists the exact UniTherm CF8-1-24X60in (1 in, 8 lb, 2300 F) at $36.27. One 0.93 m2 roll covers the roughly 0.6 m2 liner of one module.",
+   "date": "2026-11-29",
+   "mat": "Refractory ceramic fibre (RCF) is an EU Cat 1B carcinogen and an SVHC. In a food machine it must be fully sealed between steel skins; otherwise use a bio-soluble AES blanket of the same size (1 in, 8 lb, rated about 1100 C)."
+  },
+  "fit": "Cut with a knife and wrapped round the firebox before the firebox goes into the frame, held by stainless pins or wire and the outer skin. A 12 mm strip goes on the outside of the firebox front wall (up to 100 mm below the rim), facing the drive box. Wear a P2/N95 mask and gloves when cutting."
+ },
+ "g_carriage": {
+  "unit_usd": 35,
+  "basis": "Estimate: bent 2 mm 304 brackets (rail block, nut arm) from SendCutSend + ~0.6 m of 6 mm 304L rod per slot, bent cold in 4 bends and TIG-welded to the head plate",
+  "buy": [
+   {
+    "label": "Zoro – Zoro Select 6 mm 304L stainless rod, 12\" (pack of 6; a 6 ft length is also listed)",
+    "url": "https://www.zoro.com/zoro-select-stainless-steel-round-bar-pk-6-rd006304l9-1/i/G713866525/",
+    "price": "$94.79 / 6"
+   }
+  ],
+  "custom": true,
+  "fab": [
+   {
+    "service": "SendCutSend",
+    "url": "https://sendcutsend.com/bending/",
+    "process": "laser cut + bend 2 mm (0.075\") 304",
+    "est_usd": "$25–45 each at qty 16",
+    "lead": "4–8 days"
+   },
+   {
+    "service": "JLCCNC",
+    "url": "https://jlccnc.com/sheet-metal-fabrication",
+    "process": "laser cut + bend 2 mm 304",
+    "est_usd": "$12–25 each at qty 16 + shipping",
+    "lead": "8–15 days"
+   }
+  ],
+  "chk": {
+   "v": "fab",
+   "why": "Brackets: SendCutSend stocks 0.074 in 304 and bends it. Bar: 6 mm 304L rod is listed at Zoro (12\" pieces, $15.80 each; a 6 ft length is listed but its price was not seen), so ~0.6 m per bar is buyable; the price for that length is still unconfirmed. Bent cold on a bench bender.",
+   "date": "2026-12-01"
+  },
+  "fit": "Inside the drive box: the rail-block bracket and the nut arm bolt to the mast with M3/M4 screws. Above the box: the 6 mm 304 side bar is TIG-welded to the head plate, runs under the wheel, is bent up 4 mm in front of the firebox wall, crosses the rim level with the skewer, is bent down again inside the pit and runs back under the food to the rear V-notch (4 bends, done on a bench bender before welding). Fit the mast first, then the brackets, then lower the bar over the rim. Check that the skewer line is level and that the bar clears the rim at the lowest height."
+ },
+ "g_drivewheel": {
+  "unit_usd": 8,
+  "basis": "Estimate from SendCutSend instant-quote range for a ~60 mm flat 3 mm 304 part at qty 16 Now cut with real module-2 teeth (28 T, OD 60 mm) to mesh with the head pinion.",
+  "buy": [],
+  "custom": true,
+  "fab": [
+   {
+    "service": "SendCutSend",
+    "url": "https://sendcutsend.com/stainless-steel",
+    "process": "laser cut 3 mm (0.119\") 304, flat",
+    "est_usd": "$6–12 each",
+    "lead": "4–8 days"
+   },
+   {
+    "service": "JLCCNC",
+    "url": "https://jlccnc.com/sheet-metal-fabrication",
+    "process": "laser cut 3 mm 304",
+    "est_usd": "$3–6 each + shipping",
+    "lead": "8–15 days"
+   }
+  ],
+  "alt": "Have the hub bore and keyway/flat added by a CNC service (JLCCNC/Xometry) or use a stainless set-screw hub.",
+  "chk": {
+   "v": "fab",
+   "why": "A flat 60 mm laser part in 3 mm-class 304, which SendCutSend cuts from stock (0.125 in 304).",
+   "date": "2026-11-29"
+  },
+  "fit": "Turns on an 8 mm stub shaft in two bearings in the head plate, in front of the firebox's solid front wall. It is driven at its rim by the head's 14 T brass pinion (module 2, so the wheel turns at half the pinion speed). Set the notch to the motor's home position, then check the mesh through a full turn. Hand tools."
+ },
+ "g_lift_motor": {
+  "unit_usd": 9.62,
+  "basis": "StepperOnline list price 17HS19-2004S1 (59 Ncm, 2 A), 1 pc",
+  "buy": [
+   {
+    "label": "StepperOnline – Nema 17 59Ncm 2A 42×48 mm (17HS19-2004S1)",
+    "url": "https://omc-stepperonline.com/nema-17-bipolar-59ncm-84oz-in-2a-42x48mm-4-wires-w-1m-cable-and-connector.html",
+    "price": "$9.62"
+   },
+   {
+    "label": "AliExpress – search: nema17 stepper 17HS19",
+    "url": "https://www.aliexpress.com/w/wholesale-nema17-stepper-17HS19.html",
+    "price": "$7–12"
+   }
+  ],
+  "custom": false,
+  "alt": "A NEMA17 with an integrated T8 lead screw (e.g. StepperOnline 17HS19 'external lead screw' versions, ~$20) removes the coupler and one bearing.",
+  "chk": {
+   "v": "ok",
+   "why": "StepperOnline 17HS19-2004S1 (59 Ncm, 2 A, 42 x 48 mm) is listed at $9.62, matching the spec.",
+   "date": "2026-11-29"
+  },
+  "fit": "Hangs under the drive-box deck (4 x M3 through the deck) and drives the screw upward through a 5-to-8 mm coupler. Mount the motor and coupler before threading on the nut; reach it through the front service panel; hand tools only."
+ },
+ "g_leadscrew": {
+  "unit_usd": 40,
+  "basis": "VXB sells two 300 mm TR8x2 screws (SUS304, 1 start, 2 mm lead) with T8 brass nuts as a pair; the page shows both $49.98 and $80.00, so the higher one is used: $40 per screw with nut. Cheaper single kits exist (Zyltech T8x2 with anti-backlash brass nut) but their pages could not be opened to confirm the price.",
+  "buy": [
+   {
+    "label": "VXB - two 300 mm TR8x2 lead screws (SUS304, 1 start) with T8 brass nuts",
+    "url": "https://vxb.com/products/two-300mm-tr8x2-lead-screws-with-t8-brass-nuts-for",
+    "price": "$49.98–80.00 per pair"
+   },
+   {
+    "label": "Zyltech - T8x2 lead screw (304 stainless, single start) with brass anti-backlash nut, cut to length",
+    "url": "https://zyltech.com/8mm-t8x2-lead-screw-trapezoidal-acme-w-brass-anti-backlash-nut-kit-custom-length-up-to-1000mm",
+    "price": "not confirmed"
+   }
+  ],
+  "custom": false,
+  "alt": "Choose T8×2 mm lead (single start) — it is genuinely self-locking; the common T8×8 is not and can back-drive under load.",
+  "chk": {
+   "v": "ok",
+   "why": "Changed from T8x8 (4-start, ~20 deg lead angle, back-drives under the skewer's weight) to a single-start Tr8x2: ~5 deg lead angle against a ~9 deg friction angle for a brass nut on stainless, so it holds the skewer with the power off. VXB lists 300 mm TR8x2 SUS304 screws with brass nuts. To keep the 25 mm/s lift the NEMA17 runs ~750 rpm, where it still has several times the ~0.02 N·m the lift needs. A plain nut is fine: gravity keeps it loaded one way.",
+   "date": "2026-11-29"
+  },
+  "fit": "Inside the drive box, in front of the mast: held at the bottom by the lift motor's coupler and at the top by a KFL08 bearing under the box top; the brass nut bolts to the mast's nut arm. Run the mast end to end before tightening, so the screw is parallel to the rail. Buy 300 mm and cut it to 250 mm."
+ },
+ "g_rail": {
+  "unit_usd": 27,
+  "basis": "Cheapest confirmed listing: Fruugo MGN12H 300 mm rail + block $26.95 (+$4.99 shipping); Zyltech from $29.95. Generic AliExpress rails may be about $15, but that was not confirmed.",
+  "buy": [
+   {
+    "label": "Zyltech - MGN12H linear rail with single or double carriage block",
+    "url": "https://www.zyltech.com/zyltech-mgn12-h-type-linear-rail-with-single-or-double-carriage-block",
+    "price": "from $29.95"
+   },
+   {
+    "label": "AliExpress – search: MGN12H 300mm linear rail",
+    "url": "https://www.aliexpress.com/w/wholesale-MGN12H-300mm-linear-rail.html",
+    "price": "$10–18"
+   },
+   {
+    "label": "Misumi – search: miniature linear guide 12 mm",
+    "url": "https://us.misumi-ec.com/vona2/result/?Keyword=miniature%20linear%20guide%2012",
+    "price": "$60–90"
+   }
+  ],
+  "custom": false,
+  "alt": "Generic rails need cleaning and re-greasing (high-temp grease) out of the box; for a hot environment use stainless-rail versions (MGN12H 'SS').",
+  "chk": {
+   "v": "ok",
+   "why": "Zyltech sells MGN12H rail with one carriage block from $29.95, and Fruugo lists a 300 mm MGN12H rail with block at $26.95. The $15 generic AliExpress price could not be confirmed.",
+   "date": "2026-11-29"
+  },
+  "fit": "The rail screws with M3 to an 18 mm stainless backing bar welded to the inside of the drive box's back wall, and the block bolts to the mast's bracket. Mount it against a straightedge so it is parallel to the lead screw. The back wall faces the firebox about 2 cm away through a ceramic strip and is estimated at about 150 C, so use high-temperature grease. Buy 300 mm and cut it to 250 mm."
+ },
+ "g_rot_motor": {
+  "unit_usd": 32.45,
+  "basis": "StepperOnline list price 17HS13-0404S-CG27 (34 mm body, 26.85:1 planetary), 1 pc",
+  "buy": [
+   {
+    "label": "StepperOnline - NEMA17 L=33 mm with 27:1 small planetary gearbox 17HS13-0404S-CG27",
+    "url": "https://www.omc-stepperonline.com/nema-17-stepper-bipolar-l-33mm-w-gear-ratio-27-1-small-planetary-gearbox-17hs13-0404s-cg27",
+    "price": "$32.45"
+   },
+   {
+    "label": "StepperOnline – Nema 17 L=34 mm with 27:1 planetary gearbox (17HS13-0404S-CG27)",
+    "url": "https://www.omc-stepperonline.com/nema-17-stepper-bipolar-l33mm-w-gear-raio-51-small-planetary-gearbox-17hs13-0404s-cg27.html",
+    "price": "$32.45"
+   },
+   {
+    "label": "Phidgets – NEMA17 with 26.85:1 planetary gearbox",
+    "url": "https://phidgets.com/?prodid=346",
+    "price": "see page"
+   },
+   {
+    "label": "AliExpress – search: nema17 27:1 planetary",
+    "url": "https://www.aliexpress.com/w/wholesale-nema17-27-1-planetary.html",
+    "price": "$25–40"
+   }
+  ],
+  "custom": false,
+  "alt": "The 48 mm-body 27:1 version (~$35–45) has ~2× torque if a loaded skewer turns out to need it.",
+  "chk": {
+   "v": "ok",
+   "why": "StepperOnline 17HS13-0404S-CG27 (26.85:1 planetary, 3 Nm max output) is listed at $32.45. The URL in the list has an old '51' slug; the current page is the one given here.",
+   "date": "2026-11-29"
+  },
+  "fit": "Hangs from the foot of the mast inside the drive box (4 x M3 through a 2 mm plate welded to the mast foot) and rides up and down with it, so its cable needs a 200 mm service loop clipped to the box wall. Its gearbox shaft drives the bevel shaft up the inside of the mast through a 5-to-6 mm coupler. Hand tools only."
+ },
+ "g_bearings": {
+  "unit_usd": 8,
+  "basis": "Typical marketplace price for 2× KFL08 pillow-block + 1× 5×8 mm flexible coupler per slot",
+  "buy": [
+   {
+    "label": "Walmart - 8 pcs KFL08 zinc-alloy flange pillow-block bearing",
+    "url": "https://www.walmart.com/ip/tooloflife-Zinc-Alloy-Pillow-Block-Bearing-Flange-Block-Bearing-KFL08-KFL000-KFL001-KFL002/418437551",
+    "price": "$11.65 / 8 pcs"
+   },
+   {
+    "label": "AliExpress – search: KFL08 flange bearing",
+    "url": "https://www.aliexpress.com/w/wholesale-KFL08-flange-bearing.html",
+    "price": "$1–2 each"
+   },
+   {
+    "label": "Amazon – search: KFL08 pillow block bearing 5x8 coupler",
+    "url": "https://www.amazon.com/s?k=KFL08+pillow+block+bearing+5x8+coupler",
+    "price": "$10–15 per set"
+   }
+  ],
+  "custom": false,
+  "alt": "In the hot zone use stainless/dry or high-temp-grease bearings; zinc KFL housings are fine only in the cool bay.",
+  "chk": {
+   "v": "ok",
+   "why": "Walmart lists an 8-pack of KFL08 flange bearings for $11.65. 5-to-8 mm flexible couplers are commodity items (about $1-2), but no specific coupler listing was checked.",
+   "date": "2026-11-29"
+  },
+  "fit": "One KFL08 flange per slot bolts with two M5 under the drive-box top and holds the screw's top end; the coupler joins the lift motor to the screw (threadlocker on the set screws). The skewer wheel turns on an 8 mm stub shaft in two small bearings in the head plate; those sit in grill heat, so use stainless bearings with high-temperature grease (zinc housings are fine only inside the cooled box)."
+ },
+ "g_grate": {
+  "unit_usd": 500,
+  "basis": "The list's own estimate for a custom sand casting is $400-900 for the first article including the pattern, then about $60-100 per piece. This is unconfirmed because Xometry castings are quote-only.",
+  "buy": [
+   {
+    "label": "Amazon – search: cast iron fire grate stove replacement",
+    "url": "https://www.amazon.com/s?k=cast+iron+fire+grate+stove+replacement",
+    "price": "$50–150"
+   },
+   {
+    "label": "AliExpress – search: cast iron grate bar stove",
+    "url": "https://www.aliexpress.com/w/wholesale-cast-iron-grate-bar-stove.html",
+    "price": "$30–100"
+   }
+  ],
+  "custom": true,
+  "fab": [
+   {
+    "service": "Xometry",
+    "url": "https://www.xometry.com/get-started/",
+    "process": "sand casting (grey/ductile iron) — upload STEP for a manual quote; triangular shaker bars from 3D-printed pattern",
+    "est_usd": "$400–900 first batch incl. pattern",
+    "lead": "3–5 weeks"
+   },
+   {
+    "service": "Alibaba foundries",
+    "url": "https://www.alibaba.com/trade/search?SearchText=custom+cast+iron+grate+bar+casting",
+    "process": "sand/lost-foam cast iron grate bars to drawing",
+    "est_usd": "$50–150 tooling + $5–15/bar, MOQ 50–200",
+    "lead": "4–8 weeks"
+   }
+  ],
+  "alt": "For the first prototype, adapt standard coal-stove shaker grate bars (UK/EU multifuel stove spares) instead of casting.",
+  "chk": {
+   "v": "check",
+   "why": "No stock cast grate with rocking triangular bars at this size was found, so the 'search' buy links are not real sources. The list now matches the 3D: 9 bars ~24 mm across, 450 mm long, ~280 mm wide inside the ~310 x 450 mm bed. Fix: draw the bars and get a sand-casting quote (Xometry casts gray and ductile iron), or fabricate the rocking bars from 310S.",
+   "date": "2026-11-29"
+  },
+  "fit": "The bars pivot in two side rails bolted to the firebox, and a link bar joins them to the shaker crank. Fit after the ash funnel and before the coal bed. Drilling and pivot fitting: a shop job or skilled DIY."
+ },
+ "g_grate_motor": {
+  "unit_usd": 40,
+  "basis": "Geared motor $28.86 (StepperOnline) + crank arm, pins and link about $10.",
+  "buy": [
+   {
+    "label": "StepperOnline – Nema 17 59Ncm 2A (17HS19-2004S1)",
+    "url": "https://omc-stepperonline.com/nema-17-bipolar-59ncm-84oz-in-2a-42x48mm-4-wires-w-1m-cable-and-connector.html",
+    "price": "$9.62"
+   },
+   {
+    "label": "AliExpress – search: nema17 planetary gearbox 5:1",
+    "url": "https://www.aliexpress.com/w/wholesale-nema17-planetary-gearbox-5-1.html",
+    "price": "$25–35"
+   }
+  ],
+  "custom": false,
+  "alt": "A geared NEMA17 (5:1) gives margin against ash-jammed bars; crank link from laser-cut 3 mm stainless.",
+  "chk": {
+   "v": "check",
+   "why": "A bare 0.59 Nm NEMA17 on a crank that has not been designed gives only about 30-40 N at a 15 mm crank radius. That is marginal for rocking a coal-loaded cast grate and too weak to dump it. Fix: a geared 17HS19-1684S-PG5 (5.18:1, $28.86) and a drawn crank and link.",
+   "date": "2026-11-29"
+  },
+  "fit": "Bolts to the frame outside the firebox wall, with its crank pin linked to the grate's link bar through a slot. It must sit outside the hot zone behind a heat shield. Fit after the grate."
+ },
+ "g_ram_motor": {
+  "unit_usd": 24,
+  "basis": "StepperOnline-range price for a 1.9 Nm NEMA23 (23HS22-2804S) — specific page not loaded, typical $20–28",
+  "buy": [
+   {
+    "label": "Amazon – search: STEPPERONLINE nema 23 23HS22-2804S",
+    "url": "https://www.amazon.com/s?k=STEPPERONLINE+nema+23+23HS22-2804S",
+    "price": "$22–30"
+   },
+   {
+    "label": "AliExpress – search: nema23 stepper 1.9Nm",
+    "url": "https://www.aliexpress.com/w/wholesale-nema23-stepper-1.9Nm.html",
+    "price": "$18–28"
+   }
+  ],
+  "custom": false,
+  "chk": {
+   "v": "check",
+   "why": "The listed 23HS22-2804S is 1.26 Nm and 56 mm long, not the 1.9 Nm / 76 mm in the spec. It also takes 2.8 A, more than a TMC2209 can supply (about 2 A RMS). Fix: use the 23HS30-2804S2 (1.9 Nm, 76 mm, $18.26) on a larger driver (e.g. TMC5160 or DM542), and cool it: the sim places it at the uncooled rear.",
+   "date": "2026-11-29"
+  },
+  "fit": "Flange-bolts with four M5 screws to the rear of the ram channel and couples to the Tr12 screw. Fit it before the channel's inlet hopper. At the rear it needs its own heat shield or ducted air."
+ },
+ "g_ram_screw": {
+  "unit_usd": 70,
+  "basis": "The only confirmed listing is VXB at $59.99 for the screw and nut; add about $10 for a laser-cut 304 push plate. A generic AliExpress Tr12 might be $15-25, but that was not confirmed.",
+  "buy": [
+   {
+    "label": "VXB - stainless steel T12 trapezoidal lead screw with brass nut",
+    "url": "https://vxb.com/products/stainless-steel-trapezoidal-lead-screw-with-brass",
+    "price": "$59.99"
+   },
+   {
+    "label": "AliExpress – search: Tr12 lead screw 250mm brass nut",
+    "url": "https://www.aliexpress.com/w/wholesale-Tr12-lead-screw-250mm-brass-nut.html",
+    "price": "$10–18"
+   },
+   {
+    "label": "McMaster-Carr – Acme lead screws & nuts",
+    "url": "https://www.mcmaster.com/acme-lead-screws/",
+    "price": "$40–80"
+   }
+  ],
+  "custom": false,
+  "chk": {
+   "v": "ok",
+   "why": "VXB sells a stainless T12 screw (3 mm lead) with a brass nut, cut to 100-1000 mm, at $59.99. The push plate is a small SendCutSend 304 part. The $15 AliExpress price could not be confirmed.",
+   "date": "2026-11-29"
+  },
+  "fit": "The screw runs in a thrust bearing at the motor end; the nut bolts to the push plate, which slides in the ram channel. Keep the nut out of the hot end. Needs a coupler and an end bearing; hand tools."
+ },
+ "g_plough": {
+  "unit_usd": 40,
+  "basis": "Estimate: NEMA17 $10 + T8 400 mm with nut $10 + laser-cut 2 mm 310S/304 blade $15 + guide bushing $5",
+  "buy": [
+   {
+    "label": "StepperOnline – Nema 17 59Ncm 2A (17HS19-2004S1)",
+    "url": "https://omc-stepperonline.com/nema-17-bipolar-59ncm-84oz-in-2a-42x48mm-4-wires-w-1m-cable-and-connector.html",
+    "price": "$9.62"
+   },
+   {
+    "label": "AliExpress – search: T8 lead screw 400mm",
+    "url": "https://www.aliexpress.com/w/wholesale-T8-lead-screw-400mm.html",
+    "price": "$8–14"
+   }
+  ],
+  "custom": true,
+  "fab": [
+   {
+    "service": "SendCutSend",
+    "url": "https://sendcutsend.com/stainless-steel",
+    "process": "blade: laser cut + bend 2–3 mm 304",
+    "est_usd": "$12–25",
+    "lead": "4–8 days"
+   }
+  ],
+  "chk": {
+   "v": "ok",
+   "why": "The motor (17HS19-2004S1, $9.62) and a T8 400 mm screw are stock items; the blade is a SendCutSend laser-cut and bent part.",
+   "date": "2026-11-29",
+   "mat": "The list asks for a 310S blade, but SendCutSend only offers 304/316. A 304 blade working in the pre-burn chamber at 650+ C will scale and warp. Get it cut by a shop with 310S, or treat a 304 blade as a replaceable wear part."
+  },
+  "fit": "The motor and screw sit outside the rear wall and push the blade on a rod through a loose stainless bushing in that wall (design.md 3.3). Fit it after the pre-burn chamber, with the rod aligned to the bed; the bushing must not be plastic."
+ },
+ "g_preburn": {
+  "unit_usd": 350,
+  "basis": "About 0.25 m2 of 3 mm 310 is about $310 at Zoro retail (about $1,240/m2); wholesale is lower. Add laser, bending and TIG: about $350 at a job shop.",
+  "buy": [],
+  "custom": true,
+  "fab": [
+   {
+    "service": "Xometry",
+    "url": "https://www.xometry.com/capabilities/sheet-metal-fabrication/stainless-steel/",
+    "process": "custom quote, 3 mm 310S, laser + bend + weld",
+    "est_usd": "$150–300",
+    "lead": "10–15 days"
+   },
+   {
+    "service": "PCBWay sheet metal",
+    "url": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/bending.html",
+    "process": "laser + bend 3 mm, request 310S",
+    "est_usd": "$90–180 + shipping",
+    "lead": "10–20 days"
+   }
+  ],
+  "alt": "Any local laser-cut/bending shop; the pre-burn chamber is the hottest part — 310S or 253MA, not 304.",
+  "chk": {
+   "v": "check",
+   "why": "Same problem as the firebox: 310S is not on any online fab service's menu, so the source is unconfirmed, and $150 is low for 3 mm 310S that is laser-cut, bent and welded. Fix: get a job-shop quote using 310 sheet from stock (McMaster, Zoro, Continental Steel).",
+   "date": "2026-11-29"
+  },
+  "fit": "Fits into the back of the firebox behind the baffle and under the ram outlet. It goes in with the firebox, before the plough and igniter. A shop job (TIG with 310 filler)."
+ },
+ "g_igniter": {
+  "unit_usd": 45,
+  "basis": "Pellet-stove 300 W ceramic igniters retail $30–100 (Comfortbilt $99.99 sale, generic 300 W $30–50); 230 V EU versions ~€49. Industrial Si3N4 230 V/300 W (Innovacera INC-H6) is quote-only.",
+  "buy": [
+   {
+    "label": "AliExpress – search: pellet igniter ceramic 230V 300W",
+    "url": "https://www.aliexpress.com/w/wholesale-pellet-igniter-ceramic-230V-300W.html",
+    "price": "$20–45"
+   },
+   {
+    "label": "Comfortbilt – Gen 2 hollow-core ceramic igniter (120 V, US)",
+    "url": "https://www.comfortbilt.net/collections/parts/products/comfortbilt-ceramic-igniter-for-pellet-stoves",
+    "price": "$99.99"
+   },
+   {
+    "label": "Zoro – Supco SSN24 24 V silicon nitride HSI (furnace-type, low power)",
+    "url": "https://www.zoro.com/supco-hot-surface-igniter-lpng-24-1-34-in-l-silicon-nitride-ssn24/i/G2881435",
+    "price": "$30.69"
+   }
+  ],
+  "custom": false,
+  "alt": "230 V 300 W is the pellet-stove standard (switched by g_ssr). A 24 V option exists only as low-power gas-furnace HSIs (~40–60 W) — fine for lighting gas, too weak for charcoal; for 24 V use a hot-air igniter with a 24 V heater cartridge instead.",
+  "chk": {
+   "v": "ok",
+   "why": "The Comfortbilt Gen 2 hollow-core ceramic pellet-stove igniter is listed at $99.99 (120 V; $69.99 at pellet-stove-parts-4less). EU 230 V 300 W versions run EUR 49-60. These are alumina-type ceramic igniters, not silicon nitride as the list says, which is fine for this job.",
+   "date": "2026-11-29"
+  },
+  "fit": "Clamped with a ring bracket and set screw in a stainless tube through the pre-burn chamber wall, with blower air passing over it. It is switched at mains voltage through a relay or SSR, so the mains wiring needs a qualified person to check it."
+ },
+ "g_blower": {
+  "unit_usd": 18,
+  "basis": "Typical marketplace price for a 24 V 9733 (97×33 mm) centrifugal blower; 120 mm class 24 V ~$25–40",
+  "buy": [
+   {
+    "label": "Digi-Key - Delta Electronics BFB1024H 24 V blower",
+    "url": "https://www.digikey.com.au/en/products/detail/delta-electronics/BFB1024H/2560503",
+    "price": "about $25 (EUR 22.04)"
+   },
+   {
+    "label": "AliExpress – search: 9733 blower 24V",
+    "url": "https://www.aliexpress.com/w/wholesale-9733-blower-24V.html",
+    "price": "$8–18"
+   },
+   {
+    "label": "Amazon – search: 24V centrifugal blower 9733",
+    "url": "https://www.amazon.com/s?k=24V+centrifugal+blower+9733",
+    "price": "$15–25"
+   },
+   {
+    "label": "Digi-Key – search: 24V centrifugal blower",
+    "url": "https://www.digikey.com/en/products/result?keywords=24V%20centrifugal%20blower",
+    "price": "$30–80 (Delta/Sunon)"
+   }
+  ],
+  "custom": false,
+  "alt": "A pellet-stove combustion blower (e.g. 230 V shaded-pole 'combustion fan') is sturdier but needs AC switching.",
+  "chk": {
+   "v": "ok",
+   "why": "The Delta BFB1024H (24 V, 97 x 94 x 33 mm centrifugal blower) is listed at about $25 at Digi-Key (about EUR 22). Check whether the chosen variant has a PWM lead, or control its speed by its supply voltage.",
+   "date": "2026-11-29"
+  },
+  "fit": "Bolts in the cool front bay and blows through a stainless duct into the plenum under the grate, with the damper in the same duct. It is rated for normal room temperatures, so its intake must draw filtered air from the cool bay."
+ },
+ "g_damper": {
+  "unit_usd": 28,
+  "basis": "DS3218 servo ~$15 (marketplace) + laser-cut stainless butterfly plate and shaft ~$13 (SendCutSend range)",
+  "buy": [
+   {
+    "label": "RobotShop - SunFounder SF3218MG 20 kg metal-gear digital servo",
+    "url": "https://www.robotshop.com/products/sunfounder-sf3218mg-metal-gear-digital-servo-20kg-high-torque",
+    "price": "$18.58"
+   },
+   {
+    "label": "Amazon – search: DS3218 servo 20kg",
+    "url": "https://www.amazon.com/s?k=DS3218+servo+20kg",
+    "price": "$14–20"
+   },
+   {
+    "label": "AliExpress – search: DS3218 servo",
+    "url": "https://www.aliexpress.com/w/wholesale-DS3218-servo.html",
+    "price": "$9–15"
+   }
+  ],
+  "custom": true,
+  "fab": [
+   {
+    "service": "SendCutSend",
+    "url": "https://sendcutsend.com/stainless-steel",
+    "process": "butterfly plate + duct flange, laser cut 1.5 mm 304",
+    "est_usd": "$10–20",
+    "lead": "4–8 days"
+   }
+  ],
+  "alt": "Keep the servo outside the hot duct with a long stainless shaft; MG996R (~$8) is a cheaper but weaker option.",
+  "chk": {
+   "v": "ok",
+   "why": "The SunFounder SF3218MG 20 kg metal-gear servo is $18.58 at RobotShop; the butterfly plate is a small SendCutSend 304 part.",
+   "date": "2026-11-29"
+  },
+  "fit": "The servo bolts to a bracket outside the blower duct and turns the plate's shaft through a coupling. Set the closed position before fixing the horn, and keep the servo out of hot gas."
+ },
+ "g_cartridge": {
+  "unit_usd": 90,
+  "basis": "Estimate: ~0.5 m² 1.2 mm 304 bent box + slide gate + handle, SendCutSend/JLCCNC instant-quote ranges plus local welding",
+  "buy": [],
+  "custom": true,
+  "fab": [
+   {
+    "service": "SendCutSend",
+    "url": "https://sendcutsend.com/bending/",
+    "process": "laser cut + bend 1.2 mm (0.048\") 304",
+    "est_usd": "$70–120",
+    "lead": "4–8 days"
+   },
+   {
+    "service": "JLCCNC",
+    "url": "https://jlccnc.com/sheet-metal-fabrication",
+    "process": "laser cut + bend + weld 1.2 mm 304",
+    "est_usd": "$40–80 + shipping",
+    "lead": "8–15 days"
+   }
+  ],
+  "alt": "A standard GN 1/1 stainless gastronorm pan with a cut bottom gate can serve as a prototype cartridge."
+ },
+ "g_tof": {
+  "unit_usd": 22.95,
+  "basis": "Pololu list price #3415, 1 pc",
+  "buy": [
+   {
+    "label": "Pololu – VL53L1X ToF distance sensor carrier #3415",
+    "url": "https://www.pololu.com/product/3415",
+    "price": "$22.95"
+   }
+  ],
+  "custom": false,
+  "alt": "Generic VL53L1X modules are ~$6 on AliExpress. Mount behind a cover glass, away from radiant heat.",
+  "chk": {
+   "v": "ok",
+   "why": "The Pololu #3415 VL53L1X carrier is listed at $22.95 and marked Active.",
+   "date": "2026-11-29"
+  },
+  "fit": "Screws to the fixed frame above the drawer, looking down through a clear window to keep charcoal dust off; not on the drawer itself. Four-wire I2C to the controller; needs a small solder job for the header."
+ },
+ "g_thermocouple": {
+  "unit_usd": 45,
+  "basis": "Inconel 600 1/4\" x 12\" type K MI probes: $36 (Amazon B0HKSQ1PDR) to $55 (Evosensors)",
+  "buy": [
+   {
+    "label": "Evosensors - K1X-IN60-250-UX-12-SPCX type K Inconel 600 MI probe, 1/4\" x 12\"",
+    "url": "https://evosensors.com/products/k1x-in60-250-ux-12-spcx",
+    "price": "$55"
+   },
+   {
+    "label": "Amazon – search: type K thermocouple mineral insulated inconel 1/4 inch 12 inch",
+    "url": "https://www.amazon.com/s?k=type+K+thermocouple+mineral+insulated+inconel+1%2F4+inch+12+inch",
+    "price": "$12–25"
+   },
+   {
+    "label": "McMaster-Carr – thermocouples",
+    "url": "https://www.mcmaster.com/thermocouples/",
+    "price": "$40–70"
+   },
+   {
+    "label": "AliExpress – search: type K thermocouple 1100C mineral insulated",
+    "url": "https://www.aliexpress.com/w/wholesale-type-K-thermocouple-1100C-mineral-insulated.html",
+    "price": "$6–15"
+   }
+  ],
+  "custom": false,
+  "chk": {
+   "v": "ok",
+   "why": "Evosensors K1X-IN60-250-UX-12-SPCX is a type K, Inconel 600, 1/4\" x 12\" mineral-insulated probe that matches the spec, listed at $55 (price from the store listing in search; a direct page check was rate-limited). A 1/4\" NPT type K probe rated to 2012 F is $36 on Amazon. $18 only buys 304-stainless probes rated 500-600 C, too low for a 650 C bed.",
+   "date": "2026-11-29",
+   "mat": "Do not substitute the cheap 304-stainless probes (rated 0-500/600 C) in the bed; keep Inconel 600, and keep the plug and potted end (about 200 C max) outside the firebox."
+  },
+  "fit": "Slides through a 1/4\" compression fitting or bulkhead in the firebox wall so the tip sits in or just above the coals; the plug end stays outside the hot zone and type K extension wire runs to the board. Drill and spanner only."
+ },
+ "g_flux": {
+  "unit_usd": 15,
+  "basis": "DIY estimate: 30 mm copper disc (~$5) + fine type K bead (~$5) + high-temp black paint and ceramic standoff (~$5)",
+  "buy": [
+   {
+    "label": "McMaster-Carr – copper discs/blanks",
+    "url": "https://www.mcmaster.com/copper-discs/",
+    "price": "$5–10"
+   },
+   {
+    "label": "Amazon – search: type K thermocouple bead fiberglass",
+    "url": "https://www.amazon.com/s?k=type+K+thermocouple+bead+fiberglass",
+    "price": "$8–12 (5 pcs)"
+   }
+  ],
+  "custom": true,
+  "fab": [
+   {
+    "service": "Xometry - CNC turning in Copper C110",
+    "url": "https://www.xometry.com/capabilities/cnc-machining-service/cnc-copper/",
+    "process": "",
+    "est_usd": "instant quote from CAD; est. $40-80 each for 1-5 pcs"
+   },
+   {
+    "service": "DIY / SendCutSend",
+    "url": "https://sendcutsend.com/materials/metals",
+    "process": "copper disc laser/waterjet cut, peen thermocouple into a drilled hole, paint with Pyromark/high-temp black",
+    "est_usd": "$5–15",
+    "lead": "1 day DIY"
+   }
+  ],
+  "alt": "Commercial Schmidt-Boelter / Gardon heat-flux gauges exist but cost $1,000+; the blackened copper slug is the standard low-cost method.",
+  "chk": {
+   "v": "fab",
+   "why": "Custom part. A 34 mm x 9 mm C110 copper disc can be CNC-turned by Xometry (C110 copper is an instant-quote material for turning) or sawn and faced from 1-3/8\" C110 round bar on a lathe; it is too thick for SendCutSend copper, and the old McMaster copper-disc link could not be confirmed. $15 holds for DIY batches from bar stock; a one-off shop part costs more (roughly $40-80, estimate, needs a CAD quote).",
+   "date": "2026-11-29"
+  },
+  "fit": "Drill a small hole in the back, peen a fine type K bead into it and paint the face with high-temperature black (Pyromark), then mount the disc on a ceramic or thin stainless standoff at skewer height facing the coals. Needs a drill and punch (and a lathe if made from bar)."
+ },
+ "g_mist": {
+  "unit_usd": 38,
+  "basis": "Typical price: 24 V DC brass/stainless NC solenoid valve with food-grade (NSF-type) seals ~$20–30 + 2–3 brass misting nozzles ~$8–10",
+  "buy": [
+   {
+    "label": "Amazon – search: 24V DC solenoid valve 1/4 food grade stainless",
+    "url": "https://www.amazon.com/s?k=24V+DC+solenoid+valve+1%2F4+food+grade+stainless",
+    "price": "$20–35"
+   },
+   {
+    "label": "AliExpress – search: misting nozzle stainless 0.3mm",
+    "url": "https://www.aliexpress.com/w/wholesale-misting-nozzle-stainless-0.3mm.html",
+    "price": "$5–10 / set"
+   },
+   {
+    "label": "McMaster-Carr – misting nozzles",
+    "url": "https://www.mcmaster.com/misting-nozzles/",
+    "price": "$10–25 each"
+   }
+  ],
+  "custom": false,
+  "alt": "Needs pressurised water (mains via pressure reducer, or a small 24 V diaphragm pump + tank).",
+  "chk": {
+   "v": "check",
+   "why": "The valve is fine (U.S. Solid 1/4\" 24 V DC stainless, normally closed, Viton, rated for drinking water, $29.08, in stock), but 2-3 fine 0.3 mm misting nozzles pass only about 0.4 ml/s each at pump pressure, so a 1 s burst delivers about 1-2 ml, not the ~50 ml the role claims, and holes that small clog with ash and fat. Fix: use one small stainless hollow-cone or flat-fan nozzle of about 1-3 L/min (17-50 ml per second) behind a 100-mesh strainer, or change the role and the sim to the real 1-2 ml.",
+   "date": "2026-11-29"
+  },
+  "fit": "The valve screws onto a tee in the module's water line in the cool front bay (1/4\" NPT, PTFE tape, two spanners). Stainless tube with compression fittings runs to the nozzle, which clamps to a bracket on the grill side wall aimed under the skewer row; fit the strainer before the valve."
+ },
+ "g_board": {
+  "unit_usd": 120,
+  "basis": "Estimate: 4-layer ~150×100 mm board, JLCPCB/PCBWay PCBA at qty 5 incl. STM32G4, CAN-FD transceiver, 3× MAX31856, SSR/MOSFET outputs, 11 driver sockets (drivers not included)",
+  "buy": [],
+  "custom": true,
+  "fab": [
+   {
+    "service": "JLCPCB PCBA",
+    "url": "https://jlcpcb.com/pcb-assembly",
+    "process": "4-layer PCB + SMT assembly, qty 5",
+    "est_usd": "$400–700 for 5 boards",
+    "lead": "7–12 days + shipping"
+   },
+   {
+    "service": "PCBWay PCBA",
+    "url": "https://www.pcbway.com/pcb-assembly.html",
+    "process": "4-layer PCB + turnkey assembly, qty 5",
+    "est_usd": "$500–800 for 5 boards",
+    "lead": "10–15 days + shipping"
+   }
+  ],
+  "alt": "For the first prototype, a BigTreeTech Octopus Pro/Max (8 driver sockets, STM32H7, CAN) running Klipper-style firmware avoids a custom board.",
+  "chk": {
+   "v": "fab",
+   "why": "JLCPCB assembles 4-layer boards with SMT and through-hole parts (STM32G4, CAN-FD transceiver, MAX31856 chips, driver socket headers); about $120 each at qty 5 is plausible. Note: a TMC2209 (about 2 A RMS max) is marginal for the NEMA23 feeder ram, so plan a stronger driver (e.g. TMC5160 or an external driver) for that axis.",
+   "date": "2026-11-29"
+  },
+  "fit": "Mounts on standoffs in a vented box in the cool front bay behind the heat shield; the drivers plug into its sockets and motor, thermocouple and CAN cables plug in with locking connectors. Needs the PCB design finished first and an SWD programmer to flash it."
+ },
+ "g_drivers": {
+  "unit_usd": 7.5,
+  "basis": "3DJake BIGTREETECH TMC2209 V1.3 single listed $6.76 ex VAT; US packs ~$9–11 each",
+  "buy": [
+   {
+    "label": "3DJake – BIGTREETECH TMC2209 V1.3 stepper driver",
+    "url": "https://www.3djake.com/bigtreetech/stepper-motor-driver",
+    "price": "$6.76"
+   },
+   {
+    "label": "AliExpress – search: BIGTREETECH TMC2209",
+    "url": "https://www.aliexpress.com/w/wholesale-BIGTREETECH-TMC2209.html",
+    "price": "$5–9 each"
+   },
+   {
+    "label": "Amazon – search: BIGTREETECH TMC2209 V1.3",
+    "url": "https://www.amazon.com/s?k=BIGTREETECH+TMC2209+V1.3",
+    "price": "$35–45 (4–5 pack)"
+   }
+  ],
+  "custom": false,
+  "alt": "The NEMA23 ram motor needs more than a TMC2209's ~2 A RMS — use a TMC2226/TMC5160 module or a DM542-class driver for it.",
+  "chk": {
+   "v": "ok",
+   "why": "BIGTREETECH TMC2209 V1.3 is in stock at 3DJake for EUR 5.59 (about $6.50). Load sensing (StallGuard) only works in the quiet StealthChop mode, so jam detection has to be tuned per motor and speed. Count is 12 per grill (one per stepper, including the fuel lift); the NEMA23 ram needs a stronger driver.",
+   "date": "2026-11-29"
+  },
+  "fit": "Plugs into the board's driver sockets (check pin-1 orientation) with a stick-on heatsink; current and mode are set over UART in firmware. No tools needed."
+ },
+ "g_max31856": {
+  "unit_usd": 17.5,
+  "basis": "Adafruit list price #3263, 1–9 pcs",
+  "buy": [
+   {
+    "label": "Adafruit – Universal Thermocouple Amplifier MAX31856 Breakout #3263",
+    "url": "https://www.adafruit.com/product/3263",
+    "price": "$17.50"
+   }
+  ],
+  "custom": false,
+  "alt": "On the production board the bare MAX31856 IC (~$8 at Digi-Key/LCSC) replaces the breakouts.",
+  "chk": {
+   "v": "ok",
+   "why": "Adafruit Universal Thermocouple Amplifier MAX31856 breakout #3263, $17.50, in stock.",
+   "date": "2026-11-29"
+  },
+  "fit": "Prototype: solder the headers and mount the breakout on standoffs beside the board, wired by SPI; the thermocouple goes into its screw terminal via type K extension wire. In production the chip sits on the module board."
+ },
+ "g_ssr": {
+  "unit_usd": 62,
+  "basis": "Crydom/Sensata D2425 25 A — Digi-Key regional pages ~£45/€49/$62 per piece",
+  "buy": [
+   {
+    "label": "Master Electronics - Sensata Crydom D2425 SSR 25 A",
+    "url": "https://masterelectronics.com/en/productdetail/sensata-crydom/d2425-45158169.html",
+    "price": "$57.19"
+   },
+   {
+    "label": "Digi-Key – Sensata Crydom D2425 SSR 25 A",
+    "url": "https://www.digikey.com/en/products/detail/sensata-crydom/D2425/139477",
+    "price": "≈$62"
+   },
+   {
+    "label": "Digi-Key – search: SSR 25A panel mount",
+    "url": "https://www.digikey.com/en/products/result?keywords=SSR%2025A%20panel%20mount",
+    "price": "$25–70"
+   }
+  ],
+  "custom": false,
+  "alt": "Omron G3NA-225B (~$40) is a cheaper genuine option. Avoid $8 'Fotek' SSRs — many are counterfeit and underrated.",
+  "chk": {
+   "v": "ok",
+   "why": "Sensata Crydom D2425 (25 A, 24-280 VAC, 3-32 VDC control) is in stock at Master Electronics for $57.19. It is oversized for a ~300 W igniter (~1.3 A), which is fine. SSRs usually fail shorted, so put a relay or contactor that the safe-state logic can open in series with it.",
+   "date": "2026-11-29"
+  },
+  "fit": "Bolts with two M4 screws and a thermal pad to a small heatsink or metal plate in the cool bay; mains side wired with ferrules under a finger-safe cover, control side to the board. Needs someone competent with 230 V wiring."
+ },
+ "g_wiring": {
+  "unit_usd": 90,
+  "basis": "Estimate per module: ~20 m PTFE/silicone wire (~$25), type K extension cable (~$10), ceramic terminal blocks (~$10), connectors/ferrules (~$20), short drag-chain and glass-fibre sleeving (~$25)",
+  "buy": [
+   {
+    "label": "RS Components - Alpha Wire 5856 PTFE hook-up wire, 20 AWG, 30 m",
+    "url": "https://uk.rs-online.com/web/p/hook-up-wire/1771264",
+    "price": "about GBP 71 ex VAT per 30 m"
+   },
+   {
+    "label": "Amazon – search: PTFE high temperature wire 20 AWG",
+    "url": "https://www.amazon.com/s?k=PTFE+high+temperature+wire+20+AWG",
+    "price": "$15–30 / 30 m"
+   },
+   {
+    "label": "AliExpress – search: ceramic terminal block high temperature",
+    "url": "https://www.aliexpress.com/w/wholesale-ceramic-terminal-block-high-temperature.html",
+    "price": "$5–10 / set"
+   },
+   {
+    "label": "McMaster-Carr – high-temperature wire",
+    "url": "https://www.mcmaster.com/high-temperature-wire/",
+    "price": "$1–3 / ft"
+   }
+  ],
+  "custom": false,
+  "chk": {
+   "v": "ok",
+   "why": "Kit estimate, parts are stock: 20 AWG PTFE wire such as Alpha Wire 5856 (200 C, 600 V, 30 m reel) is about GBP 71 ex VAT at RS, and fibreglass type K wire is $21.49 per 10 yd on Amazon. With generic PTFE wire the kit is about $90; with branded wire closer to $120-130.",
+   "date": "2026-11-29",
+   "mat": "PTFE and silicone are good to about 200 C only; igniter leads and anything close to the firebox wall need mica/glass high-temperature wire (about 450 C) and ceramic terminal blocks."
+  },
+  "fit": "Cut to length in place: run PTFE/silicone wire through the cool bay in sleeving, use ceramic terminal blocks where wires meet hot parts, and crimp ferrules and connectors at the board. Needs a crimp tool and basic electrical skill."
+ },
+ "g_ashfunnel": {
+  "unit_usd": 55,
+  "basis": "Estimate: 4 trapezoid panels 1.5 mm 304, laser + bend, welded/riveted seams — SendCutSend/JLCCNC ranges",
+  "buy": [],
+  "custom": true,
+  "fab": [
+   {
+    "service": "SendCutSend",
+    "url": "https://sendcutsend.com/bending/",
+    "process": "laser cut + bend 1.5 mm 304, rivet/weld locally",
+    "est_usd": "$45–80",
+    "lead": "4–8 days"
+   },
+   {
+    "service": "JLCCNC",
+    "url": "https://jlccnc.com/sheet-metal-fabrication",
+    "process": "laser cut + bend + weld 1.5 mm 304",
+    "est_usd": "$30–60 + shipping",
+    "lead": "8–15 days"
+   }
+  ],
+  "chk": {
+   "v": "fab",
+   "why": "Four bent 1.5 mm 304 panels, well within SendCutSend's sheet size and bending service (0.060 in 304), then riveted or welded locally. $55 is in range.",
+   "date": "2026-11-29"
+  },
+  "fit": "Hangs from the firebox under the grate and guides ash into the drawer. Fit it before the grate and the drawer runners. Needs a pop-rivet tool or TIG for the seams."
+ },
+ "g_coolfan": {
+  "unit_usd": 15,
+  "basis": "Typical marketplace price for a 24 V 80×25 mm ball-bearing fan (~$8–12) + washable filter/grille (~$4)",
+  "buy": [
+   {
+    "label": "Digi-Key - NMB 08025SE-24R-FT-DW 24 V 80 mm fan (+ Parts Express 250-070 filter $2.29, https://www.parts-express.com/Cooling-Fan-Filter-Assembly-80-x-80mm-250-070)",
+    "url": "https://www.digikey.com/en/products/detail/nmb-technologies-corporation/08025SE-24R-FT-DW/16399691",
+    "price": "$13.55"
+   },
+   {
+    "label": "Amazon – search: 24V 80mm fan with filter",
+    "url": "https://www.amazon.com/s?k=24V+80mm+fan+with+filter",
+    "price": "$10–18"
+   },
+   {
+    "label": "Digi-Key – search: 24VDC 80mm fan",
+    "url": "https://www.digikey.com/en/products/result?keywords=24VDC%2080mm%20fan",
+    "price": "$10–25"
+   }
+  ],
+  "custom": false,
+  "chk": {
+   "v": "ok",
+   "why": "NMB 08025SE-24R-FT-DW (24 V, 80 x 25 mm) is $13.55 at Digi-Key, in stock, and an 80 mm filter assembly is $2.29 at Parts Express: about $16 in total.",
+   "date": "2026-11-29"
+  },
+  "fit": "Screws behind the louvre in the drive box's front service panel with four M4 screws, filter on the intake side, wired to a 24 V PWM header. It blows room air into the closed box so that air leaks out of the four mast slots and keeps ash and smoke out. The ram, plough and fuel-lift motors are at the rear, outside this box."
+ },
+ "s_rail_x": {
+  "unit_usd": 32,
+  "basis": "Per metre of rail incl. share of carriages: generic HGR20 rail ~$20–25/m + HGH20CA blocks ~$12–48 each (eBay HGH20CA ~$48 genuine, ~$12 generic) — estimate from marketplace listings",
+  "buy": [
+   {
+    "label": "VXB - HGR20 1000 mm linear guide rail kit (2 rails + 4 HGH20CA blocks)",
+    "url": "https://vxb.com/products/heavy-duty-hgr20-1000mm-linear-guide-rail-kit-with",
+    "price": "$118.87 per kit (2 m of rail)"
+   },
+   {
+    "label": "AliExpress – search: HGR20 linear rail 3000mm HGH20CA",
+    "url": "https://www.aliexpress.com/w/wholesale-HGR20-linear-rail-3000mm-HGH20CA.html",
+    "price": "$20–30 / m + $10–15 / carriage"
+   },
+   {
+    "label": "Bearings Canada – HGH20CA carriage for HGR20",
+    "url": "https://bearingscanada.com/products/block-carriage-hgh20ca-for-hgr20-linear-slide-rail",
+    "price": "CA$47.57 each"
+   },
+   {
+    "label": "eBay – search: HIWIN HGR20 rail",
+    "url": "https://www.ebay.com/sch/i.html?_nkw=HIWIN+HGR20+rail",
+    "price": "$60–120 / m genuine"
+   }
+  ],
+  "custom": false,
+  "alt": "Over 3 m, generic rails ship in 2 butt-jointed pieces — fine for X; specify matched joint ends.",
+  "chk": {
+   "v": "ok",
+   "why": "HGR20 kits (2 x 1000 mm rails + 4 HGH20CA carriages) sell for $62.05 at Home Depot (about $31 per metre of rail) and $118.87 at VXB; AliExpress rail is $20-30/m. $32 per metre is right for budget rail, low for branded (HIWIN) rail.",
+   "date": "2026-11-29"
+  },
+  "fit": "Each rail segment bolts to the top of the 40x80 beam with M5 screws at 60 mm pitch into T-nuts. Joints between modules must be square-cut and lined up with a straightedge so carriages roll across without a bump; slide the carriages on before the last segment is bolted down."
+ },
+ "s_rack": {
+  "unit_usd": 50,
+  "basis": "Amazon HARFINGTON M1.5 15x15 rack $29.39 per 500 mm = ~$59/m; Zoro KHK S45C 1 m $145.99; AliExpress ~$15-25/m unconfirmed",
+  "buy": [
+   {
+    "label": "Amazon - HARFINGTON M1.5 gear rack 15 x 15 x 500 mm, 45# steel",
+    "url": "https://www.amazon.com/HARFINGTON-15mmx15mmx500mm-Straight-Machines-Automotive/dp/B0C5T1SD2S",
+    "price": "$29.39 per 500 mm"
+   },
+   {
+    "label": "AliExpress – search: gear rack module 1.5 1000mm",
+    "url": "https://www.aliexpress.com/w/wholesale-gear-rack-module-1.5-1000mm.html",
+    "price": "$12–22 / m"
+   },
+   {
+    "label": "McMaster-Carr – metric gear racks",
+    "url": "https://www.mcmaster.com/metric-gear-racks/",
+    "price": "$50–90 / m"
+   }
+  ],
+  "custom": false,
+  "alt": "Helical M1.5 rack (CNC-router type) runs quieter; add a matching 20–25 T pinion with 8 mm bore.",
+  "chk": {
+   "v": "ok",
+   "why": "HARFINGTON M1.5 15 x 15 x 500 mm 45# steel rack is $29.39 on Amazon (about $59/m); a KHK S45C 1 m rack is $145.99 at Zoro. $22/m needs bulk AliExpress/Alibaba rack, which was not confirmed.",
+   "date": "2026-11-29",
+   "mat": "Plain C45 steel rack will rust in kitchen steam and grease; oil it, or buy zinc-plated or stainless rack."
+  },
+  "fit": "Racks without holes must be drilled and screwed (M5/M6) to the side of the beam. Set each joint between module segments with a short gauge rack meshed across it so the tooth pitch carries on; the X-motor pinion is pre-loaded against the rack with a slotted or eccentric mount."
+ },
+ "s_x_motor": {
+  "unit_usd": 88,
+  "basis": "StepperOnline list price TS-series 2.0 Nm NEMA23 closed-loop kit (1-CLTS20-V41)",
+  "buy": [
+   {
+    "label": "StepperOnline – TS series 2.0 Nm NEMA23 closed-loop kit",
+    "url": "https://www.omc-stepperonline.com/ts-series-1-axis-2-0nm-283-28oz-in-nema-23-closed-loop-stepper-kit-w-2m-cable-1-clts20",
+    "price": "$88.46"
+   },
+   {
+    "label": "StepperOnline – TS series 3.0 Nm NEMA23 closed-loop kit (1-CL57T-S30A)",
+    "url": "https://www.omc-stepperonline.com/ts-series-3-0-nm-424-92oz-in-1-axis-closed-loop-stepper-cnc-kit-nema-23-motor-driver-w-2m-cable-1-cl57t-s30a",
+    "price": "$72.78"
+   }
+  ],
+  "custom": false,
+  "chk": {
+   "v": "ok",
+   "why": "StepperOnline TS-series 2.0 Nm NEMA23 closed-loop kit (motor + driver, 1-CLTS20-V41), $88.46, in stock.",
+   "date": "2026-11-29"
+  },
+  "fit": "Bolts to the gantry carriage plate with four M5 screws, with the pinion fixed on its shaft (set screw on the flat); the driver mounts in a box on the carriage or in the cabinet and the cable runs through the drag chain. Set the rack mesh before tightening."
+ },
+ "s_z_axis": {
+  "unit_usd": 180,
+  "basis": "StepperOnline 1-CL57T-S12-V41 $55.82 + VXB SFU1605 500 mm BK/BF kit $88.88 + 2 short linear guides ~$35",
+  "buy": [
+   {
+    "label": "VXB - SFU1605 500 mm ball screw kit with BK/BF supports",
+    "url": "https://vxb.com/products/sfu1605-500mm-ball-screw-bk-bf-kit",
+    "price": "$88.88"
+   },
+   {
+    "label": "AliExpress – search: SFU1605 500mm ball screw BK12 BF12",
+    "url": "https://www.aliexpress.com/w/wholesale-SFU1605-500mm-ball-screw-BK12-BF12.html",
+    "price": "$35–60"
+   },
+   {
+    "label": "StepperOnline – TS series 1.2 Nm NEMA23 closed-loop kit (1-CL57T-S12-V41)",
+    "url": "https://omc-stepperonline.com/ts-series-1-2-nm-170oz-in-1-axis-closed-loop-stepper-cnc-kit-nema-23-motor-driver-1-cl57t-s12-v41",
+    "price": "$61"
+   }
+  ],
+  "custom": false,
+  "alt": "A ready-made 'linear module/slide table SFU1605 400 mm' (~$90–150) includes rails and carriage.",
+  "chk": {
+   "v": "ok",
+   "why": "Parts are stock: StepperOnline 1.2 Nm closed-loop NEMA23 kit (1-CL57T-S12-V41) $55.82, in stock, and an SFU1605 500 mm ball screw with BK/BF supports at VXB for $88.88. With two linear guides for the fork carriage (~$30-40) the axis costs about $175-185, not $115. A 5 mm-pitch ball screw can drive backwards, so check the fork does not drop when power is cut, or use a brake motor.",
+   "date": "2026-11-29"
+  },
+  "fit": "The BK/BF screw supports bolt to a vertical plate on the gantry carriage, with the motor on top through a flexible coupling; two guide rails beside the screw carry the fork plate. Screw and guides must be aligned with a dial indicator or careful shimming."
+ },
+ "s_gantry_frame": {
+  "unit_usd": 24,
+  "basis": "Per metre: generic 40×80 (8-series slot 10) ~$16–20/m + brackets/T-nuts amortised; Misumi HFS8-4080 ~$35–45/m (price on regional site, not loaded)",
+  "buy": [
+   {
+    "label": "Amazon - 4080 aluminium extrusion profile, 2 x 1000 mm",
+    "url": "https://www.amazon.com/Aluminum-Extrusion-Profile-Profiles-Anodized/dp/B0DLGHPCPG",
+    "price": "$56.99 for 2 m"
+   },
+   {
+    "label": "Misumi – HFS8-4080 aluminium extrusion 40×80",
+    "url": "https://uk.misumi-ec.com/vona2/detail/110302690560/",
+    "price": "≈$35–45 / m (cut to length)"
+   },
+   {
+    "label": "Amazon – search: 4080 aluminum extrusion 1000mm",
+    "url": "https://www.amazon.com/s?k=4080+aluminum+extrusion+1000mm",
+    "price": "$25–40 / m"
+   },
+   {
+    "label": "AliExpress – search: 4080 aluminum profile",
+    "url": "https://www.aliexpress.com/w/wholesale-4080-aluminum-profile.html",
+    "price": "$12–20 / m + shipping"
+   }
+  ],
+  "custom": false,
+  "chk": {
+   "v": "ok",
+   "why": "40x80 T-slot aluminium extrusion, 2 x 1000 mm, silver anodised, $56.99 on Amazon (about $28.50/m). $24/m is close enough; joint plates and brackets add a little.",
+   "date": "2026-11-29"
+  },
+  "fit": "Beam segments butt end to end with steel joint plates and M8 bolts into T-nuts, and brackets fix the uprights to the module frames. Square each joint and level the whole run before the rails and rack go on. Hex keys only."
+ },
+ "s_gripper": {
+  "unit_usd": 95,
+  "basis": "DS3218 servo ~$15 + laser-cut/bent 2–3 mm stainless fork beam and hooks ~$60–90 (SendCutSend range) + fasteners",
+  "buy": [
+   {
+    "label": "Amazon – search: DS3218 servo 20kg",
+    "url": "https://www.amazon.com/s?k=DS3218+servo+20kg",
+    "price": "$14–20"
+   }
+  ],
+  "custom": true,
+  "fab": [
+   {
+    "service": "SendCutSend",
+    "url": "https://sendcutsend.com/bending/",
+    "process": "laser cut + bend 2–3 mm 304 fork beam + hooks",
+    "est_usd": "$60–100",
+    "lead": "4–8 days"
+   },
+   {
+    "service": "PCBWay sheet metal",
+    "url": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/bending.html",
+    "process": "laser cut + bend 2–3 mm 304",
+    "est_usd": "$40–70 + shipping",
+    "lead": "10–20 days"
+   }
+  ],
+  "chk": {
+   "v": "fab",
+   "why": "SendCutSend laser-cuts and bends 304 stainless in the needed 2-3 mm thickness, and a 560 mm part is within its flat and bend size limits. The DS3218 20 kg metal-gear servo is $11.99-13.98 on Amazon. $95 is plausible. The servo is rated to only about 50-60 C, so it must sit at the cool handle end or behind a shield, not over the coals.",
+   "date": "2026-11-29"
+  },
+  "fit": "Bolts to the bottom of the Z carriage plate (M5/M6). The servo screws to its bracket on the fork and drives the clamp arm through a metal horn; set the hook spacing to the skewer length before tightening. Hand tools."
+ },
+ "s_cable_chain": {
+  "unit_usd": 20,
+  "basis": "Amazon closed 25x38 mm chain $19.99 per 1 m; other listings $27-30",
+  "buy": [
+   {
+    "label": "Amazon - closed plastic cable drag chain 25 x 38 mm, 1 m",
+    "url": "https://www.amazon.com/Plastic-Carrier-Connectors-Electrical-Machines/dp/B07KSRZDGP",
+    "price": "$19.99 per 1 m"
+   },
+   {
+    "label": "AliExpress – search: drag chain 25x38",
+    "url": "https://www.aliexpress.com/w/wholesale-drag-chain-25x38.html",
+    "price": "$6–12 / m"
+   },
+   {
+    "label": "Amazon – search: cable drag chain 25x38mm 1m",
+    "url": "https://www.amazon.com/s?k=cable+drag+chain+25x38mm+1m",
+    "price": "$12–20 / m"
+   },
+   {
+    "label": "igus – e-chain configurator/shop",
+    "url": "https://www.igus.com/energy-chain",
+    "price": "$50–80 / m"
+   }
+  ],
+  "custom": false,
+  "chk": {
+   "v": "ok",
+   "why": "Closed 25 x 38 mm nylon drag chain, 1 m, is $19.99 on Amazon; others are $27-30. $10/m would need AliExpress, which was not confirmed. On a long line the chain must lie in a guide tray, as a long unsupported chain sags.",
+   "date": "2026-11-29"
+  },
+  "fit": "The fixed end bolts to the beam at mid-travel and the moving end to the carriage; the chain lies in a tray along the beam. Extra links snap on by hand when modules are added; the cable inside must be cut for the longest line from the start."
+ },
+ "s_gantry_board": {
+  "unit_usd": 80,
+  "basis": "Estimate: small 2-layer STM32G4 + CAN-FD + step/dir outputs board, JLCPCB/PCBWay PCBA qty 5",
+  "buy": [],
+  "custom": true,
+  "fab": [
+   {
+    "service": "JLCPCB PCBA",
+    "url": "https://jlcpcb.com/pcb-assembly",
+    "process": "2-layer PCB + SMT assembly, qty 5",
+    "est_usd": "$200–400 for 5",
+    "lead": "7–12 days + shipping"
+   },
+   {
+    "service": "PCBWay PCBA",
+    "url": "https://www.pcbway.com/pcb-assembly.html",
+    "process": "2-layer PCB + assembly, qty 5",
+    "est_usd": "$250–450 for 5",
+    "lead": "10–15 days + shipping"
+   }
+  ],
+  "alt": "Prototype: BigTreeTech EBB/Manta-class board or an STM32 Nucleo-G474 + SN65HVD230 transceiver.",
+  "chk": {
+   "v": "fab",
+   "why": "JLCPCB assembles small 2-layer boards (STM32G4, CAN-FD transceiver, step/dir outputs, limit-switch inputs); about $80 each at qty 5 is plausible.",
+   "date": "2026-11-29"
+  },
+  "fit": "Mounts on standoffs in a small box on the gantry carriage or at the cabinet end; motor, limit-switch and CAN cables plug in, with the moving cables run through the drag chain. Needs an SWD programmer to flash it."
+ },
+ "s_mag_body": {
+  "unit_usd": 2400,
+  "basis": "Estimate: ~45 kg 304 sheet cut and bent ($700–900) + PU/PIR insulation and door gaskets (~$300) + two glass refrigerator doors ($600–900) + TIG welding and foaming labour ($500+).",
+  "buy": [
+   {
+    "label": "WebstaurantStore – Avantco APT-48-HC 47\" 2-door refrigerated sandwich prep table",
+    "url": "https://www.webstaurantstore.com/avantco-apt-48-hc-47-2-door-refrigerated-sandwich-prep-table/178APT48HC.html",
+    "price": "$1,329.00"
+   },
+   {
+    "label": "eBay – search: used refrigerated sandwich prep table 48",
+    "url": "https://www.ebay.com/sch/i.html?_nkw=refrigerated+sandwich+prep+table+48",
+    "price": "$400–1,000 used"
+   }
+  ],
+  "custom": true,
+  "fab": [
+   {
+    "service": "Xometry",
+    "url": "https://www.xometry.com/capabilities/sheet-metal-fabrication/stainless-steel/",
+    "process": "custom route: 304 inner/outer skins, foamed PU or PIR panels, gasketed lid",
+    "est_usd": "$900–1,500",
+    "lead": "2–4 weeks"
+   },
+   {
+    "service": "Local shop",
+    "url": "https://sendcutsend.com/stainless-steel",
+    "process": "any local laser-cut/bending shop for skins, insulate with PIR board",
+    "est_usd": "$600–1,000",
+    "lead": "2–3 weeks"
+   }
+  ],
+  "alt": "The prep-table route already includes NSF food-zone finish, refrigeration and a thermostat — usually cheaper and certifiable vs. a custom box + s_mag_cooling.",
+  "chk": {
+   "v": "check",
+   "why": "$1,100 is far too low for a ~100 kg insulated two-chamber 304 cabinet with two glass doors at 800×1000×1330 mm. The linked Avantco APT-48-HC prep table ($1,329 at WebstaurantStore) is only 42.4 in (1077 mm) tall and has one open box, so it cannot hold the 1370 mm racks or give two sealed chambers; it is not a substitute. Fix: make the skins at OSHCut (the 1330 mm panels exceed SendCutSend's 1118 mm and JLCCNC's 800 mm limits), have them welded and PU/PIR-foamed locally, and buy commercial glass doors and gaskets, or get a quote from a refrigerated-cabinet maker.",
+   "date": "2026-11-29"
+  },
+  "fit": "Stands on its levelling feet and bolts to the neighbouring module through the link kit. Foam and seal the shell before fitting the racks, evaporators and hatches. Needs a stainless TIG welder and someone experienced in foamed refrigerator panels and door seals."
+ },
+ "s_mag_cooling": {
+  "unit_usd": 640,
+  "basis": "Embraco R290 1/3+ HP condensing unit at $640 (homelectrical.com). Refrigerant charge and technician labour are extra.",
+  "buy": [
+   {
+    "label": "eBay – Secop BD35F 12/24 V compressor + module unit (101Z0200 + 101N0212)",
+    "url": "https://www.ebay.com/itm/152078401902",
+    "price": "≈$399"
+   },
+   {
+    "label": "Secop – BD35F product page (pack codes, distributors)",
+    "url": "https://www.secop.com/products/product-selector/application-search/variants/101Z0200",
+    "price": "distributor quote"
+   }
+  ],
+  "custom": false,
+  "alt": "Complete marine/RV kits (Vitrifrigo ND35, Isotherm ASU) add condenser + evaporator plate for ~$600–900. Not needed if s_mag_body is a prep table.",
+  "chk": {
+   "v": "check",
+   "why": "The eBay listing is a BD35F (101Z0200), not the BD50F named in the material. Even a BD50F gives only about 150–190 W at −10 °C evaporating, too little for a ~700 L glass-door cabinet with an opening hatch beside a 650 °C grill (estimated load 250–350 W), and the kit has no condenser. Fix: use a mains R290 condensing unit of about 1/3 HP, for example the Embraco unit listed at $640, sized and charged by a refrigeration technician.",
+   "date": "2026-11-29",
+   "mat": "A 12/24 V DC fridge compressor (BD35F/BD50F) is too small for two ~350 L glass-door chambers next to a grill. Use a mains R290 condensing unit (compressor, condenser and fan) sized by a refrigeration engineer."
+  },
+  "fit": "Mount on rubber feet in the ventilated base, with condenser air drawn from the floor side and kept away from grill exhaust. Brazing, vacuum, charging and leak testing need a certified refrigeration technician; R290 is flammable."
+ },
+ "s_mag_lid": {
+  "unit_usd": 130,
+  "basis": "Progressive Automations PA-14 mini actuator from $109 (12 V); MRO Supply 24 VDC 4\" 150 lb variant $155.72",
+  "buy": [
+   {
+    "label": "Progressive Automations – PA-14 mini linear actuator",
+    "url": "https://progressiveautomations.com/products/mini-linear-actuator",
+    "price": "from $109"
+   },
+   {
+    "label": "MRO Supply – PA-14-4-150-24VDC",
+    "url": "https://www.mrosupply.com/linear-motion/6425832_pa-14-4-150-24vdc_mro-supply/",
+    "price": "$155.72"
+   },
+   {
+    "label": "AliExpress – search: 24V linear actuator 150mm",
+    "url": "https://www.aliexpress.com/w/wholesale-24V-linear-actuator-150mm.html",
+    "price": "$25–45"
+   }
+  ],
+  "custom": false,
+  "alt": "Generic 24 V actuators (~$35) work but have no feedback; pick a version with limit switches or a potentiometer.",
+  "chk": {
+   "v": "ok",
+   "why": "The PA-14 is a live off-the-shelf actuator: Progressive Automations sells it from $109, and MRO Supply lists the PA-14-4-150-24VDC at $155.72. That listing is the 4 in stroke, 150 lb version; order the 6 in (150 mm) stroke in 24 V with a lighter, faster force rating for a 130 mm hatch.",
+   "date": "2026-11-29"
+  },
+  "fit": "Clevis-mount the actuator on the chamber roof outside the cold zone, or in a sealed pocket away from condensation, pushing the hatch along two small guide rails. Fit the rails and hatch seal first; basic mechanical fitting, with the built-in limit switches or a sensor for open/closed feedback."
+ },
+ "s_mag_rack": {
+  "unit_usd": 750,
+  "basis": "Estimate: ~6 m stainless 06B chain with attachments ($200–450) + 4 stainless 15T sprockets (~$21 each at 123bearing) + 42 laser-cut cradles (~$100) + two 1370 mm 304 side frames at OSHCut (~$150).",
+  "buy": [
+   {
+    "label": "McMaster-Carr – ANSI/ISO roller chain with attachment links",
+    "url": "https://www.mcmaster.com/roller-chain/",
+    "price": "$25–45/m stainless"
+   },
+   {
+    "label": "AliExpress – search: 06B stainless roller chain attachment",
+    "url": "https://www.aliexpress.com/w/wholesale-06B-stainless-roller-chain-attachment.html",
+    "price": "$8–20/m"
+   }
+  ],
+  "custom": true,
+  "fab": [
+   {
+    "service": "SendCutSend",
+    "url": "https://sendcutsend.com/bending/",
+    "process": "laser cut + bend 1.5 mm 304 cradles and side frames",
+    "est_usd": "$80–150 per rack set",
+    "lead": "4–8 days"
+   },
+   {
+    "service": "JLCCNC",
+    "url": "https://jlccnc.com/sheet-metal-fabrication",
+    "process": "laser cut + bend 1.5 mm 304 cradles and side frames",
+    "est_usd": "$80–150 per rack set",
+    "lead": "8–15 days"
+   }
+  ],
+  "alt": "Off-the-shelf vertical carousels (Kardex Megamat, Modula) do the same job for parts storage but are far too big; a small custom loop is the realistic route.",
+  "chk": {
+   "v": "check",
+   "why": "The basis does not add up. It counts 28 cradles where design.md says 42, and it prices ~3.2 m of chain when two loops around a 1370 mm rack need about 6 m. Stainless 06B chain is about €25–70 per metre, attachment links are quote-only, and $380 cannot cover chain, four stainless sprockets, cradles and side frames. The 1370 mm side frames also exceed the SendCutSend and JLCCNC size limits. Fix: re-cost with 6 m of chain and get K1 attachment chain quoted, for example from TYMA; have the frames made at OSHCut.",
+   "date": "2026-11-29"
+  },
+  "fit": "The side frames bolt to the cabinet floor and roof. Fit shafts, bearings and sprockets, then join and tension both chains in phase before hanging the cradles. Needs accurate shaft alignment and basic machine-shop skills."
+ },
+ "s_mag_drive": {
+  "unit_usd": 95,
+  "basis": "NEMA23 stepper (~$30) + 1:20 worm gearbox (~$60), StepperOnline / AliExpress range",
+  "buy": [
+   {
+    "label": "StepperOnline – 23HS30-2804S-RV30-G20 NEMA23 + 20:1 NMRV30 worm gearbox",
+    "url": "https://www.omc-stepperonline.com/nema-23-stepper-motor-l-76mm-gear-ratio-20-1-worm-gearbox-nmrv30-worm-gear-speed-reducer-23hs30-2804s-rv30-g20",
+    "price": "$62.78"
+   },
+   {
+    "label": "StepperOnline – search: worm gearbox",
+    "url": "https://www.omc-stepperonline.com/index.php?route=product/search&search=worm%20gearbox",
+    "price": "$55–80"
+   },
+   {
+    "label": "AliExpress – search: NEMA23 worm gear reducer 20:1",
+    "url": "https://www.aliexpress.com/w/wholesale-nema23-worm-gear-reducer.html",
+    "price": "$35–60"
+   }
+  ],
+  "custom": false,
+  "chk": {
+   "v": "ok",
+   "why": "StepperOnline lists exactly this combination (NEMA23 76 mm, 2.8 A, with an NMRV30 20:1 worm) at $62.78. A 20:1 NMRV30 is about 73% efficient and is NOT self-locking (the list now says so): the rack holds only while the stepper is energised, and the 2.8 A motor needs a stronger driver than a TMC2209.",
+   "date": "2026-11-29",
+   "mat": "Not self-locking at 20:1 (about 73% efficient). If a loaded rack must hold with the power off, use a 50:1–60:1 worm or add a spring-applied brake."
+  },
+  "fit": "Bolt the gearbox flange to a plate on the rack frame, outside the cold chamber if possible, and key the hollow output to the drive shaft. The driver must supply 2.8 A, which is beyond a TMC2209."
+ },
+ "s_mag_sensors": {
+  "unit_usd": 12,
+  "basis": "M12 inductive proximity sensor, 24 V PNP, typical price",
+  "buy": [
+   {
+    "label": "Zoro – Autonics PRCM12-4DP inductive proximity sensor M12 PNP",
+    "url": "https://www.zoro.com/autonics-proximity-sensor-inductive-12-mm-round-prcm12-4dp/i/G5581493/",
+    "price": "$31.49"
+   },
+   {
+    "label": "Amazon – search: M12 inductive proximity sensor 24V",
+    "url": "https://www.amazon.com/s?k=M12+inductive+proximity+sensor+24V",
+    "price": "$8–20"
+   },
+   {
+    "label": "AliExpress – search: M12 inductive proximity sensor 24V",
+    "url": "https://www.aliexpress.com/w/wholesale-M12-inductive-proximity-sensor-24V.html",
+    "price": "$3–6"
+   }
+  ],
+  "custom": false,
+  "chk": {
+   "v": "ok",
+   "why": "A stock part: Zoro lists the Autonics PRCM12-4DP (M12, 4 mm range, PNP, 12–24 V) at $31.49. The $12 budget matches the generic sensors linked; a branded IP67 one is worth the extra inside a wet, cold chamber.",
+   "date": "2026-11-29"
+  },
+  "fit": "Screws into an M12 hole in a bracket facing a steel flag or chain link, 2–3 mm away, and is wired to a 24 V input on the module board. Use a sealed cable gland because of fridge condensation; basic wiring."
+ },
+ "s_mag_board": {
+  "unit_usd": 70,
+  "basis": "Estimate: small STM32G4 + CAN-FD board with actuator H-bridge, thermostat input, LED output — JLCPCB/PCBWay PCBA qty 5",
+  "buy": [],
+  "custom": true,
+  "fab": [
+   {
+    "service": "JLCPCB PCBA",
+    "url": "https://jlcpcb.com/pcb-assembly",
+    "process": "2-layer PCB + SMT assembly, qty 5",
+    "est_usd": "$200–350 for 5",
+    "lead": "7–12 days + shipping"
+   },
+   {
+    "service": "PCBWay PCBA",
+    "url": "https://www.pcbway.com/pcb-assembly.html",
+    "process": "2-layer PCB + assembly, qty 5",
+    "est_usd": "$250–400 for 5",
+    "lead": "10–15 days + shipping"
+   }
+  ],
+  "chk": {
+   "v": "fab",
+   "why": "This is a custom PCB that JLCPCB can make and assemble (STM32G4 + CAN-FD transceiver, 100×70 mm), and $70 is plausible at small quantities. However, the TMC2209 named in design.md cannot drive the 2.8 A NEMA23 rack motors (it is good for about 2 A RMS), so the board needs a TMC5160/TMC2160 power stage or external DM542-class drivers.",
+   "date": "2026-11-29",
+   "mat": "The TMC2209 is undersized for the 2.8 A NEMA23 rack motors; use a TMC5160/TMC2160 stage or external drivers."
+  },
+  "fit": "Mount it on standoffs in a sealed IP54 box outside the cold chamber, with CAN and 24 V brought through the link connectors. Needs PCB design, firmware and a factory-assembled order."
+ },
+ "s_pass_body": {
+  "unit_usd": 450,
+  "basis": "Estimate: ~25 kg 304 sheet ($150–200) + cutting and bending (~$150) + local TIG welding and finishing (~$150).",
+  "buy": [],
+  "custom": true,
+  "fab": [
+   {
+    "service": "OSHCut",
+    "url": "https://www.oshcut.com/materialdetails/stainless-steel-304-4-finish-with-top-film",
+    "process": "304 #4 brushed stainless, laser cut + bending",
+    "est_usd": "instant online quote"
+   },
+   {
+    "service": "SendCutSend",
+    "url": "https://sendcutsend.com/bending/",
+    "process": "laser cut + bend 1.5 mm 304 shelf + dividers",
+    "est_usd": "$150–250",
+    "lead": "4–8 days"
+   },
+   {
+    "service": "JLCCNC",
+    "url": "https://jlccnc.com/sheet-metal-fabrication",
+    "process": "laser cut + bend + weld 1.5 mm 304",
+    "est_usd": "$90–160 + shipping",
+    "lead": "8–15 days"
+   }
+  ],
+  "alt": "An off-the-shelf heated shelf/strip warmer (e.g. Hatco-type, $300–600) can replace body + heaters.",
+  "chk": {
+   "v": "fab",
+   "why": "This is a custom 304 shelf frame. The 1260 mm uprights exceed SendCutSend's 1118 mm and JLCCNC's 800 mm limits, but OSHCut cuts and bends 304 #4 up to 119×59 in, with local TIG welding for the frame. $200 is too low for 25 kg of fabricated stainless.",
+   "date": "2026-11-29"
+  },
+  "fit": "A welded frame on four levelling feet, bolted to the last grill module with the link kit. Fit the heater plates and wiring channels before the shelves go on. Needs a stainless TIG welder."
+ },
+ "s_pass_heater": {
+  "unit_usd": 60,
+  "basis": "TC Direct 200×300 mm 230 V pad at £53 (~$67). AliExpress pads at $12–25 exist but are unconfirmed and usually lack CE/UL marking.",
+  "buy": [
+   {
+    "label": "TC Direct – silicone rubber mat heater 200×300 mm, 230 V, 200 W, self-adhesive",
+    "url": "https://tcdirect.co.uk/product-2-300-4/Silicone-Rubber-Mat-Heaters",
+    "price": "£53 (~$67)"
+   },
+   {
+    "label": "AliExpress – search: silicone heater pad 230V 100W 200x300",
+    "url": "https://www.aliexpress.com/w/wholesale-silicone-heater-pad-230V-100W-200x300.html",
+    "price": "$12–25"
+   },
+   {
+    "label": "McMaster-Carr – stick-on heaters",
+    "url": "https://www.mcmaster.com/stick-on-heaters",
+    "price": "$50–90"
+   }
+  ],
+  "custom": false,
+  "alt": "Choose pads with built-in thermal fuse; control with the mag/pass board via SSR and a contact thermistor.",
+  "chk": {
+   "v": "ok",
+   "why": "Silicone mat heaters of this size are stock items: TC Direct lists a 200×300 mm, 230 V, 200 W self-adhesive pad rated to 250 °C at £53, and RS PRO 0245657 is the same size. The $22 price holds only for unbranded AliExpress pads, which I could not confirm as a live listing; Western stock is about $65 per pad, times 4 pads.",
+   "date": "2026-11-29"
+  },
+  "fit": "Stick each pad to the underside of a 3–5 mm aluminium plate under its shelf position, earth the plate, and wire an 85 °C thermal cutout in series; the NTC (may be extra) goes to the controller. The mains wiring is a job for an electrician."
+ },
+ "s_pass_leds": {
+  "unit_usd": 25,
+  "basis": "Adafruit NeoPixel 1 m 60 LED/m (black) list ~$25 (#2968 Mini Skinny $24.95); generic WS2812B 1 m ~$8–12",
+  "buy": [
+   {
+    "label": "Waveshare – RGB-5050-5V-IP65-60D-1M addressable LED strip, 1 m, 60 LEDs, IP65",
+    "url": "https://www.waveshare.com/product/modules/others/rgb-5050-5v-ip65-60d-1m.htm",
+    "price": "$4.99"
+   },
+   {
+    "label": "Adafruit – Mini Skinny NeoPixel strip 1 m black 60 LED #2968",
+    "url": "https://www.adafruit.com/product/2968",
+    "price": "$24.95"
+   },
+   {
+    "label": "Adafruit – NeoPixel strip black 60 LED 4 m #1461",
+    "url": "https://www.adafruit.com/product/1461",
+    "price": "$54.95"
+   },
+   {
+    "label": "Amazon – search: BTF-LIGHTING WS2812B 60 IP65 5V",
+    "url": "https://www.amazon.com/s?k=BTF-LIGHTING+WS2812B+60+IP65+5V",
+    "price": "$10–20 / 1–5 m"
+   }
+  ],
+  "custom": false,
+  "chk": {
+   "v": "ok",
+   "why": "The linked Adafruit #2968 is out of stock. Waveshare lists a 1 m, 60-LED, IP65 WS2812-class 5 V strip at $4.99, so $25 still covers a strip plus a 24→5 V buck converter.",
+   "date": "2026-11-29",
+   "mat": "WS2812B is rated to about +80 °C, so do not bond it to the 60–70 °C heated plate. Put the IP65 strip in an aluminium channel on the unheated front lip."
+  },
+  "fit": "Set the strip in an aluminium channel with a diffuser along the shelf front, fed from a 24→5 V buck converter, with one data line from the controller through a ~330 Ω resistor. Basic soldering."
+ },
+ "s_ash_screw": {
+  "unit_usd": 190,
+  "basis": "Per metre, DIY estimate: stainless auger flighting ~$40–60/m (AliExpress) + 304 tube/trough ~$40/m + share of 24 V worm gearmotor (~$60) + end housings/bearings and fabrication. Commercial flexible screw conveyors are $1,500+.",
+  "buy": [
+   {
+    "label": "AliExpress – search: stainless steel auger flighting",
+    "url": "https://www.aliexpress.com/w/wholesale-stainless-steel-auger-flighting.html",
+    "price": "$30–60 / m"
+   },
+   {
+    "label": "Amazon – search: 24V worm gear motor 30rpm high torque",
+    "url": "https://www.amazon.com/s?k=24V+worm+gear+motor+30rpm+high+torque",
+    "price": "$35–70"
+   },
+   {
+    "label": "Alibaba – search: mini flexible screw conveyor stainless",
+    "url": "https://www.alibaba.com/trade/search?SearchText=mini+flexible+screw+conveyor+stainless",
+    "price": "$600–1,500 complete"
+   }
+  ],
+  "custom": true,
+  "fab": [
+   {
+    "service": "SendCutSend",
+    "url": "https://sendcutsend.com/bending/",
+    "process": "U-trough laser cut + bend 1.5–2 mm 304 with module inlet cut-outs",
+    "est_usd": "$60–120 / m",
+    "lead": "4–8 days"
+   },
+   {
+    "service": "Local shop",
+    "url": "https://www.xometry.com/get-started/",
+    "process": "any local fabricator: weld flighting to shaft, end plates with bearings",
+    "est_usd": "$100–250",
+    "lead": "1–2 weeks"
+   }
+  ]
+ },
+ "s_ash_bin": {
+  "unit_usd": 35,
+  "basis": "Typical retail price of a galvanised steel ash bucket with lid (5 gal / ~19 L)",
+  "buy": [
+   {
+    "label": "Amazon – search: metal ash bucket with lid",
+    "url": "https://www.amazon.com/s?k=metal+ash+bucket+with+lid",
+    "price": "$25–45"
+   },
+   {
+    "label": "Home Depot – search: ash bucket with lid",
+    "url": "https://www.homedepot.com/s/ash%20bucket%20with%20lid",
+    "price": "$25–50"
+   }
+  ],
+  "custom": false,
+  "alt": "Pick a bucket with a double bottom/feet so the load cell and floor stay cool."
+ },
+ "s_loadcell": {
+  "unit_usd": 32,
+  "basis": "Generic 50 kg S-type or disc cell ~$15–25 (marketplace) + SparkFun HX711 $11.50 list",
+  "buy": [
+   {
+    "label": "SparkFun – Load Cell Amplifier HX711",
+    "url": "https://www.sparkfun.com/sparkfun-load-cell-amplifier-hx711.html",
+    "price": "$11.50"
+   },
+   {
+    "label": "SparkFun – Load Cell 50 kg disc (TAS606)",
+    "url": "https://www.sparkfun.com/products/13331",
+    "price": "see page"
+   },
+   {
+    "label": "AliExpress – search: S type load cell 50kg",
+    "url": "https://www.aliexpress.com/w/wholesale-S-type-load-cell-50kg.html",
+    "price": "$12–25"
+   }
+  ],
+  "custom": false
+ },
+ "s_hood": {
+  "unit_usd": 1000,
+  "basis": "Per metre: HoodMart 9 ft (2.74 m) × 48\" Type 1 hood-only listed $2,742.60 (≈$1,000/m); full 9 ft package EXH009B with fan + curb $4,562.10. Non-UL hoods (VEVOR-type) ≈ $250–400/m.",
+  "buy": [
+   {
+    "label": "HoodMart – 9 ft restaurant exhaust hood system EXH009B (hood + fan + curb)",
+    "url": "https://www.hoodmart.com/restaurant-xhaust-hood-system-exh009b.html",
+    "price": "$4,562.10"
+   },
+   {
+    "label": "HoodMart – exhaust hood only (incl. 9 ft)",
+    "url": "https://www.hoodmart.com/shop/hoods-only/hoodonly-exhaust-hoods/exhaust-hood.html",
+    "price": "$2,742.60 (9 ft)"
+   },
+   {
+    "label": "WebstaurantStore – Halifax 9'×48\" Type 1 hood only",
+    "url": "https://www.webstaurantstore.com/halifax-421exho948-type-1-9-x-48-commercial-kitchen-hood-hood-only/421EXHO948.html",
+    "price": "see page"
+   }
+  ],
+  "custom": false,
+  "alt": "Restaurant's exhaust is outside our build. Solid-fuel cooking normally needs a dedicated exhaust (NFPA 96 in the US: separate duct, spark arrester, roof discharge in many cities); the restaurant's designer must check local code. Non-UL hoods (VEVOR-type) ≈ $250–400/m.",
+  "chk": {
+   "v": "check",
+   "why": "The price is right (HoodMart 9 ft Type I hood-only $2,742.60, about $1,000/m), but listed commercial hoods are single fixed-length units, not per-grill segments with a moving end cap, and a custom segmented hood is not listed. The exhaust fan and duct are now the restaurant's (decided 2026-12-01); a 14\" collar on a hood is standard, but whether an unlisted hood plus the restaurant's exhaust passes inspection for charcoal depends on local code. Fix: get the layout approved before building, or buy one fixed-length listed hood for the largest line.",
+   "date": "2026-12-01"
+  },
+  "fit": "Hung from the ceiling or wall on M10 threaded rod with the segments bolted together (M8 at the joint flanges). One 14\" (356 mm) round collar, 100 mm tall with a 25 mm flange, is welded into the hood top over the middle grill: the restaurant's grease duct bolts or welds to it. Everything past the collar (duct, fan, make-up air, fire suppression) is the restaurant's, designed and installed by their licensed ventilation contractor to local code. We publish what they must provide: at least 375 CFM (640 m³/h) per grill pulled through the collar, in a metal system rated for at least 120 °C, with make-up air to match."
+ },
+ "s_host": {
+  "unit_usd": 175,
+  "basis": "Raspberry Pi 8 GB Pi 5 list price after the 2025–26 memory-driven price rises (from $80 → $95 → $125 → ~$175 per BGR/TechRadar reports); retailers vary $130–200",
+  "buy": [
+   {
+    "label": "Raspberry Pi – Raspberry Pi 5 (official product page, resellers)",
+    "url": "https://www.raspberrypi.com/products/raspberry-pi-5/",
+    "price": "≈$175 (8 GB)"
+   },
+   {
+    "label": "SparkFun – Raspberry Pi 5 8GB",
+    "url": "https://www.sparkfun.com/raspberry-pi-5-8gb.html",
+    "price": "see page"
+   },
+   {
+    "label": "Adafruit – Raspberry Pi 5 8 GB #5813",
+    "url": "https://www.adafruit.com/product/5813",
+    "price": "$200.00"
+   }
+  ],
+  "custom": false,
+  "alt": "The 4 GB Pi 5 is likely enough (vision runs on the Hailo) and costs much less after the price rises; check raspberrypi.com/news for the current table.",
+  "chk": {
+   "v": "ok",
+   "why": "A live listing: Adafruit #5813 Raspberry Pi 5 8 GB is in stock at $200. The official list price is about $175 after the 2026 memory-price rise, and the case and active cooler add ~$15.",
+   "date": "2026-11-29"
+  },
+  "fit": "Sits in its case with the active cooler on a DIN-rail or plate mount in the cabinet or pass bay, below ~50 °C ambient. Plug-in, with software set-up only."
+ },
+ "s_ai_hat": {
+  "unit_usd": 70,
+  "basis": "Raspberry Pi official price AI HAT+ 13 TOPS (Hailo-8L) $70; 26 TOPS (Hailo-8) $110",
+  "buy": [
+   {
+    "label": "Raspberry Pi – AI HAT+ (13/26 TOPS)",
+    "url": "https://www.raspberrypi.com/products/ai-hat/",
+    "price": "from $70"
+   },
+   {
+    "label": "SparkFun – Raspberry Pi AI HAT+ 13 TOPS",
+    "url": "https://www.sparkfun.com/raspberry-pi-ai-hat-13-tops.html",
+    "price": "$70.00"
+   }
+  ],
+  "custom": false,
+  "alt": "The AI HAT+ uses the Pi's single PCIe lane — it cannot be stacked with the M.2 HAT+ SSD without a PCIe switch HAT (e.g. Pineberry/Pimoroni dual-HAT ~$30–50).",
+  "chk": {
+   "v": "ok",
+   "why": "A live listing: SparkFun lists the Raspberry Pi AI HAT+ 13 TOPS in stock at $84 (official price from $70). Note that it takes the Pi 5's only PCIe lane, so the NVMe HAT cannot be stacked with it (see s_nvme).",
+   "date": "2026-11-29"
+  },
+  "fit": "Stacks on the Pi 5 GPIO header with the supplied standoffs and PCIe ribbon, over the active cooler. Plug-in, plus installing the Hailo software."
+ },
+ "s_nvme": {
+  "unit_usd": 60,
+  "basis": "Raspberry Pi SSD Kit 256 GB (M.2 HAT+ + NVMe): Waveshare ~$48, SparkFun $62 (retired); NAND prices rising in 2026 — estimate $60",
+  "buy": [
+   {
+    "label": "Waveshare – Raspberry Pi SSD Kit (M.2 HAT+ + 256 GB SSD)",
+    "url": "https://www.waveshare.com/raspberry-pi-ssd-kit.htm",
+    "price": "≈$47.99"
+   },
+   {
+    "label": "Raspberry Pi – SSDs and SSD kits announcement",
+    "url": "https://www.raspberrypi.com/news/raspberry-pi-ssds-and-ssd-kits/",
+    "price": "list at launch $40 (256 GB kit)"
+   }
+  ],
+  "custom": false,
+  "chk": {
+   "v": "check",
+   "why": "The Pi 5 has one PCIe lane and the AI HAT+ already uses it, so an M.2 HAT+ with NVMe cannot be stacked on top. The linked Waveshare SSD kit is also now $154.99–184.99, not $47.99. Fix: use a USB 3 SSD, which keeps the AI HAT+ and roughly this budget. Alternatively, use a Seeed PCIe 3.0 dual M.2 HAT (£43.20 at The Pi Hut) carrying an NVMe drive and a Hailo-8L M.2 module in place of the AI HAT+; some users report detection trouble with this combination.",
+   "date": "2026-11-29"
+  },
+  "fit": "With a USB SSD: bracket it in the cabinet and plug it into a blue USB 3 port, then boot from USB. With the dual-HAT route: mount it on the Pi with the PCIe ribbon and screw in both M.2 cards; needs boot and Hailo driver set-up."
+ },
+ "s_thermal_cam": {
+  "unit_usd": 260,
+  "basis": "GroupGets PureThermal 3 + Lepton 3.5 = $199.99 + $50 upgrade (2022 campaign price); DigiKey sells PURETHERMAL-3 board; current price may be higher",
+  "buy": [
+   {
+    "label": "GroupGets – FLIR Lepton 3.5 module",
+    "url": "https://groupgets.com/products/flir-lepton-3-5",
+    "price": "see page"
+   },
+   {
+    "label": "Digi-Key – GroupGets PURETHERMAL-3",
+    "url": "https://www.digikey.com/en/products/detail/groupgets-llc/PURETHERMAL-3/18677153",
+    "price": "see page"
+   },
+   {
+    "label": "SparkFun – PureThermal Mini Pro JST-SR with FLIR Lepton 3.5",
+    "url": "https://www.sparkfun.com/purethermal-mini-pro-jst-sr-with-flir-lepton-3-5.html",
+    "price": "see page"
+   }
+  ],
+  "custom": false,
+  "alt": "Lepton 3.5 is radiometric only to ~400 °C (high-gain −10…140 °C); fine for meat surface, saturates on glowing coals. Needs an air-purged IR window (germanium/ZnSe or the stock Lepton shutter behind a purge).",
+  "chk": {
+   "v": "check",
+   "why": "Parts are in stock (GroupGets Lepton 3.5 $172 + PureThermal 3 $119.99 = $292), but the Lepton 3.5 reads only up to about 400-450 C in low-gain mode, so a 650 C coal bed saturates; it must also stay between -10 and 80 C and needs a germanium or silicon window, because glass blocks its wavelengths. Fix: use it only for meat surface and flare-up spotting and keep thermocouples for the bed, or choose a camera rated above 650 C.",
+   "date": "2026-11-29",
+   "mat": "The purged window must be germanium, silicon or ZnSe; ordinary glass is opaque to this camera."
+  },
+  "fit": "Screws to a bracket inside the hood behind an air-purged IR window, aimed at two beds, with a USB cable to the main computer. Mount it where the air stays under 80 C."
+ },
+ "s_color_cam": {
+  "unit_usd": 38,
+  "basis": "Retail Camera Module 3 Wide $37.95 (Hackster) – $45 (SparkFun); official list ~$35",
+  "buy": [
+   {
+    "label": "Raspberry Pi – Camera Module 3 (Wide variant)",
+    "url": "https://www.raspberrypi.com/products/camera-module-3/",
+    "price": "≈$35"
+   },
+   {
+    "label": "SparkFun – Raspberry Pi Camera Module 3 Wide Angle",
+    "url": "https://www.sparkfun.com/raspberry-pi-camera-module-3-wide-angle.html",
+    "price": "$45.05"
+   }
+  ],
+  "custom": false,
+  "alt": "A Pi 5 has only 2 CSI ports — 4 cameras need a second Pi/Pi Zero 2 W per pair, a CSI multiplexer (Arducam), or USB cameras.",
+  "chk": {
+   "v": "ok",
+   "why": "Raspberry Pi Camera Module 3 Wide is in stock at SparkFun for $45.05 (official list about $35). It works only between 0 and 50 C, so in the hood it needs a purged, cooled window, and a Pi 5 has only two camera ports, so more cameras need USB cameras or more boards.",
+   "date": "2026-11-29"
+  },
+  "fit": "Screws to a small bracket with M2 screws behind a purged window (over the grills), over each fridge, or on the gripper; the ribbon cable runs to a Pi camera port. Long or moving runs (gripper, drag chain) need a CSI extender or a USB camera instead."
+ },
+ "s_can_adapter": {
+  "unit_usd": 70,
+  "basis": "Waveshare USB-CAN-FD (SKU 25029) store $69.99–86.99; Robotshop $73.99",
+  "buy": [
+   {
+    "label": "Robotshop – Waveshare industrial USB to CAN FD adapter",
+    "url": "https://www.robotshop.com/products/waveshare-industrial-grade-can-fd-bus-data-analyzer-usb-to-can-fd-adapter-can-fd-interface-card",
+    "price": "$73.99"
+   },
+   {
+    "label": "AliExpress – search: CANable 2.0 CAN FD USB",
+    "url": "https://www.aliexpress.com/w/wholesale-CANable-2.0-CAN-FD-USB.html",
+    "price": "$15–30"
+   }
+  ],
+  "custom": false,
+  "alt": "A candleLight/gs_usb CAN-FD adapter (CANable 2.0, BTT U2C) works natively with Linux SocketCAN and costs ~$20; the Waveshare analyser uses a vendor protocol on some firmware — check SocketCAN support.",
+  "chk": {
+   "v": "check",
+   "why": "The linked Waveshare USB-CAN-FD (base model, $73.99 at RobotShop) ships with Windows-only software and does not show up as a SocketCAN interface on the Pi. Fix: the Waveshare USB-CAN-FD-B ($86.99, Linux through a vendor library) or, better, a candleLight FD adapter (Linux Automation, from about €55), which works natively with SocketCAN through the in-kernel gs_usb driver.",
+   "date": "2026-11-29"
+  },
+  "fit": "Plugs into a Pi USB port. Run the CAN-FD bus from it through the module link connectors, with 120 Ω termination at both ends. Needs SocketCAN set-up."
+ },
+ "s_psu": {
+  "unit_usd": 60,
+  "basis": "Mean Well LRS-600-24: Onlinecomponents $59.90 (1 pc), LCSC ~$34 at 30+, Digi-Key regional pages ≈ $55–60 equivalent",
+  "buy": [
+   {
+    "label": "Bravo Electro – Mean Well LRS-600-24",
+    "url": "https://www.bravoelectro.com/lrs-600-24.html",
+    "price": "$59.85"
+   },
+   {
+    "label": "Digi-Key – Mean Well LRS-600-24",
+    "url": "https://www.digikey.com/en/products/detail/mean-well-usa-inc/LRS-600-24/16394242",
+    "price": "≈$60"
+   },
+   {
+    "label": "LCSC – Mean Well LRS-600-24",
+    "url": "https://www.lcsc.com/product-detail/C5123230.html",
+    "price": "≈$34 (30+)"
+   },
+   {
+    "label": "Digi-Key – search: Mean Well UHP-500-24",
+    "url": "https://www.digikey.com/en/products/result?keywords=UHP-500-24",
+    "price": "≈$90–110"
+   }
+  ],
+  "custom": false,
+  "alt": "UHP-500-24 is fanless (no dust/grease intake near a grill) and has PFC — worth the extra ~$40 here.",
+  "chk": {
+   "v": "ok",
+   "why": "A live listing: Bravo Electro lists the Mean Well LRS-600-24 at $59.85, and LCSC has it at ~$34 in quantity. It derates above 50 °C, which matters in a bay under the heated pass.",
+   "date": "2026-11-29"
+  },
+  "fit": "Screw it to the mounting plate with its fan unobstructed, mains in through an MCB, and 24 V out to a fused distribution terminal block. Mains wiring by an electrician."
+ },
+ "s_switchgear": {
+  "unit_usd": 180,
+  "basis": "Estimate: 2-pole 30 mA RCD ~$40, 4–6 MCBs ~$50, 25 A contactor with 24 V coil ~$40, DIN rail, terminals, ferrules ~$50 (Schneider/ABB/Eaton or Chint/Hager price ranges)",
+  "buy": [
+   {
+    "label": "Digi-Key – search: RCCB 30mA 2 pole DIN",
+    "url": "https://www.digikey.com/en/products/result?keywords=RCCB%2030mA%202%20pole",
+    "price": "$40–90"
+   },
+   {
+    "label": "Digi-Key – search: contactor 24VDC coil 25A",
+    "url": "https://www.digikey.com/en/products/result?keywords=contactor%2024VDC%20coil%2025A",
+    "price": "$30–70"
+   },
+   {
+    "label": "Amazon – search: DIN rail RCD MCB contactor kit",
+    "url": "https://www.amazon.com/s?k=DIN+rail+RCD+30mA+MCB+contactor",
+    "price": "$60–120"
+   }
+  ],
+  "custom": false,
+  "alt": "Use branded, certified parts (Schneider Acti9, ABB, Eaton, Hager) for anything a food inspector or electrician will sign off.",
+  "chk": {
+   "v": "check",
+   "why": "This is a kit of several parts with only search links and no chosen products, so no listing could be confirmed. The contactor needs a 24 V DC coil, the RCD should be Type A, and in the US a GFCI/GFEP breaker replaces the RCD. Fix: have the electrician pick one family (Chint/Hager for this budget, Schneider/ABB at about double) and quote the built box; $180 is plausible with budget brands.",
+   "date": "2026-11-29"
+  },
+  "fit": "Mount on DIN rail in the cabinet or pass bay with the contactor coil driven by the safety relay output. It must be built and tested by a licensed electrician to local code."
+ },
+ "s_estop": {
+  "unit_usd": 330,
+  "basis": "Schneider XALK station $85.77 (Crescent) + extra NC contact block (~$15, estimate) + Omron G9SE-201 safety relay (~$230, Newark).",
+  "buy": [
+   {
+    "label": "Zoro – Schneider Electric E-stop push button 40 mm 1NC (ZB4AEQ4035)",
+    "url": "https://www.zoro.com/schneider-electric-emergency-stop-push-button-40-mm-1nc-red-zb4aeq4035/i/G3460336",
+    "price": "$87.59"
+   },
+   {
+    "label": "Digi-Key – search: safety relay emergency stop 24VDC",
+    "url": "https://www.digikey.com/en/products/result?keywords=safety%20relay%20emergency%20stop%2024VDC",
+    "price": "$80–250"
+   }
+  ],
+  "custom": false,
+  "alt": "Add a second E-stop at the magazine end and a door-interlock switch per glass door into the same safety-relay chain.",
+  "chk": {
+   "v": "check",
+   "why": "The linked Zoro listing (ZB4AEQ4035) could not be opened to confirm, and no safety relay is chosen. A named safety relay such as the Omron G9SE-201 costs about $230 on its own, so $160 does not cover relay plus button. Fix: a Schneider XALK yellow E-stop station ($85.77 at Crescent) with a second NC block, plus a dual-channel safety relay such as the Omron G9SE-201.",
+   "date": "2026-11-29"
+  },
+  "fit": "Mount the button on the control end at hand height and the relay on DIN rail. Wire the E-stops and door switches as a dual-channel loop into the relay, whose outputs drop the main contactor and the motor power. Safety wiring and a function test should be done by an electrician."
+ },
+ "s_gas_sensors": {
+  "unit_usd": 95,
+  "basis": "DFRobot Gravity calibrated electrochemical CO sensor SEN0466 $66.90 (DFRobot/Robotshop) + photoelectric smoke detector with relay ~$25–35",
+  "buy": [
+   {
+    "label": "DFRobot – Gravity factory-calibrated electrochemical CO sensor SEN0466",
+    "url": "https://www.dfrobot.com/product-2508.html",
+    "price": "$66.90"
+   },
+   {
+    "label": "Digi-Key – DFRobot SEN0466",
+    "url": "https://www.digikey.com/en/products/detail/dfrobot/SEN0466/15997356",
+    "price": "see page"
+   },
+   {
+    "label": "Amazon – search: hardwired smoke detector relay module",
+    "url": "https://www.amazon.com/s?k=hardwired+smoke+detector+relay+module",
+    "price": "$25–40"
+   }
+  ],
+  "custom": false,
+  "alt": "Next to a charcoal grill, smoke detectors false-trigger easily — a heat detector (rate-of-rise) in the cabinet plus CO in the room may be more useful.",
+  "chk": {
+   "v": "check",
+   "why": "The DFRobot SEN0466 ($66.90) is a raw CO sensor board, not a certified alarm, and is rated only to 50 °C non-condensing; a smoke detector above a charcoal grill will false-alarm constantly. Fix: a UL-listed CO detector with a relay output (Macurco CM-E1, 9–32 V DC, $81.19 at Zoro) plus a fixed-temperature or rate-of-rise heat detector instead of the smoke alarm.",
+   "date": "2026-11-29",
+   "mat": "Use a heat detector, not a smoke detector, over a charcoal grill, and a listed CO alarm with a relay rather than a hobby sensor board."
+  },
+  "fit": "Mount the CO detector on a wall at breathing height, out of the direct hood draft, and the heat detector on the ceiling near the line. Wire their relay contacts to a controller input and the beacon; low-voltage wiring only."
+ },
+ "s_touch": {
+  "unit_usd": 100,
+  "basis": "Waveshare 10.1\" 1280×800 HDMI capacitive IPS: The Pi Hut £72; Waveshare direct ~$90–110 (page price not loaded)",
+  "buy": [
+   {
+    "label": "Waveshare – 10.1DP-CAPLCD 10.1\" capacitive touch display",
+    "url": "https://www.waveshare.com/10.1dp-caplcd.htm",
+    "price": "≈$95–110"
+   },
+   {
+    "label": "The Pi Hut – 10.1\" IPS HDMI capacitive touch display",
+    "url": "https://thepihut.com/products/10-1inch-capacitive-touch-display",
+    "price": "£72"
+   }
+  ],
+  "custom": false,
+  "alt": "For a kitchen, an IP65-front industrial panel or a tablet running the web UI is more robust.",
+  "chk": {
+   "v": "ok",
+   "why": "A live listing: Waveshare's 10.1DP-CAPLCD 10.1 in capacitive touch display is $78.99. VESA 75 holes are not confirmed on the bare panel; the cased Waveshare 10.1 in monitor version has VESA 75 and an aluminium case.",
+   "date": "2026-11-29"
+  },
+  "fit": "Mounts on the screen post's VESA 75 bracket (check the holes, or buy the cased version), connected to the Pi by HDMI plus USB for touch. Shield it from grease splash; plug-in."
+ },
+ "s_cabinet": {
+  "unit_usd": 800,
+  "basis": "Estimate: ~30 kg 304 sheet cut and bent ($400–500) + welding and finishing (~$200) + door hinges/lock, gland plate, mounting plate and filter fan (~$150).",
+  "buy": [
+   {
+    "label": "Digi-Key – search: stainless enclosure 600x400x200",
+    "url": "https://www.digikey.com/en/products/result?keywords=stainless%20enclosure%20600x400x200",
+    "price": "$250–500"
+   },
+   {
+    "label": "Amazon – search: electrical enclosure 24x16x8 steel",
+    "url": "https://www.amazon.com/s?k=electrical+enclosure+24x16x8+steel",
+    "price": "$90–180"
+   }
+  ],
+  "custom": true,
+  "fab": [
+   {
+    "service": "OSHCut",
+    "url": "https://www.oshcut.com/materialdetails/stainless-steel-304-4-finish-with-top-film",
+    "process": "304 #4 brushed stainless, laser cut + bending",
+    "est_usd": "instant online quote"
+   },
+   {
+    "service": "SendCutSend",
+    "url": "https://sendcutsend.com/bending/",
+    "process": "cut-outs/brackets in an off-the-shelf enclosure, or a bent 1.2 mm 304 box",
+    "est_usd": "$100–200",
+    "lead": "4–8 days"
+   }
+  ],
+  "alt": "Buy a standard enclosure and only machine cable-gland and fan cut-outs — cheaper than fabricating.",
+  "chk": {
+   "v": "fab",
+   "why": "The basis prices a 600×400×200 mm wall box, which is not this part: this is a 300×1030×1630 mm floor-standing module. It must be fabricated; the 1630 mm panels exceed SendCutSend's limit, but OSHCut can cut and bend them, with local welding.",
+   "date": "2026-11-29"
+  },
+  "fit": "A bent and welded 304 box on levelling feet at the left end, bolted to the first module with the link kit. Fit the DIN mounting plate, gland plate and fan before wiring. Needs a stainless fabricator, and an electrician for the panel build."
+ },
+ "s_doors": {
+  "unit_usd": 220,
+  "basis": "Per door, estimate: ceramic glass ~360×500 mm ($60–100) + bent 304 frame and hinge (~$40) + coded safety switch ($80–170).",
+  "buy": [
+   {
+    "label": "Amazon – search: magnetic safety door interlock switch",
+    "url": "https://www.amazon.com/s?k=magnetic+safety+door+interlock+switch",
+    "price": "$10–40"
+   }
+  ],
+  "custom": true,
+  "fab": [
+   {
+    "service": "Local glazier",
+    "url": "https://www.amazon.com/s?k=custom+tempered+glass+panel",
+    "process": "6 mm tempered (or ceramic glass near fire) cut to size with holes, before tempering",
+    "est_usd": "$35–60 each",
+    "lead": "1–2 weeks"
+   },
+   {
+    "service": "SendCutSend",
+    "url": "https://sendcutsend.com/bending/",
+    "process": "door frame: laser cut + bend 1.5 mm 304",
+    "est_usd": "$30–50 each",
+    "lead": "4–8 days"
+   }
+  ],
+  "chk": {
+   "v": "check",
+   "why": "The size in dims (354×327 mm) does not match the basis (360×500 mm). Tempered soda-lime glass facing a 650 °C bed is risky, and the Amazon magnetic switches are not safety-rated interlocks. Fix: settle the panel size, use ceramic glass (NeoCeram/Robax) cut by a glazier, and use coded non-contact safety switches (e.g. Telemecanique XCS-DM range, about £110–140).",
+   "date": "2026-11-29",
+   "mat": "Use ceramic glass (NeoCeram/Robax) rather than tempered soda-lime glass on panels facing the 650 °C beds, and a coded safety-rated interlock rather than a plain magnetic reed switch."
+  },
+  "fit": "Each frame hinges or slides on the module front, with the switch actuator on the door and the sensor on the frame, wired in series into the safety relay. The glazier must cut and drill the glass; the frames need a stainless fabricator. Fit them before the gantry is commissioned."
+ },
+ "s_feet": {
+  "unit_usd": 80,
+  "basis": "Per set of 4: RS PRO 185-4516 at ~$19–45 each depending on region.",
+  "buy": [
+   {
+    "label": "RS – RS PRO 185-4516 M12 Ø50 mm stainless adjustable foot, 400 kg",
+    "url": "https://uk.rs-online.com/web/p/adjustable-feet/1854516",
+    "price": "NZ$33.18 each (RS NZ); A$69.51 each (RS AU)"
+   },
+   {
+    "label": "McMaster-Carr – leveling mounts",
+    "url": "https://www.mcmaster.com/leveling-mounts/",
+    "price": "$15–30 each"
+   },
+   {
+    "label": "Amazon – search: stainless steel leveling feet M12 heavy duty",
+    "url": "https://www.amazon.com/s?k=stainless+steel+leveling+feet+M12+heavy+duty",
+    "price": "$25–40 / 4"
+   }
+  ],
+  "custom": false,
+  "alt": "Castor + levelling-pad combos (~$20–35 each) let the line be rolled out for cleaning.",
+  "chk": {
+   "v": "ok",
+   "why": "A stock part: RS PRO 185-4516 is an M12, Ø50 mm stainless adjustable foot rated 400 kg, listed at NZ$33.18 (~$19) each and A$57–70 in Australia. The $15 in the list prices one foot, not the set of four.",
+   "date": "2026-11-29"
+  },
+  "fit": "Screw into M12 weld nuts or tapped bosses in the four base corners before the module is stood up, then level with a spanner and lock nut so the rails line up across modules. Hand tools only."
+ },
+ "s_skewers": {
+  "unit_usd": 6,
+  "basis": "Estimate: custom 10×2×620 mm flat 304/430 skewer with formed square handle ~$2–4 FOB at MOQ 300–500 (Alibaba manufacturers), small-batch local ~$6–10; fibre-laser DataMatrix marking ~$0.3–1 each",
+  "buy": [
+   {
+    "label": "Alibaba – search: flat stainless steel skewer 620mm shashlik",
+    "url": "https://www.alibaba.com/trade/search?SearchText=flat+stainless+steel+skewer+620mm+shashlik",
+    "price": "$1.5–4 each (MOQ)"
+   },
+   {
+    "label": "Amazon – search: flat stainless steel skewers 24 inch kebab",
+    "url": "https://www.amazon.com/s?k=flat+stainless+steel+skewers+24+inch+kebab",
+    "price": "$2–4 each (stock shapes)"
+   }
+  ],
+  "custom": true,
+  "fab": [
+   {
+    "service": "Alibaba skewer manufacturer",
+    "url": "https://www.alibaba.com/trade/search?SearchText=custom+kebab+skewer+laser+logo",
+    "process": "cut, form square handle section + tab, laser-engrave DataMatrix per drawing",
+    "est_usd": "$200–400 for 64–300 pcs incl. engraving",
+    "lead": "3–6 weeks + shipping"
+   },
+   {
+    "service": "SendCutSend",
+    "url": "https://sendcutsend.com/stainless-steel",
+    "process": "blank: laser cut 2 mm 304 flat profile incl. tab (handle twist/collar done locally)",
+    "est_usd": "$4–8 each",
+    "lead": "4–8 days"
+   },
+   {
+    "service": "Fibre-laser marking (local job shop, or in-house machine)",
+    "url": "https://www.amazon.com/s?k=fiber+laser+marking+machine+20w",
+    "process": "black-anneal DataMatrix on the tab (survives dishwasher); link is for buying a 20–30 W fibre laser (~$1.5–3k) if marking in-house",
+    "est_usd": "$0.3–1 each, $30–60 setup",
+    "lead": "1–3 days"
+   }
+  ],
+  "chk": {
+   "v": "fab",
+   "why": "Flat 10×2 mm stainless skewers of 580–620 mm are common retail items (for example Epicentr lists 580×10×2 mm), but the square handle and code tab are custom. Order them from an Alibaba skewer maker at their MOQ, or cut .074 in 304 blanks at SendCutSend, have the handles formed locally and fiber-laser a DataMatrix on each. $6 is fine at volume. Black anneal marks can fade with grill heat and dishwashing, so engrave deep.",
+   "date": "2026-11-29"
+  },
+  "fit": "Loose items, not mounted. They ride through the fridges, the robot gripper, the grills and the pass. The square handle must match the grill's rotation-drive socket and the code tab must face the camera, so check handle tolerance against the drive before ordering a batch."
+ },
+ "s_probe": {
+  "unit_usd": 100,
+  "basis": "MEATER Plus $99.99 (Ace Hardware list); ThermoWorks RFX MEAT probe $79–99, RFX 1-probe starter kit $179",
+  "buy": [
+   {
+    "label": "Ace Hardware – MEATER Plus Bluetooth meat thermometer",
+    "url": "https://www.acehardware.com/p/8108733",
+    "price": "$99.99"
+   },
+   {
+    "label": "ThermoWorks – RFX starter kit",
+    "url": "https://www.thermoworks.com/rfx-starter-kit/",
+    "price": "$179–389"
+   }
+  ],
+  "custom": false,
+  "alt": "For calibration a wired multi-channel logger (ThermoWorks Signals/Smoke or a MAX31856 + needle probes) gives continuous data the app-based probes don't export easily.",
+  "chk": {
+   "v": "check",
+   "why": "The MEATER Plus in the basis is rated only 527 °F (275 °C) ambient, too low over a 650 °C bed. MEATER probes also need about 6.4 cm inserted to the safety notch, more than a 40–50 mm khorovats piece. Fix: use a MEATER Pro (1,000 °F/550 °C ambient) in an oversized calibration piece, or spot-check with a fast thermocouple pen. $100 is fine.",
+   "date": "2026-11-29"
+  },
+  "fit": "Not mounted. It goes into a calibration piece on a skewer before a test run and pairs with a phone app. No tools."
+ },
+ "s_fuel": {
+  "unit_usd": 3,
+  "basis": "Per kg: retail coconut-shell charcoal cubes ~$3–5/kg (10 kg boxes); wholesale/Alibaba ~$0.8–1.5/kg FOB at pallet/container scale",
+  "buy": [
+   {
+    "label": "eBay – CocoUrth 640 pcs natural coconut charcoal cubes, 10 kg",
+    "url": "https://www.ebay.com/itm/165778528029",
+    "price": "$100 / 10 kg"
+   },
+   {
+    "label": "Amazon – search: coconut shell charcoal cubes 10kg",
+    "url": "https://www.amazon.com/s?k=coconut+shell+charcoal+cubes+10kg",
+    "price": "$30–50 / 10 kg"
+   },
+   {
+    "label": "Alibaba – search: coconut shell charcoal cube 25mm BBQ",
+    "url": "https://www.alibaba.com/trade/search?SearchText=coconut+shell+charcoal+cube+25mm+BBQ",
+    "price": "$800–1,500 / tonne"
+   }
+  ],
+  "custom": false,
+  "alt": "Uniform 25 mm cubes (hookah grade is too small/expensive) or extruded hexagonal sawdust briquettes cut to length.",
+  "chk": {
+   "v": "ok",
+   "why": "Coconut-shell hookah cubes match '25 mm uniform cubes, 10 kg'. CocoUrth sells 640 pcs / 10 kg for $100 on eBay (≈$10/kg), Coco Avana 10 kg of 2.5 cm cubes is $32.50 at Wakilni (Lebanon), and Indonesian wholesale is ≈$1/kg FOB. $3/kg holds for bulk or import buying, not US retail. FOGO coconut briquettes (≈$2.4/kg) are cheaper but pillow-shaped, not cubes.",
+   "date": "2026-11-29"
+  },
+  "fit": "Consumable, poured by hand into the fuel feeder hopper. Store it dry, since damp coconut charcoal spits and lights unevenly."
+ },
+ "t_conveyor": {
+  "unit_usd": 350,
+  "basis": "Estimate: DIY twin-edge belt (2 PU timing/round belts on 2040 extrusion, 24 V worm gearmotor, bent 304 side guides) ≈$200–350; ready 24 V mini conveyors run $205 (0.46 m VXB) to $600–680 (Alibaba 1 m class).",
+  "buy": [
+   {
+    "label": "VXB – DC 24 V stainless mini conveyor, PU belt 460×85 mm (too short, reference)",
+    "url": "https://vxb.com/products/dc-24v-stainless-steel-mini-conveyor-belt-system-f",
+    "price": "$204.95"
+   },
+   {
+    "label": "Alibaba – mini belt conveyor, NSF belt optional (1–4 sets)",
+    "url": "https://www.alibaba.com/product-introduction/Mini-belt-conveyor_60496321621.html",
+    "price": "$600–680"
+   },
+   {
+    "label": "Walmart – 59\"×11.8\" food-grade PU belt conveyor, aluminium frame (110 V 120 W)",
+    "url": "https://www.walmart.com/ip/59-x-11-8-PU-Belt-Conveyor-with-Aluminum-Frame-White-Food-Grade-PU-Belt-for-Packing-Shipping/5501797022",
+    "price": "≈$1,369"
+   },
+   {
+    "label": "Montech – TB30 dual-belt conveyor (width/spacing to order, 10–15 working days)",
+    "url": "https://montech.com/us/en/tb30-dual-belt-conveyor/",
+    "price": "quote"
+   },
+   {
+    "label": "MISUMI – timing belt conveyor, dual track, head drive (configurable; 220 V motor)",
+    "url": "https://my.misumi-ec.com/vona2/detail/110311120139",
+    "price": "configurator"
+   },
+   {
+    "label": "AliExpress – search: 24V worm gear motor 30rpm",
+    "url": "https://www.aliexpress.com/w/wholesale-24V-worm-gear-motor-30rpm.html",
+    "price": "$20–40"
+   }
+  ],
+  "custom": true,
+  "fab": [
+   {
+    "service": "Texas Belting",
+    "url": "https://texasbelting.com/pages/polyurethane-timing-belts",
+    "process": "custom welded endless polyurethane belts, FDA 21 CFR, welded cleats",
+    "est_usd": "quote"
+   },
+   {
+    "service": "SendCutSend",
+    "url": "https://sendcutsend.com/stainless-steel",
+    "process": "bent 1.5 mm 304 side rails/belt guides + motor bracket for a 1.1 m twin-belt frame",
+    "est_usd": "$80–150",
+    "lead": "4–8 days"
+   },
+   {
+    "service": "Misumi / generic 2040 extrusion",
+    "url": "https://www.aliexpress.com/w/wholesale-2040-aluminum-extrusion-1100mm.html",
+    "process": "2× 1.1 m 2040 + 4 pulleys + 2 shafts + bearings + 2 endless PU (T5/AT5 or 8 mm round) belts",
+    "est_usd": "$80–150",
+    "lead": "1–3 weeks"
+   }
+  ],
+  "alt": "Twin edge belts leave the centre open for the lift-and-weigh plates at each stop; buy endless welded PU belts (FDA grade) rather than joining them yourself.",
+  "chk": {
+   "v": "fab",
+   "why": "No off-the-shelf 24 V twin-belt food conveyor at this size was confirmed (Montech TB30 is quote-only, ~$1.9k, and comes only with BLDC 100–240 V motors). Build it from two 1.1 m 2040 extrusions and SendCutSend 1.5 mm 304 guides (1090 mm is near their 44 in max bend length). Add two welded endless FDA PU belts from Texas Belting and a 24 V worm gearmotor. $350 is plausible.",
+   "date": "2026-11-29"
+  },
+  "fit": "The two 2040 rails bolt to cross-members on the cabinet top at 860 mm, and the gearmotor drives a common shaft at the outfeed end. Square and level the rails first, then fit and tension the belts on the idler take-ups. Needs hex keys, a level, and patience with belt tracking."
+ },
+ "t_stop": {
+  "unit_usd": 65,
+  "basis": "Elecrow 3 kg cell + HX711 kit $12.30 + generic 24 V mini linear actuator ≈$25 (marketplace) + 24 V push-pull solenoid stop pin ≈$10 + laser-cut 304 lift plate/bracket ≈$18.",
+  "buy": [
+   {
+    "label": "Elecrow – weight sensor kit 3 kg (bar cell + HX711 + mounts)",
+    "url": "https://www.elecrow.com/weight-sensor-kit-3kg-p-883.html",
+    "price": "$12.30"
+   },
+   {
+    "label": "SparkFun – Load Cell Amplifier HX711",
+    "url": "https://www.sparkfun.com/sparkfun-load-cell-amplifier-hx711.html",
+    "price": "$11.50"
+   },
+   {
+    "label": "Core Electronics – 3 kg bar load cell",
+    "url": "https://core-electronics.com.au/load-cell-3kg.html",
+    "price": "AU$4.35"
+   },
+   {
+    "label": "AliExpress – search: mini linear actuator 30mm 24V",
+    "url": "https://www.aliexpress.com/w/wholesale-mini-linear-actuator-30mm-24V.html",
+    "price": "$18–35"
+   },
+   {
+    "label": "RS – Actuonix L12 micro linear actuator 30 mm 42 N 12 V (premium, feedback options)",
+    "url": "https://uk.rs-online.com/web/p/electric-linear-actuators/2020762",
+    "price": "£146.32 ex VAT"
+   },
+   {
+    "label": "Amazon – search: 24V push pull solenoid 10mm stroke",
+    "url": "https://www.amazon.com/s?k=24V+push+pull+solenoid+10mm+stroke",
+    "price": "$8–15"
+   }
+  ],
+  "custom": true,
+  "fab": [
+   {
+    "service": "Makerfabs",
+    "url": "https://www.makerfabs.com/weight-sensor-kit-3kg.html",
+    "process": "Weight Sensor Kit 3 kg, load cell + HX711 (MSO003KGW)",
+    "est_usd": "$9.80"
+   },
+   {
+    "service": "SendCutSend",
+    "url": "https://sendcutsend.com/stainless-steel",
+    "process": "1.5 mm 304 lift plate + load-cell bracket, laser cut + bend",
+    "est_usd": "$12–25",
+    "lead": "4–8 days"
+   }
+  ],
+  "alt": "A DS3218 servo (~$15) on a cam/eccentric lifts the plate faster and cheaper than a linear actuator; HX711 at 80 SPS is adequate for stop-and-dose, NAU7802/ADS1232 settle faster.",
+  "chk": {
+   "v": "fab",
+   "why": "Use a Makerfabs 3 kg load-cell + HX711 kit ($9.80, in stock), a SendCutSend 304 weigh plate, and a mini 24 V actuator or servo cam with a stop pin. $65 per station (×8) is realistic.",
+   "date": "2026-11-29"
+  },
+  "fit": "Each one sits in the belt gap at a dosing station. The load cell bolts between a bracket on the conveyor rail and the 304 plate, and the lift raises the plate to take the tray off the belt. Fit all eight after the conveyor, then calibrate each with a known weight and keep the HX711 leads short and shielded."
+ },
+ "t_stripper": {
+  "unit_usd": 230,
+  "basis": "Generic NEMA17 belt linear module 700 mm ≈$90–160 (marketplace; VXB ≈$365) + laser-cut 304 pusher comb and tilting cradle ≈$60 + DS3218 tilt servo ≈$15 + NEMA17 ≈$10 + fasteners.",
+  "buy": [
+   {
+    "label": "VXB – belt-drive linear guide module, 700 mm, NEMA17 (4247) stepper",
+    "url": "https://vxb.com/products/belt-drive-linear-guide-module-with-nema-17-steppe",
+    "price": "≈$365 (sale, was $580)"
+   },
+   {
+    "label": "AliExpress – search: synchronous belt linear module 700mm nema17",
+    "url": "https://www.aliexpress.com/w/wholesale-synchronous-belt-linear-module-700mm-nema17.html",
+    "price": "$90–160"
+   },
+   {
+    "label": "Systeal – linear guide 20×40 belt-driven for NEMA17 (cut to length)",
+    "url": "https://www.systeal.com/en/linear-actuators-modules/1859-linear-guide-20x40-belt-driven-for-nema-17-motor.html",
+    "price": "€83.90 ex tax"
+   },
+   {
+    "label": "Amazon – search: DS3218 servo 20kg",
+    "url": "https://www.amazon.com/s?k=DS3218+servo+20kg",
+    "price": "$14–20"
+   }
+  ],
+  "custom": true,
+  "fab": [
+   {
+    "service": "SendCutSend",
+    "url": "https://sendcutsend.com/stainless-steel",
+    "process": "2 mm 304 pusher comb with slot for the 10×2 mm flat skewer + bent 1.5 mm cradle",
+    "est_usd": "$40–80",
+    "lead": "4–8 days"
+   },
+   {
+    "service": "JLCCNC",
+    "url": "https://jlccnc.com/cnc-machining",
+    "process": "POM-C scraper insert (slot matched to skewer profile) for the comb",
+    "est_usd": "$25–50",
+    "lead": "7–12 days"
+   }
+  ],
+  "alt": "Simpler kinematics: grip the skewer handle and pull it back through a fixed slotted stripper plate so the pieces drop into the tray (pull-through idea as in patents US8495952 / US20140070475).",
+  "chk": {
+   "v": "fab",
+   "why": "Buy a NEMA17 700 mm belt linear module (VXB lists one; AliExpress synchronous-belt modules ≈$90–160). Have SendCutSend laser-cut and bend the 304 fork, cradle and chute (the nearest gauge to 2 mm is .074 in, 1.88 mm). Add a JLCCNC POM tip rest and a DS3218-class tilt servo. Fits the $230 budget.",
+   "date": "2026-11-29"
+  },
+  "fit": "The linear module bolts with M5 T-nuts to the module's top frame above the strip cradle, and the fork screws to its carriage. The cradle hangs on a pin so it lifts out without tools. Square the module first, then align the fork with the cradle slot. Needs hex keys and stepper wiring."
+ },
+ "t_tray_mag": {
+  "unit_usd": 150,
+  "basis": "Abra NEMA17 + 400 mm T8 lead screw kit $44.36 + 2× 8 mm guide rods with LM8UU ≈$15 + bent 304 magazine walls/platform ≈$70 + top-tray sensor and fasteners ≈$20.",
+  "buy": [
+   {
+    "label": "Abra Electronics – 400 mm T8 stainless lead screw + NEMA17 + brass nut + coupler kit",
+    "url": "https://abra-electronics.com/3d-printers-en/linear-movement/kits/mp-t8-400mm-t8-stainless-steel-lead-screw-with-nema-17-stepper-motor-brass-nut-and-shaft-coupler-kit.html",
+    "price": "$44.36"
+   },
+   {
+    "label": "RobotDigg – NEMA17 threaded-rod stepper, Tr8×8 350/400 mm",
+    "url": "https://robotdigg.com/product/31/NEMA17-Threaded-Rod-Stepper-350-or-400-Tr8*8-Leadscrew",
+    "price": "≈$32"
+   },
+   {
+    "label": "Zoro – PBC Linear LSR1205T-0400 lead screw actuator, NEMA17, anti-backlash (premium)",
+    "url": "https://www.zoro.com/pbc-linear-precion-lead-screw-0003-inft-lead-lsr1205t-0400-rcf-171-nnn-n/i/G109788516",
+    "price": "$314.99"
+   }
+  ],
+  "custom": true,
+  "fab": [
+   {
+    "service": "Abra Electronics",
+    "url": "https://abra-electronics.com/3d-printers-en/linear-movement/kits/mp-t8-400mm-t8-stainless-steel-lead-screw-with-nema-17-stepper-motor-brass-nut-and-shaft-coupler-kit.html",
+    "process": "T8 400 mm stainless lead screw + NEMA17 + brass nut + coupler kit (MOT-T8-400)",
+    "est_usd": "$44.36"
+   },
+   {
+    "service": "SendCutSend",
+    "url": "https://sendcutsend.com/stainless-steel",
+    "process": "1.2–1.5 mm 304 magazine U-channel + lift platform + top separator fingers",
+    "est_usd": "$50–90",
+    "lead": "4–8 days"
+   }
+  ],
+  "alt": "Nested paper trays stick together — add separator fingers/brush at the top (or a small air puff) so only one tray is pushed onto the belt.",
+  "chk": {
+   "v": "fab",
+   "why": "Buy a 400 mm T8 lead-screw + NEMA17 kit (Abra MOT-T8-400, $44.36, in stock) and 8 mm guide rods. Have SendCutSend make the bent 304 walls (570 mm is within their bend length). Fits $150. The kit's 2 mm lead is slow but fine for one tray step at a time; a Tr8×8 screw (RobotDigg) gives a faster lift.",
+   "date": "2026-11-29"
+  },
+  "fit": "The stepper bolts to a base plate inside the cabinet with the screw vertical. Two rods in pillow blocks guide the tray platform, and the bent walls bolt around it. Mount and plumb the base and rods first, then the walls and the top-tray sensor. Needs a square, hex keys and stepper wiring."
+ },
+ "t_label": {
+  "unit_usd": 300,
+  "basis": "TSC TDP-225 with peeler $219–266 + ≈$40 servo tamp and bracket.",
+  "buy": [
+   {
+    "label": "Newegg – search: 58mm embedded thermal label printer module (TTL/RS232, auto-cut)",
+    "url": "https://www.newegg.com/p/pl?d=58mm+embedded+thermal+label+printer",
+    "price": "$64–109"
+   },
+   {
+    "label": "Global Sources – 58 mm embedded thermal label panel printer",
+    "url": "https://www.globalsources.com/Panel-printer/Thermal-label-panel-printer-1149582678p.htm",
+    "price": "$25 (1+ pcs)"
+   },
+   {
+    "label": "Klarna – Aibecy 58 mm embedded thermal receipt printer mini module (receipt, not label)",
+    "url": "https://www.klarna.com/us/shopping/pl/cl10043/3540520947/Receipt-Printers/Embedded-Thermal-Receipt-Printer-58mm-Mini-Module/",
+    "price": "$28.57"
+   },
+   {
+    "label": "Walmart – 12.7 mm handheld thermal-inkjet coder (direct print on tray, alternative)",
+    "url": "https://www.walmart.com/ip/19209850114",
+    "price": "$183.07"
+   }
+  ],
+  "custom": false,
+  "alt": "Printing the order id straight onto the tray rim with a 12.7 mm thermal-inkjet head ($90–180, check food-contact ink) avoids a label applicator; pre-numbered trays read by the camera avoid both.",
+  "chk": {
+   "v": "check",
+   "why": "No 58 mm embedded module with a confirmed peel-off was found: the Newegg, Global Sources and DFRobot DFR0503 modules cut rather than peel, and the peel plate and tamp are custom and unpriced. Fix: use a 2 in direct-thermal desktop printer with a factory peeler (TSC TDP-225 with peeler) plus a servo tamp, print straight onto the tray with an inkjet coder, or track trays by belt position and the camera without a label. Use top-coated DT labels, since the trays are hot.",
+   "date": "2026-11-29"
+  },
+  "fit": "Sits on a bracket beside the tray belt just after the tray magazine. The peeler presents each label to a servo tamp that presses it onto the tray rim. Mount it after the conveyor so the tamp height can be set to a real tray. Connects over USB or serial."
+ },
+ "t_hopper": {
+  "unit_usd": 180,
+  "basis": "DIY paddle canister like Chowbotics Sally (bottom rotor turned until the scale hits target): 2 L 304 canister ≈$40 + CNC POM paddle rotor ≈$60 + geared NEMA17 $32.45 + quick-release coupling, shaft seal, bracket ≈$45.",
+  "buy": [
+   {
+    "label": "StepperOnline – NEMA17 34 mm with 27:1 planetary gearbox (17HS13-0404S-CG27)",
+    "url": "https://www.omc-stepperonline.com/nema-17-stepper-bipolar-l33mm-w-gear-raio-51-small-planetary-gearbox-17hs13-0404s-cg27.html",
+    "price": "$32.45"
+   },
+   {
+    "label": "WebstaurantStore – search: 1/6 size 6\" deep stainless pan (≈2.5 L canister body)",
+    "url": "https://www.webstaurantstore.com/search/1-6-size-6-deep-stainless-steel-steam-table-pan.html",
+    "price": "$8–15"
+   },
+   {
+    "label": "eBay – GZV small electromagnetic vibratory feeder with controller (110/220 V; dry items)",
+    "url": "https://www.ebay.com/itm/405170802009",
+    "price": "$165.59"
+   },
+   {
+    "label": "Google Patents – US11284748 Chowbotics paddle-canister dispenser (weight-controlled rotation)",
+    "url": "https://patents.google.com/patent/US11284748",
+    "price": "reference"
+   },
+   {
+    "label": "USPTO – US11939159 'System for dispensing ingredients' (hopper with auger ejector)",
+    "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11939159",
+    "price": "reference"
+   }
+  ],
+  "custom": true,
+  "fab": [
+   {
+    "service": "StepperOnline",
+    "url": "https://www.omc-stepperonline.com/nema-17-stepper-bipolar-l-33mm-w-gear-ratio-27-1-small-planetary-gearbox-17hs13-0404s-cg27",
+    "process": "NEMA17 33 mm, 27:1 planetary gearbox, 17HS13-0404S-CG27",
+    "est_usd": "$32.45"
+   },
+   {
+    "service": "JLCCNC",
+    "url": "https://jlccnc.com/cnc-machining",
+    "process": "POM-C paddle/star rotor + shaft bushing, dishwasher-safe, quick-release dog coupling",
+    "est_usd": "$40–80",
+    "lead": "7–12 days"
+   },
+   {
+    "service": "SendCutSend",
+    "url": "https://sendcutsend.com/stainless-steel",
+    "process": "1.2 mm 304 canister bottom plate, discharge chute and mounting bracket",
+    "est_usd": "$30–60",
+    "lead": "4–8 days"
+   },
+   {
+    "service": "Xometry",
+    "url": "https://www.xometry.com/capabilities/sheet-metal-fabrication/stainless-steel/",
+    "process": "complete welded 304 canister if no stock pan fits",
+    "est_usd": "$120–250",
+    "lead": "7–12 days"
+   }
+  ],
+  "alt": "Vibratory trays (GZV $166–419, mains voltage) suit dry items but wet onion sticks and drips; augers crush herbs/pickles. Sally and Hyphen use canister rotors with a scale per station and per-ingredient speed profiles — plan the same.",
+  "chk": {
+   "v": "fab",
+   "why": "Use a StepperOnline 17HS13-0404S-CG27 geared NEMA17 ($32.45), a JLCCNC POM paddle drum, and a SendCutSend 304 throat and saddle. Fits $180. The 2 L clear canister must be food-safe Tritan or polycarbonate; a stock 1/6 pan is stainless and not clear.",
+   "date": "2026-11-29"
+  },
+  "fit": "The canister and rotor sit in a 304 saddle over the dosing stop. The motor stays outside and drives the rotor through a dog clutch, so the canister lifts off on a latch without tools. Mount the saddle and motor first and check that the dog engages. Needs basic tools."
+ },
+ "t_shaker": {
+  "unit_usd": 65,
+  "basis": "DIY rotating pocket-disc doser: NEMA17 pancake ≈$10 + CNC POM metering disc and housing ≈$40 + small 304 hopper ≈$15; ready auger powder dosers start ≈$200 (VEVOR).",
+  "buy": [
+   {
+    "label": "AliExpress – search: nema17 pancake stepper 20mm",
+    "url": "https://www.aliexpress.com/w/wholesale-nema17-pancake-stepper-20mm.html",
+    "price": "$7–12"
+   },
+   {
+    "label": "VEVOR – weighing powder dispenser 1–99.9 g (benchtop reference)",
+    "url": "https://www.vevor.com/powder-filling-machine-c_45597",
+    "price": "$197.90"
+   },
+   {
+    "label": "Alibaba – auger spice powder filler 5–5000 g (industrial reference)",
+    "url": "https://www.alibaba.com/product-detail/Automatic-5-5000g-Black-Pepper-Auger_1601127887683.html",
+    "price": "see page"
+   }
+  ],
+  "custom": true,
+  "fab": [
+   {
+    "service": "JLCCNC",
+    "url": "https://jlccnc.com/cnc-machining",
+    "process": "POM-C disc with 6–8 metering pockets + housing with wiper lip",
+    "est_usd": "$30–50",
+    "lead": "7–12 days"
+   },
+   {
+    "service": "SendCutSend",
+    "url": "https://sendcutsend.com/stainless-steel",
+    "process": "small 0.5 L 304 cone hopper + bracket",
+    "est_usd": "$15–25",
+    "lead": "4–8 days"
+   }
+  ],
+  "alt": "Keep the shakers outside the cold well — sumac cakes with condensation; a slow stirring wire above the disc stops chilli flakes bridging.",
+  "chk": {
+   "v": "fab",
+   "why": "Have JLCCNC mill the POM pocket disc and SendCutSend make the small 304 hopper, and use a NEMA17 pancake stepper (≈$7–12 on AliExpress). $65 is fine. Sumac and dried herbs clump in humid chilled air, so keep the shakers outside the chilled zone or add a stirrer.",
+   "date": "2026-11-29"
+  },
+  "fit": "The hopper bolts to a bracket over the tray path. The pancake motor drives the disc from below through a D-shaft, and the hopper lifts off for refilling and washing. Mount it after the stops so it doses onto a weighed tray. Needs hand tools."
+ },
+ "t_pump": {
+  "unit_usd": 110,
+  "basis": "Kamoer-class 24 V stepper peristaltic (DIP ≈$160 indicative, generic 'sauce/ketchup' pumps with 9.7 mm tube $44–52, KHS brushed $25–45) — budget ≈$95 pump + ≈$15 for 2 m platinum-cured silicone tube.",
+  "buy": [
+   {
+    "label": "Kamoer (Alibaba) – DIP 24 V viscous-fluid peristaltic pump with silicone tube",
+    "url": "https://kamoer.en.alibaba.com/product/60789611323-813662613/Kamoer_24V_DC_DIP_Latest_Viscous_Fluid_Geotech_Peristaltic_Pump_With_Silicone_Tube.html",
+    "price": "quote (≈$160 indicative)"
+   },
+   {
+    "label": "Kamoer (Alibaba) – KHS 24 V brushed DC, ≥260 ml/min",
+    "url": "https://kamoer.en.alibaba.com/product/1600146240945-818943094/Kamoer_KHS_DC_motor_small_automatic_liquid_dispenser_ink_dispenser.html",
+    "price": "$25–45 FOB"
+   },
+   {
+    "label": "JIHPUMP – 24 V peristaltic pump 3 L/min, 9.7 mm food-grade tube, for sauce/ketchup",
+    "url": "https://china.org.ru/product/1601043104608",
+    "price": "$44–52"
+   },
+   {
+    "label": "Amazon – search: platinum cured food grade silicone tubing 6mm ID",
+    "url": "https://www.amazon.com/s?k=platinum+cured+food+grade+silicone+tubing+6mm+ID",
+    "price": "$10–20 / 5 m"
+   },
+   {
+    "label": "WebstaurantStore – Server Extreme countertop thick-condiment dispenser (3 gal pouch, 1 oz portions)",
+    "url": "https://argo.webstaurantstore.com/server-extreme-countertop-thick-condiment-dispenser/7187500.html",
+    "price": "$328.99"
+   },
+   {
+    "label": "WebstaurantStore – San Jamar FrontLine P4900 portion pump (1.5 gal Cryovac bags)",
+    "url": "https://www.webstaurantstore.com/san-jamar-p4900-frontline-universal-countertop-condiment-pump-dispenser-system-metal-finish/712P4900.html",
+    "price": "≈$350"
+   },
+   {
+    "label": "WebstaurantStore – Nemco Asept countertop pump for 3 gal bag-in-box",
+    "url": "https://argo.webstaurantstore.com/nemco-asept-stainless-steel-countertop-pump-dispenser-for-3-gallon-bag-in-box/59110972.html",
+    "price": "$414.15"
+   },
+   {
+    "label": "WebstaurantStore – Carnival King CD450 dual peristaltic sauce dispenser (heated)",
+    "url": "https://www.webstaurantstore.com/carnival-king-cd450-dual-peristaltic-cheese-sauce-and-chili-dispenser-120v-450w/382CD450.html",
+    "price": "$719.00"
+   },
+   {
+    "label": "Wunder-Bar – Auto-Saucer portion sauce applicator",
+    "url": "https://www.wunderbar.com/products/details/autosaucer",
+    "price": "quote"
+   }
+  ],
+  "custom": false,
+  "alt": "Commercial portion dispensers ($145–415 per sauce, ~$720 for a dual peristaltic) are push-button 1 oz units, not externally dosed; for mayo use ≥6 mm ID thick-wall tube, slow rpm, bag above the pump and reverse a few degrees for drip-free cut-off.",
+  "chk": {
+   "v": "check",
+   "why": "No listing was confirmed with all three of 24 V, stepper drive and 9.7 mm food-grade tube. The JIHPUMP sauce/ketchup pump ($44–52) gives 6.4/7.9 mm tube in its own specs, doesn't say what motor it has, and shows no food certification. The Kamoer DIP 24 V stepper is quote-only. Fix: get a Kamoer quote for a DIP-class 24 V stepper pump with platinum-cured silicone or PharMed tube and a food-contact certificate, or accept a 6.4–8 mm tube, and test it with the thickest sauce before ordering six. $110 remains a fair budget.",
+   "date": "2026-11-29"
+  },
+  "fit": "The six pumps screw to a panel above the BIB cradles, with tubes running from each bag adapter through a pump head to the nozzle block. Fit them after the cradles and nozzle, and wire each to a stepper channel. Tubes swap by flipping the head clamp, without tools."
+ },
+ "t_bib": {
+  "unit_usd": 40,
+  "basis": "Bent 304 inclined cradle ≈$30 (SendCutSend range) + 38 mm BIB connector/adapter $2–5 (Micro Matic/Colder listings) + barb and clamp ≈$3.",
+  "buy": [
+   {
+    "label": "RestaurantSupply – Micro Matic WD-043 Scholle adapter, stainless",
+    "url": "https://www.restaurantsupply.com/products/micro-matic-wd-043-scholle-adapter-bag-in-box-stainless-steel-fitting-with-durable-design",
+    "price": "$1.68"
+   },
+   {
+    "label": "RestaurantSupply – Micro Matic WD-041 Scholle T bag connector, stainless",
+    "url": "https://www.restaurantsupply.com/products/micro-matic-wd-041-bag-connector-scholle-t-fittings-stainless-steel-with-secure-connection",
+    "price": "$4.60"
+   },
+   {
+    "label": "FreshWaterSystems – Colder UDC 38 mm snap-in bag closure, EPDM",
+    "url": "https://www.freshwatersystems.com/products/udc-38mm-snap-in-bag-closure-epdm-o-ring",
+    "price": "$1.81 (sold out)"
+   },
+   {
+    "label": "BayTec – 38 mm quick-connect closures, 25 pack",
+    "url": "https://bayteccontainers.com/quick-connect-dispensing-system-ps-system1.html",
+    "price": "$32.97 / 25"
+   },
+   {
+    "label": "Vigo – 5 L bag-in-box bags with Vitop tap, pack of 10",
+    "url": "https://vigoltd.com/products/5-litre-bag-pack-of-10",
+    "price": "£19.00 (≈£1.90/bag)"
+   },
+   {
+    "label": "Smurfit Westrock – Vitop connectors",
+    "url": "https://www.smurfitwestrock.com/products/packaging/bag-in-box/vitop-connectors",
+    "price": "quote"
+   }
+  ],
+  "custom": true,
+  "fab": [
+   {
+    "service": "Micro Matic",
+    "url": "https://micromatic.com/en-us/scholle-adapter/p-oNvOSOeqlkaQq9ANui3Y4A",
+    "process": "Scholle bag-in-box adapter (WD-043)",
+    "est_usd": "$1.82"
+   },
+   {
+    "service": "SendCutSend",
+    "url": "https://sendcutsend.com/bending/",
+    "process": "1.2 mm 304 inclined BIB cradle with spout notch, laser cut + bend",
+    "est_usd": "$25–40",
+    "lead": "4–8 days"
+   }
+  ],
+  "alt": "Adjika, tkemali and narsharab come in jars/bottles, not BIB — refill empty 5 L bags (£1.90–2.58 each) with a 38 mm connector fitment; a Vitop is a gravity tap, so pick a connector-type spout for pump draw-off.",
+  "chk": {
+   "v": "fab",
+   "why": "SendCutSend can make the cradle from .048 in (1.2 mm) 304, built as a shallow tray with flanges of 5 in or less on a separate bent stand to stay within their box limits. The bag connector is a stock Scholle-type adapter (Micro Matic WD-043, $1.82). $40 per cradle is fine.",
+   "date": "2026-11-29"
+  },
+  "fit": "The cradles sit on a shelf in the chilled cabinet, tilted toward the outlet, with each bag's spout clipped into a notch at the low end. The adapter snaps onto the spout and its hose runs to the pump. Fit them after the cabinet. Daily bag swaps need no tools."
+ },
+ "t_nozzle": {
+  "unit_usd": 120,
+  "basis": "Estimate: CNC POM-C block with 6 drilled channels + 6 press-fit 304 tube tips ≈$70–120 one-off (JLCCNC/PCBWay range) + silicone duckbill anti-drip valves ≈$10.",
+  "buy": [
+   {
+    "label": "Amazon – search: silicone duckbill check valve food grade",
+    "url": "https://www.amazon.com/s?k=silicone+duckbill+check+valve+food+grade",
+    "price": "$8–15 / 10 pc"
+   }
+  ],
+  "custom": true,
+  "fab": [
+   {
+    "service": "JLCCNC",
+    "url": "https://jlccnc.com/cnc-machining",
+    "process": "POM-C manifold, 6 × 4–6 mm channels converging to a ~30 mm circle, barbed inlets",
+    "est_usd": "$60–120",
+    "lead": "7–12 days"
+   },
+   {
+    "service": "PCBWay CNC",
+    "url": "https://www.pcbway.com/rapid-prototyping/CNC-machining/",
+    "process": "same in POM or 316 stainless",
+    "est_usd": "$60–200",
+    "lead": "7–15 days"
+   },
+   {
+    "service": "Xometry",
+    "url": "https://www.xometry.com/capabilities/cnc-machining-service/",
+    "process": "316 stainless version with polished channels",
+    "est_usd": "$150–300",
+    "lead": "7–12 days"
+   }
+  ],
+  "alt": "Keep outlets ≥8 mm apart so mayo strings don't bridge into neighbours; a reverse pump pulse (suck-back) after each dose does more than valves alone.",
+  "chk": {
+   "v": "fab",
+   "why": "A CNC service can machine the six-channel block (PCBWay offers POM, PP and 316L), and duckbill check valves are stock items (Qosina, McMaster). $120 is plausible. Chunky ezme or adjika may clog 4–6 mm channels and duckbills, so size the channels to the coarsest sauce.",
+   "date": "2026-11-29",
+   "mat": "POM-C is rated only 'limited' against weak acids (Acetron datasheet). Narsharab and tkemali (pH ~2.5–3.5) in daily contact plus daily washing call for a 316L or PP/PVDF block with 316 tips."
+  },
+  "fit": "The block bolts under a bracket over the sauce station, and the six pump tubes push onto barbed inlets on top. The duckbills fit into the tips. Mount it after the stops, then run the tubes from the pumps and leak-test. Needs basic tools."
+ },
+ "t_body": {
+  "unit_usd": 2000,
+  "basis": "Avantco SS-PT-48-HC 48\" stainless refrigerated prep table $1,479 sale (mega-top $1,389–1,879) + ≈$250 glass sneeze guard + ≈$250 cut-outs/deck; a fully custom 304 cabinet with Secop compressor is ≈$2,500–4,000.",
+  "buy": [
+   {
+    "label": "WebstaurantStore – Avantco SS-PT-48-HC 46¾\" 2-door stainless refrigerated sandwich prep table",
+    "url": "https://www.webstaurantstore.com/avantco-ss-pt-48-hc-48-2-door-stainless-steel-refrigerated-sandwich-prep-table/178SSPT48HC.html",
+    "price": "$1,479 sale ($1,599 reg)"
+   },
+   {
+    "label": "WebstaurantStore – Avantco APT-48M-HC 47\" 2-door mega-top prep table",
+    "url": "https://www.webstaurantstore.com/search/178apt48mhc.html",
+    "price": "$1,389 sale"
+   },
+   {
+    "label": "WebstaurantStore – Avantco SS-PT-48M-HC 48\" mega-top stainless, ADA height",
+    "url": "https://www.webstaurantstore.com/avantco-ss-pt-48m-hc-48-2-door-mega-top-stainless-steel-ada-height-refrigerated-sandwich-prep-table/178SSPT48MA.html",
+    "price": "$1,879 sale"
+   },
+   {
+    "label": "WebstaurantStore – Avantco ZPT-48-FB-HC 48\" front-breathing cutting-top prep table",
+    "url": "https://www.webstaurantstore.com/z-series-48-standard-top-sandwich-prep-table/178ZPT48HC.html",
+    "price": "$2,629"
+   },
+   {
+    "label": "WebstaurantStore – Avantco SS-CFT-48-HC 48\" refrigerated salad bar / cold food table (sneeze guard)",
+    "url": "https://www.webstaurantstore.com/avantco-ss-cft-48-hc-48-stainless-steel-refrigerated-salad-bar-cold-food-table/178SSCFT48HC.html",
+    "price": "see page"
+   }
+  ],
+  "custom": true,
+  "fab": [
+   {
+    "service": "SendCutSend + local TIG welding",
+    "url": "https://sendcutsend.com/stainless-steel",
+    "process": "custom 1.2 × 1.0 m 304 cabinet: ~4 m² 1.2–1.5 mm laser + bend, welded, PU-foam or XPS insulated lower cabinet",
+    "est_usd": "$1,200–2,000",
+    "lead": "2–4 weeks"
+   },
+   {
+    "service": "Xometry",
+    "url": "https://www.xometry.com/capabilities/sheet-metal-fabrication/stainless-steel/",
+    "process": "welded 304 sheet-metal assembly incl. topping well",
+    "est_usd": "$2,000–3,500",
+    "lead": "2–4 weeks"
+   },
+   {
+    "service": "Local glazier",
+    "url": "https://www.amazon.com/s?k=sneeze+guard+tempered+glass+stainless",
+    "process": "6 mm tempered glass sneeze-guard front on stainless posts",
+    "est_usd": "$150–350",
+    "lead": "1–2 weeks"
+   }
+  ],
+  "alt": "A 48\" prep table is 1.22 m wide but only ~0.76 m deep — fine for the hopper well; add the twin-belt deck on top. Custom cooling = Secop BD35F unit (~$400, see s_mag_cooling).",
+  "chk": {
+   "v": "check",
+   "why": "The Avantco SS-PT-48-HC is real and $1,479, but it measures 1187×787×1076 mm with its top at 895 mm: 35 mm above the 860 mm belt line and ~213 mm shallower than the 1000 mm module. Cutting belt openings into its foam-insulated, R290-charged top voids the ETL listing. Fix: either redesign the module around the stock table (belts on its top, hoppers in its 12×1/6-pan rail, line height adjusted at the link plate), or budget a custom 304 cabinet from a local fab shop or Xometry with a separate condensing unit (≈$2,500–4,000). A 1.2×1.0 m cabinet is beyond SendCutSend's 30×44 in bend limit.",
+   "date": "2026-11-29"
+  },
+  "fit": "Stands on its own casters or levelling feet and bolts to the pass's output port through the shared link plate. The robot-rail segment and the belts go on top. It goes in first, because every other t_ part mounts to it. Cut-outs need a sheet-metal shop, and any change to the cooling needs a certified refrigeration tech."
+ },
+ "t_display": {
+  "unit_usd": 85,
+  "basis": "Adafruit 64×32 4 mm RGB matrix $39.95 + Matrix Portal S3 $19.95 + 5 V 4 A PSU ≈$10 + enclosure/diffuser ≈$15.",
+  "buy": [
+   {
+    "label": "Waveshare – RGB-Matrix-P4-64x32 (SKU 22101), HUB75, 256×128 mm",
+    "url": "https://www.waveshare.com/rgb-matrix-p4-64x32.htm",
+    "price": "$17.99 (+ Adafruit Matrix Portal M4 #4745 $24.95, https://www.adafruit.com/product/4745)"
+   },
+   {
+    "label": "Adafruit – 64×32 RGB LED Matrix, 4 mm pitch (#2278)",
+    "url": "https://www.adafruit.com/product/2278",
+    "price": "$39.95"
+   },
+   {
+    "label": "Jameco – Adafruit 64×32 RGB LED Matrix 4 mm",
+    "url": "https://www.jameco.com/z/2278-Adafruit-Industries-64X32-RGB-LED-Matrix-4mm-Pitch_2508999.html",
+    "price": "$49.75"
+   },
+   {
+    "label": "Adafruit – Matrix Portal S3 (#5778, Wi-Fi controller)",
+    "url": "https://www.adafruit.com/product/5778",
+    "price": "$19.95 (out of stock)"
+   }
+  ],
+  "custom": false,
+  "alt": "256×128 mm panel shows a 3–4 digit order number readable at ~5 m; a 7\" HDMI panel on the host (~$50–70) works but is harder to read at distance.",
+  "chk": {
+   "v": "ok",
+   "why": "Adafruit #2278 and the Matrix Portal S3 are out of stock. The Waveshare RGB-Matrix-P4-64x32 (256×128 mm, $17.99) plus an Adafruit Matrix Portal M4 #4745 ($24.95, in stock), a 5 V 4 A supply and an enclosure come to about $65–85.",
+   "date": "2026-11-29"
+  },
+  "fit": "The panel screws through its rear M3 bosses to a bracket on the front fascia or sneeze guard, and the Matrix Portal plugs straight into its HUB75 header. Fit it last, after the guard. Needs a 5 V supply run and Wi-Fi or USB for updates."
+ },
+ "g_fuel_drawer": {
+  "chk": {
+   "v": "fab",
+   "why": "No source was listed. A 1.2 mm 304 box is a standard SendCutSend job (0.048 in 304, bent), plus a pair of 34 in heavy-duty full-extension slides (VEVOR 34 in rated 500 lb, Knape & Vogt KV8900) and a small sight glass. $120 is tight but plausible.",
+   "date": "2026-11-29"
+  },
+  "fit": "Runs on two 34 in side-mount slides screwed to the frame's floor rails. Fit the slides after the frame is squared and before the fuel-lift boot, so the drawer's rear gate lines up with the boot. In the sim the ash drawer sits directly above it, so it needs an air gap or shield to keep the charcoal and slides cool.",
+  "fab": [
+   {
+    "service": "SendCutSend - laser cut + CNC bending, 304 stainless 0.048 in",
+    "url": "https://sendcutsend.com/bending/",
+    "process": "",
+    "est_usd": "instant quote"
+   }
+  ]
+ },
+ "g_fuel_lift": {
+  "chk": {
+   "v": "check",
+   "why": "This is a concept only, with no drawing and no chain, bucket or sprocket spec. The budget is far off: stainless #25 chain alone is about $23/ft at MRO Supply, and about 7 ft is needed. The list now gives the size as drawn in the 3D (70 x 80 mm casing), but that is too narrow for buckets on both chain runs plus a sprocket: a real one needs about 100 x 180 mm, which does not fit at the back-left without moving the ram channel. Fix: redesign the back of the coal unit, draw the lift (chain with attachments, buckets, sprockets, tensioner, boot gate) and get it priced.",
+   "date": "2026-11-29"
+  },
+  "fit": "The casing bolts to the back-left of the frame, with its boot behind the fuel drawer's rear gate and its head over the ram channel. It goes in after the drawer runners and before the ram. Needs sprocket alignment and chain tensioning: moderate mechanical skill.",
+  "unit_usd": 300,
+  "basis": "About 7 ft of stainless #25 chain at about $160 (HKK 25R 304, MRO Supply $23.07/ft) + 2 sprockets about $30 + SendCutSend buckets and casing about $60 + a geared NEMA17 about $30: about $300."
+ },
+ "g_flame_box": {
+  "chk": {
+   "v": "fab",
+   "why": "The divider and ramp are small bent 1.2 mm (0.048 in) 304 parts that SendCutSend makes; they are riveted or TIG-welded into the drawer.",
+   "date": "2026-11-29"
+  },
+  "fit": "Welded or riveted into the left side of the fuel drawer before the drawer goes on its slides, with the ramp sloping down to the gate at the back. Needs pop rivets or TIG.",
+  "fab": [
+   {
+    "service": "SendCutSend - laser cut + CNC bending, 304 stainless 0.048 in",
+    "url": "https://sendcutsend.com/bending/",
+    "process": "",
+    "est_usd": "instant quote"
+   }
+  ]
+ },
+ "g_flame_gate": {
+  "chk": {
+   "v": "ok",
+   "why": "Uses the same SF3218MG servo ($18.58 at RobotShop) with a small SendCutSend 304 flap. The gate is at the cool front-bottom, so the servo's rating is fine there.",
+   "date": "2026-11-29"
+  },
+  "fit": "The servo mounts on the fixed frame at the lift boot, outside the pellet bin, so the drawer can still slide out; the flap sits on its horn over the compartment's rear opening. Align it so the drawer closes against the flap.",
+  "buy": [
+   {
+    "label": "RobotShop - SunFounder SF3218MG 20 kg metal-gear digital servo",
+    "url": "https://www.robotshop.com/products/sunfounder-sf3218mg-metal-gear-digital-servo-20kg-high-torque",
+    "price": "$18.58"
+   }
+  ]
+ },
+ "g_flame_tof": {
+  "chk": {
+   "v": "ok",
+   "why": "The Adafruit VL53L1X (#3967) is listed at $14.95.",
+   "date": "2026-11-29"
+  },
+  "fit": "Mounted on the frame above the pellet compartment, looking down through a clear window, and connected by an I2C (STEMMA QT) cable. No soldering needed.",
+  "buy": [
+   {
+    "label": "Adafruit - VL53L1X time-of-flight distance sensor (STEMMA QT) #3967",
+    "url": "https://www.adafruit.com/products/3967",
+    "price": "$14.95"
+   }
+  ]
+ },
+ "g_thrower_flap": {
+  "chk": {
+   "v": "check",
+   "why": "An MG90S is rated 0-55 C, but it sits in the lift head, at the hot rear behind the pre-burn chamber and at the top of a chute open to the fire. Fix: put the servo outside the casing on a stainless shaft extension, behind a heat shield with cool-bay air, or use an actuator rated for the heat. The MG90S itself is cheap (Waveshare $2.59).",
+   "date": "2026-11-29"
+  },
+  "fit": "The flap pivots on a 3 mm stainless pin across the lift head and is driven by the servo through the casing wall. Fit it with the lift head, before the thrower chute. Small brackets and careful alignment."
+ },
+ "g_thrower_chute": {
+  "chk": {
+   "v": "fab",
+   "why": "A 25 mm U-chute in 1 mm (0.048 in) 304 is a small SendCutSend bent part. 23 deg is well above the angle at which pellets slide on steel (about 12-17 deg). It is also an open path from the fire to the lift head, so the flap must seal it whenever it is not throwing.",
+   "date": "2026-11-29"
+  },
+  "fit": "Bolts between the lift-head outlet and the thrower hood over the back wall, with two tabs and M4 screws. Fit it after the lift head and the thrower. Hand tools.",
+  "fab": [
+   {
+    "service": "SendCutSend - laser cut + CNC bending, 304 stainless 0.048 in",
+    "url": "https://sendcutsend.com/bending/",
+    "process": "",
+    "est_usd": "instant quote"
+   }
+  ]
+ },
+ "g_thrower_disc": {
+  "chk": {
+   "v": "fab",
+   "why": "The 304 disc and vanes are laser-cut (SendCutSend) and TIG-welded locally; the shaft runs on a full-ceramic Si3N4 626 bearing ($35.48 at 123bearing). That bearing's PTFE cage is only good to about 250 C, so the bearing must stay up in the cooled hood, not down by the disc.",
+   "date": "2026-11-29"
+  },
+  "fit": "The disc is pinned or set-screwed to a 6 mm stainless shaft that runs up into the motor hood on the 626 bearing. Fit it after the hood is fixed over the back baffle. Needs TIG welding and balancing.",
+  "fab": [
+   {
+    "service": "123bearing - 626 full-ceramic Si3N4 bearing, PTFE cage (626-CE-SI3N4-PTFE-ZEN)",
+    "url": "https://www.123bearing.com/bearing-housing/deep-groove-bearing/ceramic/626-ce-si3n4-ptfe-zen",
+    "process": "",
+    "est_usd": "$35.48"
+   }
+  ],
+  "unit_usd": 50,
+  "basis": "626 full-ceramic bearing $35.48 + laser parts about $8 + local TIG for 4 vanes about $10 = about $50."
+ },
+ "g_thrower_motor": {
+  "chk": {
+   "v": "check",
+   "why": "No product is named. A BLDC motor and its driver about 14 cm over a 650 C bed take roughly 40 kW/m2 of radiant heat. The best 22 mm part found (Vishan ECD2246) is rated to 100 C, and a small hood with a trickle of blower air is not a proven way to stay under that. Fix: move the motor out of the firebox (to the rear or top cool zone) and drive the disc through a long shaft or belt, or design and test a cooled jacket with a thermal cut-out.",
+   "date": "2026-11-29"
+  },
+  "fit": "As planned, it sits in a stainless hood over the back baffle with its shaft down to the disc, and the driver and wiring leave through the back wall. Needs a thermocouple on the hood and high-temperature (PTFE or silicone) wire."
+ },
+ "g_ash_drawer": {
+  "chk": {
+   "v": "check",
+   "why": "Ordinary full-extension slides are rated to about 80 C with standard grease, and this drawer sits directly under the grate catching hot ash. Fix: Accuride DS3031 stainless slides rated to 300 C (RS, about GBP 98 per pack), or plain ungreased stainless angle runners.",
+   "date": "2026-11-29"
+  },
+  "fit": "Runs on two slides or stainless angle runners bolted to the frame under the ash funnel; fit them before the funnel. The handle needs an insulated grip. In the sim this drawer sits right above the fuel drawer, so it also needs a shield underneath.",
+  "unit_usd": 150,
+  "basis": "A DS3031 pair is about $125 (GBP 98 per pack at RS UK) plus a $25-45 SendCutSend 304 tray and handle = about $150. Plain stainless angle runners would keep it near the listed $45."
+ },
+ "g_ash_level": {
+  "chk": {
+   "v": "check",
+   "why": "No product is named. A VL53L0X (chip rated -20 to 70 C; Pololu #2490 $14.95) looking at the drawer from under the grate will be fouled by ash dust and overheated. Fix: weigh the drawer with a load cell and HX711 under its runners, or use a purged window with the sensor mounted outside the hot zone.",
+   "date": "2026-11-29"
+  },
+  "fit": "As listed, it screws behind a shield under the grate; with the fix, a bar load cell sits under one drawer runner. Either way the wiring needs heat-rated cable."
+ },
+ "g_drench": {
+  "chk": {
+   "v": "ok",
+   "why": "Valve: the same U.S. Solid 1/4\" 24 V DC stainless normally-closed valve, $29.08, in stock; it passes about 1.5 gpm at 3 bar, enough for one bed. Nozzle: 1/4\" 303-stainless full-cone nozzles exist (e.g. Spraying Systems FullJet 1/4HH-SS10, 0.73-3.5 gpm, no web price); with a generic stainless full-cone nozzle (~$8-15) the total stays near $35-45.",
+   "date": "2026-11-29"
+  },
+  "fit": "The nozzle threads into a 1/4\" boss or bracket in the side or back wall above the bed, fed by stainless pipe; the valve sits in the cool bay, with a tee between valve and nozzle where the hand-valve bypass joins. Plumbing hand tools only.",
+  "buy": [
+   {
+    "label": "U.S. Solid - 1/4\" NPT 24 V DC stainless solenoid valve, normally closed, Viton seal",
+    "url": "https://ussolid.com/products/u-s-solid-electric-solenoid-valve-1-4-24v-dc-solenoid-valve-stainless-steel-body-normally-closed-viton-seal-html",
+    "price": "$29.08"
+   }
+  ]
+ },
+ "s_water_tank": {
+  "chk": {
+   "v": "ok",
+   "why": "ICON WT2474 (12738) drinking-water tank, 6 gal / 22.7 L, 406 x 305 x 203 mm. The maker says it can stand in any orientation, so it stands on its 305 x 203 mm end here. $69.79 at Walmart, $67.49 at Tractor Supply, $59.79 at Zoro. Level sensor, front fill cap and float valve add about $20-30.",
+   "date": "2026-12-28"
+  },
+  "fit": "Stands on its end at the back of the sealed bay, strapped down; fittings screw into its threaded ports (fill, vent, outlet to the pump). The bay floor carries about 25 kg full. It goes in before the pressure tanks. Hand tools, PTFE tape.",
+  "buy": [
+   {
+    "label": "Walmart – ICON WT2474 fresh water tank, 6 gal, 16 x 12 x 8 in",
+    "url": "https://www.walmart.com/ip/832825117",
+    "price": "$69.79"
+   },
+   {
+    "label": "Zoro – ICON WT2474 fresh water tank, 6 gal, 16 x 12 x 8 in",
+    "url": "https://www.zoro.com/icon-fresh-water-tank-wt2474-16in-x-12in-x-8in-6-gallon-12508/i/G915810920/",
+    "price": "$59.79"
+   }
+  ],
+  "unit_usd": 90,
+  "basis": "ICON WT2474 tank $59.79–69.79 + level sensor, fill cap and float valve ~$20–30"
+ },
+ "s_water_pump": {
+  "chk": {
+   "v": "ok",
+   "why": "SEAFLO 21-series 24 V DC diaphragm pump, 1.1 gpm, 70 psi, built-in pressure switch, $32.99 on Amazon. The 70 psi cut-out is what lets each pressure tank give about 8 L. 1.1 gpm feeds only about one drench nozzle at a time (3 L in about 45 s); in a power cut the pressure tanks do the work.",
+   "date": "2026-11-29"
+  },
+  "fit": "Screws down on rubber feet next to the tank, with a strainer on the inlet and braided hose to the water line; 24 V from the main supply through a fuse. Hand tools.",
+  "buy": [
+   {
+    "label": "Amazon - SEAFLO 21-series 24 V diaphragm pump, 1.1 gpm, 70 psi, pressure switch",
+    "url": "https://www.amazon.com/SEAFLO-Diaphragm-Pressure-Marine-Caravan/dp/B01GYJX32M",
+    "price": "$32.99"
+   }
+  ]
+ },
+ "s_press_tank": {
+  "chk": {
+   "v": "check",
+   "why": "The tank itself is confirmed: Water Worker HT-4B, 4.4 gal / 16.7 L, 279 x 391 mm, 3/4\" MNPT, 100 psi max, $107.45 at Walmart, $119.99 at Zoro. Still open: (1) the ring stand and strap are a custom part and their ~$20 is our estimate; (2) the maker wants the air charge 2 psi below the pump restart pressure (about 54 psi); we use 22 psi to get more water out, and a specialist has to accept that; (3) 3 L per grill was never tested on a real bed; (4) the ~3.6 kg tank weight is a shipping weight.",
+   "date": "2026-12-28"
+  },
+  "fit": "Sits in a steel ring on legs, bolted to the bay floor (4 × M6) and strapped, connection down and air valve up as the maker shows it. A 3/4\" stainless tee and union join it to the floor pipe, so it can be lifted out for its yearly air check. Set 1.5 bar air with a tyre pump while it is empty. A second tank goes on the next tee. In the control cabinet there are only about 4 mm free on each side. Plumbing hand tools, PTFE tape.",
+  "buy": [
+   {
+    "label": "Walmart – Water Worker HT-4B 4.4 gal pre-charged well tank",
+    "url": "https://www.walmart.com/ip/47869088",
+    "price": "$107.45"
+   },
+   {
+    "label": "Zoro – 3/4\" 304 stainless tee (one per tank)",
+    "url": "https://www.zoro.com/legend-valve-34-ss304-tee-404-104/i/G1076320/",
+    "price": "$10.39"
+   },
+   {
+    "label": "Zoro – 3/4\" 304 stainless union (one per tank)",
+    "url": "https://www.zoro.com/i/G3373167/",
+    "price": "$11.89"
+   }
+  ],
+  "unit_usd": 170,
+  "basis": "HT-4B $107.45 + 3/4\" 304 tee $10.39, union $11.89, two nipples ~$21 + ring stand and strap ~$20 (our estimate)"
+ },
+ "s_hand_valve": {
+  "chk": {
+   "v": "ok",
+   "why": "NIGO lead-free brass 1/2\" ball valve (NSF 372) is $22.99 on Amazon; a 0-6 bar gauge and a 1/2\" check valve are about $10-20 each, so about $40-55 in total. A 200 mm lever needs an extension handle or a valve sold with a long lever.",
+   "date": "2026-11-29",
+   "mat": "Specify lead-free brass (NSF 372); ordinary brass contains lead and this water also feeds the mist near food."
+  },
+  "fit": "Mounts through the front panel on a bracket with the lever outside; the gauge and check valve thread into the line between pump, pressure tank and the drench pipes. PTFE tape and spanners.",
+  "buy": [
+   {
+    "label": "Amazon - NIGO 101SS lead-free forged brass 1/2\" ball valve",
+    "url": "https://www.amazon.com/Forged-Valve-California-Approved-Handle/dp/B077MCJZ4K",
+    "price": "$22.99"
+   }
+  ]
+ },
+ "g_drench_bypass": {
+  "chk": {
+   "v": "ok",
+   "why": "Parts are stock: a 1/2\" 304-stainless spring check valve is $20.99 on Amazon (Boltigen), plus about 1 m of 1/2\" stainless pipe or nipples (~$20-30) and a tee (~$6). That is about $45-55, not $12.",
+   "date": "2026-11-29"
+  },
+  "fit": "Tees off the hand-valve line, runs through the check valve and joins the nozzle pipe after the electric valve. Pipe cut and threaded to length (or bought as nipples); PTFE tape and spanners.",
+  "buy": [
+   {
+    "label": "Amazon - Boltigen 1/2\" 304 stainless spring check valve",
+    "url": "https://www.amazon.com/Boltigen-Stainless-Spring-Industrial-Connections/dp/B0DM1M8ZZB",
+    "price": "$20.99"
+   }
+  ],
+  "unit_usd": 50,
+  "basis": "Boltigen 1/2\" 304 check valve $20.99 + ~1 m 1/2\" stainless pipe/nipples $20-30 + stainless tee ~$6"
+ },
+ "s_mag_evap": {
+  "chk": {
+   "v": "check",
+   "why": "No listing is given and none was found for a ~680×80×50 mm fin coil with a 12 V fan. The Danfoss EVR 3 solenoid valve alone is $69.89 with the coil sold separately (~$40), so $90 per chamber is too low. Feeding two evaporators from one compressor through solenoids also needs a refrigeration design: an expansion device per coil, defrost, and a drain. Fix: have a refrigeration engineer specify a compact reach-in coil (Refplus ECA131 class) plus an EVR valve and TXV for each chamber.",
+   "date": "2026-11-29"
+  },
+  "fit": "Hangs at the top back of each chamber over a drip tray, with a drain line led outside; the solenoid and expansion valve go in that chamber's liquid line. Brazing and charging must be done by a refrigeration technician.",
+  "unit_usd": 250,
+  "basis": "Per chamber, estimate: EVR 3 valve $69.89 + coil ~$40 + compact reach-in evaporator coil with fan ~$120–150."
+ },
+ "s_mag_divider": {
+  "chk": {
+   "v": "fab",
+   "why": "This is a custom sandwich wall. OSHCut can cut and bend the 304 skins at this size; the PIR/PU core, gasket and GN-style drip trays are stock items. $60 is too low for two ~1 m² stainless skins plus core and gaskets.",
+   "date": "2026-11-29"
+  },
+  "fit": "Slides into guides in the cabinet and seals on a compression gasket. Fit it before the racks, and pipe each drip tray's drain to the outside. Needs sheet-metal folding, riveting and food-safe silicone sealing.",
+  "fab": [
+   {
+    "service": "OSHCut",
+    "url": "https://www.oshcut.com/materialdetails/stainless-steel-304-4-finish-with-top-film",
+    "process": "304 #4 brushed stainless, laser cut + bending",
+    "est_usd": "instant online quote (~$100–140 for two skins, estimate)"
+   }
+  ],
+  "unit_usd": 180,
+  "basis": "Estimate: two 304 skins cut and bent (~$100–140) + 30 mm PIR board (~$20) + compression gasket (~$20) + two GN drip trays (~$15)."
+ },
+ "s_mag_snake": {
+  "chk": {
+   "v": "check",
+   "why": "78 cradles on about 4.4 m of chain gives about 56 mm pitch, no wider than a loaded skewer (50–60 mm of meat). At each 9 cm sprocket turn the hanging skewers swing closer still, so the meat will touch or jam; this contradicts design.md's 'pieces do not touch'. No listing or quote backs the $900. Fix: build a full-scale mock-up of one turn with real loaded skewers, then raise the pitch to at least 75–80 mm (fewer skewers) or use larger turn sprockets.",
+   "date": "2026-11-29"
+  },
+  "fit": "A serpentine frame with about 10 shafts per loop; every shaft pair must be aligned and both chains kept in phase so the cradles stay level. Needs a machine shop, and a mock-up before cutting the final frame.",
+  "unit_usd": 1400,
+  "basis": "Estimate: 2 × 4.4 m stainless 06B chain with attachments ($250–650) + ~20 stainless sprockets (~$21 each, ~$420) + 78 cradles, shafts, bearings and frames."
+ },
+ "s_out_port": {
+  "chk": {
+   "v": "fab",
+   "why": "This is a custom opening and frame. OSHCut can cut the ~830×745 mm frame and the connector plate in 304; T-slot rails and panel connectors are stock, and a local glazier supplies the tempered cover. $85 is too low for the frame, rails, three connector types and an ~830×745 mm glass cover.",
+   "date": "2026-11-29"
+  },
+  "fit": "Cut the opening in the pass end wall before welding, then fix the frame and rails with rivnuts and mount the connector plate before the glass cover. Needs a stainless fabricator and basic electrical wiring.",
+  "fab": [
+   {
+    "service": "OSHCut",
+    "url": "https://www.oshcut.com/materialdetails/stainless-steel-304-4-finish-with-top-film",
+    "process": "304 #4 brushed stainless, laser cut + bending (port frame, connector plate)",
+    "est_usd": "instant online quote"
+   }
+  ],
+  "unit_usd": 220,
+  "basis": "Estimate: 304 frame and connector plate (~$80) + two T-slot rails (~$40) + power/CAN/24 V panel connectors (~$40) + tempered glass cover from a local glazier (~$60)."
+ },
+ "s_pass_bay": {
+  "chk": {
+   "v": "fab",
+   "why": "Custom sheet parts: the 360×1000 mm shelf and the door fit within SendCutSend's 762×1118 mm limit for cutting and bending 304. The filtered 24 V fan (for example Finder 7F, RS 0653356) and the DIN rail are stock. $95 is too low once the fan, door and insulation are included.",
+   "date": "2026-11-29"
+  },
+  "fit": "Weld or rivet the sealed shelf into the pass base above the water tank, with a drip lip so a leak cannot reach the electronics. Put the insulation sheet under the heated shelf, and duct the fan inlet low and outlet high. Mains parts need an electrician, and the bay must stay below ~50 °C for the PSU and Pi.",
+  "fab": [
+   {
+    "service": "SendCutSend",
+    "url": "https://sendcutsend.com/bending/",
+    "process": "laser cutting + bending, 304 stainless",
+    "est_usd": "instant online quote (~$80 for shelf + door, estimate)"
+   }
+  ],
+  "unit_usd": 180,
+  "basis": "Estimate: SendCutSend 304 shelf and door (~$80) + 24 V filter fan (~£65 at RS) + DIN rail, mounting plate and insulation sheet (~$30)."
+ },
+ "s_screen_post": {
+  "chk": {
+   "v": "ok",
+   "why": "A stock part: Zoro lists the Mount-It MI-3796 height-adjustable POS monitor mount (VESA 75/100) at $55.09. It is powder-coated steel rather than stainless.",
+   "date": "2026-11-29",
+   "mat": "Powder-coated steel, not stainless. This is fine above the pass, away from the grill splash; a stainless POS pole costs more."
+  },
+  "fit": "Screw the base to the pass top and the screen to the VESA 75 plate, running the cables along the pole. Hand tools only.",
+  "buy": [
+   {
+    "label": "Zoro – Mount-It MI-3796 height-adjustable POS monitor mount",
+    "url": "https://www.zoro.com/mount-it-hgt-adj-pos-mntr-mnt-mi-3796/i/G922639750/",
+    "price": "$55.09"
+   }
+  ],
+  "unit_usd": 55,
+  "basis": "Mount-It MI-3796 at $55.09 (Zoro)."
+ },
+ "s_estop2": {
+  "chk": {
+   "v": "ok",
+   "why": "A stock part: Crescent lists the Schneider Harmony XALK yellow station with a 40 mm push-pull mushroom E-stop and 1 NC at $85.77. For a dual-channel safety relay it needs a second NC block, so $40 only holds with a budget-brand station.",
+   "date": "2026-11-29"
+  },
+  "fit": "Screw the box to the left-end module at hand height and run a 4-core cable along the line into the same dual-channel loop as the main E-stop. Basic panel wiring, then a function test.",
+  "buy": [
+   {
+    "label": "Crescent Electric – Schneider Harmony XALK yellow station, 40 mm red mushroom E-stop, push-pull, 1 NC",
+    "url": "https://www.crescentelectric.com/product/996082/control-station-harmony-xald-xalk-plastic-yellow-1-red-mushroom-head-push-button-40mm-emergency-stop-push-pull-1-nc-unmarked",
+    "price": "$85.77"
+   }
+  ],
+  "unit_usd": 100,
+  "basis": "Schneider XALK station $85.77 (Crescent) + second NC contact block (~$15, estimate). Budget stations from ~$29 exist."
+ },
+ "s_beacon": {
+  "chk": {
+   "v": "ok",
+   "why": "A stock part: Super Bright LEDs lists a 50 mm three-colour (red/amber/green) 24 V DC dome light with an 85 dB buzzer at $24.99, which covers the job within $45. It is only IP30 and 50 mm, not a Ø60 stack; branded Ø60 IP-rated towers with a buzzer (e.g. Patlite LR6 with FB295, $290.99 at Zoro) cost far more.",
+   "date": "2026-11-29",
+   "mat": "Put it on a standoff pole clear of the hot hood skin, since signal-light electronics are typically rated to about 50 °C. The IP30 unit found needs shelter from grease and steam; otherwise buy an IP54+ tower."
+  },
+  "fit": "Bolt it to the short pole on top of the hood. Run the three 24 V colour lines plus the buzzer to controller outputs through transistors or relays; basic wiring.",
+  "buy": [
+   {
+    "label": "Super Bright LEDs – 50 mm 3-colour dome indicator light with buzzer, 24 V DC",
+    "url": "https://www.superbrightleds.com/industrial-led-lighting/led-warehouse-and-led-warehouse-vehicle-lighting/industrial-signal-lights-and-stacking-tower-lights/50mm-dome-indicator-light-3-color-pilot-light-with-buzzer-24-vdc-continuous-or-flashing+typestore-steady~on",
+    "price": "$24.99"
+   }
+  ]
+ },
+ "s_link": {
+  "chk": {
+   "v": "check",
+   "why": "This is a kit with no named products and no listing, and $30 cannot cover a mains connector pair, CAN and 24 V connectors, a shut-off water coupling and a bolt plate. Fix: choose, for example, Wieland GST18i3 mains connectors (about £5 per half), M12 A-coded connectors for CAN and 24 V, and a valved (dry-break) water coupling, at about $75 per joint.",
+   "date": "2026-11-29"
+  },
+  "fit": "Each module carries its own half. Bolt the plates together, then plug in mains, CAN and 24 V, and connect the water coupling last, routed below the electrical connectors. An electrician must terminate the mains connector.",
+  "unit_usd": 75,
+  "basis": "Estimate: mains plug/socket pair (~$15) + M12 CAN and 24 V connector pairs (~$30) + valved water coupling pair (~$20) + bolt plate (~$10)."
+ },
+ "t_skewer_bin": {
+  "chk": {
+   "v": "fab",
+   "why": "SendCutSend can't bend this as one box: the 200 mm wall is over their 5 in box-flange limit, and the 170 mm base is under 2× the flange for a U-channel. A local laser + press brake + TIG shop or Xometry can make it as a welded 304 box. Stainless 700 mm full-extension slides alone cost $90.50 a pair, so $45 is too low.",
+   "date": "2026-11-29"
+  },
+  "fit": "The slides screw to two 304 side rails inside the cabinet under the strip cradle, and the bin rides on them. The ramp from the cradle is fixed above so stripped skewers drop in. Fit the rails before the stripper so the ramp lines up. Needs a drill, rivnuts or tapped holes, and levelling.",
+  "fab": [
+   {
+    "service": "DK Hardware",
+    "url": "https://www.dkhardware.com/hafele-42043070-304-stainless-steel-side-mounted-slide-full-extension-88-115-lbs-weight-capacity-711-mm-700-mm-8-product-6528302.html",
+    "process": "Häfele 420.43.070 304 stainless side-mount full-extension slide 700 mm (pair)",
+    "est_usd": "$90.50/pair"
+   }
+  ],
+  "unit_usd": 130,
+  "basis": "Häfele 304 slides $90.50/pair + ≈$40 welded 304 bin from a local shop. UHMW runners instead of slides would bring it to ≈$60."
+ },
+ "t_screw": {
+  "chk": {
+   "v": "fab",
+   "why": "Have JLCCNC 4-axis mill the POM auger (or get a custom acetal/UHMW auger from PAR Group), and have SendCutSend make the 304 trough. Use a geared NEMA17 plus a small comb motor. $220 is plausible. Feeding wet onion rings and pickles through a 75 mm trough is unproven, and rings may wrap or jam, so prototype with real product first.",
+   "date": "2026-11-29"
+  },
+  "fit": "The trough drops into a chilled cradle and is held by two over-centre latches. The auger couples to the outboard gearmotor by a slip-on drive dog, so it lifts out for washing. Mount the cradle and motor first, then set the comb at the outlet over the tray. Needs basic tools.",
+  "fab": [
+   {
+    "service": "JLCCNC",
+    "url": "https://jlccnc.com/cnc-machining",
+    "process": "CNC milling incl. POM, 3/4/5-axis, parts up to 1100×600×500 mm",
+    "est_usd": "instant quote; ≈$20–80 per small POM part (estimate)"
+   }
+  ]
+ },
+ "t_herb_belt": {
+  "chk": {
+   "v": "fab",
+   "why": "No off-the-shelf 60 mm cleated food mini-conveyor was found. Build it from a Texas Belting FDA PU belt with welded low cleats, a SendCutSend 304 side frame, a geared NEMA17 and a small comb motor. $230 is plausible.",
+   "date": "2026-11-29"
+  },
+  "fit": "The 304 side frame bolts to the hopper deck over its dosing stop, and the chilled cover hinges over it. The belt and rollers slide out on pins for washing. Mount it after the conveyor and stops so the comb drops onto the tray centre. Needs basic tools and belt tracking.",
+  "fab": [
+   {
+    "service": "Texas Belting",
+    "url": "https://texasbelting.com/pages/polyurethane-timing-belts",
+    "process": "custom welded endless polyurethane belts, FDA 21 CFR, welded cleats",
+    "est_usd": "quote"
+   }
+  ]
+ },
+ "t_cooling": {
+  "chk": {
+   "v": "check",
+   "why": "Adding an 800 mm evaporator to the Avantco's sealed R290 circuit isn't a $90 bolt-on. The circuit holds 3.9 oz (≈110 g) against a 150 g US per-circuit limit, so the job needs a certified tech, re-balancing and a recharge, and it voids the ETL listing. Fix: put the hoppers in the table's own air-cooled 12×1/6-pan rail (33–40 °F), or fit a separate self-contained condensing unit and evaporator (≈$400+ plus installation).",
+   "date": "2026-11-29"
+  },
+  "fit": "As specified, it would sit under the hopper deck, brazed into the cabinet's circuit by a refrigeration tech. With the stock pan rail instead, the hoppers drop into the 1/6-pan openings and this part goes away. Decide it together with t_body."
+ },
+ "t_cam": {
+  "chk": {
+   "v": "ok",
+   "why": "The Arducam 1080P low-light USB UVC module fits the ~40×40 mm envelope with its 38×38 mm board. The listing title says 5MP but the features list a 2MP IMX323, which is plenty for reading codes. Mount it out of steam and grill heat.",
+   "date": "2026-11-29"
+  },
+  "fit": "Screws on M2 standoffs into a small housing with a glass window, on a bracket above the pickup point looking down. Mount it after the stripper and conveyor, then focus the M12 lens and lock it. Connects by USB to the module computer.",
+  "buy": [
+   {
+    "label": "Arducam – 1080P low-light low-distortion USB camera module with microphone (B0468, 38×38 mm board)",
+    "url": "https://www.arducam.com/arducam-1080p-low-light-low-distortion-usb-camera-module-with-microphone.html",
+    "price": "$39.99"
+   }
+  ]
+ },
+ "t_inbuf": {
+  "chk": {
+   "v": "fab",
+   "why": "Have SendCutSend make the 304 shelf and V-cradles. Add an RS PRO 24 V 60 W 200×300 mm silicone heater mat, two NEMA17s, a short linear stage and a cam lift for the walking beam. $165 is plausible but tight once the stage and the heater's thermostat and thermal fuse are included.",
+   "date": "2026-11-29"
+  },
+  "fit": "The shelf bolts to the cabinet top at the input end, where the robot puts skewers down. The heater mat is bonded underneath with its own thermal fuse, and the beam mechanism sits below. Mount it before the stripper so the beam lines up with the cradle. Needs hand tools and fused 24 V heater wiring.",
+  "fab": [
+   {
+    "service": "RS",
+    "url": "https://no.rs-online.com/web/p/heater-pads/0731372",
+    "process": "RS PRO silicone heater mat 24 V dc, 60 W, 200×300 mm (stock no. 0731372)",
+    "est_usd": "see page"
+   }
+  ]
+ },
+ "t_board": {
+  "chk": {
+   "v": "check",
+   "why": "The module needs about 18 steppers in either doser variant (hoppers/screws, herb belt, 2 shakers, 6 pumps, stripper, tray lift, 2 walking-beam), plus 4 comb motors, 8 stop lifts and 8 load cells. Sixteen drivers is too few, and 16 drivers, 8 HX711 inputs and their connectors won't fit on 100×70 mm. Fix: two BTT Octopus Max EZ boards (10 driver slots each, CAN) with EZ2209 drivers plus an 8-channel load-cell board, or a two-board custom design at JLCPCB.",
+   "date": "2026-11-29"
+  },
+  "fit": "Mounts on standoffs on a plate in the cabinet's dry electrical bay, away from the cold and wet areas. Wire it last, once every motor and sensor has a labelled connector. Needs firmware and CAN configuration and tidy cable management.",
+  "unit_usd": 340,
+  "basis": "2× Octopus Max EZ ≈$80–96 + ~18 EZ2209 drivers ≈$8 each + 8-ch load-cell interface ≈$20 + CAN wiring."
+ },
+ "t_port": {
+  "chk": {
+   "v": "fab",
+   "why": "Have SendCutSend laser-cut the 304 frame (a flat part this size is within their 44×68 in cut range). Use MISUMI or 8020 T-slot rails, a panel-mount power/CAN/24 V connector plate, and an 830×745 mm tempered glass cover from a local glazier. $85 is on the low side once the glass is included, but plausible.",
+   "date": "2026-11-29"
+  },
+  "fit": "Bolts into the cabinet's right end wall at belt height. The next add-on's link plate bolts to its T-slot rails, and the glass cover clips on when nothing is attached. Cut the wall opening first, then fit the frame and connector plate. Needs a jigsaw or plasma cutter and hand tools.",
+  "fab": [
+   {
+    "service": "SendCutSend",
+    "url": "https://sendcutsend.com/stainless-steel",
+    "process": "304 stainless laser cut + bending (.030–.125 in; .074 in ≈1.88 mm nearest to 2 mm; bend parts ≤30×44 in)",
+    "est_usd": "instant online quote; ≈$15–60 per small bent part (estimate)"
+   }
+  ]
+ },
+ "s_pellets": {
+  "chk": {
+   "v": "ok",
+   "why": "Pit Boss 40 lb Competition Blend is $19.99 (≈$1.10/kg) and Lumberjack 100% Oak 20 lb is $16.99 at BBQ Galore (≈$1.87/kg). Both are 6 mm food-grade hardwood pellets, so $1/kg is about right in bulk.",
+   "date": "2026-11-29"
+  },
+  "fit": "Consumable, poured into the pellet-kit hopper. Keep it sealed and dry, and keep the pellet hopper out of the grill's radiant heat.",
+  "buy": [
+   {
+    "label": "Pit Boss – 40 lb Competition Blend hardwood pellets",
+    "url": "https://pitboss-grills.com/shop-pit-boss/40lb-competition-blend-pellets",
+    "price": "$19.99 / 40 lb"
+   }
+  ]
+ },
+ "g_ash_guard": {
+  "unit_usd": 12,
+  "basis": "Digi-Key: Littelfuse 59140-010 reed switch CA$5.79 / EUR 3.10 (about $4.20), 57140-000 magnet $1.94, Analog Technologies ATH100KR8B3950K glass NTC (300 C) $6.00; about $0.50 of PTFE wire, crimp splices and a strip of spring stainless per grill = about $12.",
+  "buy": [
+   {
+    "label": "Digi-Key - Littelfuse 59140-010 flange-mount reed switch (-40 to 105 C)",
+    "url": "https://www.digikey.ca/en/products/detail/littelfuse-inc/59140-010/43977",
+    "price": "CA$5.79 (EUR 3.10 on digikey.nl)"
+   },
+   {
+    "label": "Digi-Key - Littelfuse 57140-000 magnet for the 59140",
+    "url": "https://www.digikey.com/en/products/detail/littelfuse-inc/57140-000/43978",
+    "price": "$1.94"
+   },
+   {
+    "label": "Digi-Key - Analog Technologies ATH100KR8B3950K 100k glass-bead NTC, rated 300 C",
+    "url": "https://www.digikey.com.mx/en/products/detail/analog-technologies-inc/ATH100KR8B3950K/19188531",
+    "price": "$6.00"
+   }
+  ],
+  "custom": false,
+  "chk": {
+   "v": "ok",
+   "why": "All three parts are stock Digi-Key items with listed prices and ratings: the reed switch is rated -40 to 105 C and sits at the cool front, kept near room air by the intake slot; the NTC is rated to 300 C. Its leads are only ~65 mm, so it is extended with PTFE wire through crimp splices (no solder at the hot end). The controller board needs one spare ADC input (with a 4.7k pull-up) and one spare digital input per grill; check the board layout has them.",
+   "date": "2026-11-30"
+  },
+  "fit": "Fit before the ash drawer goes in. Switch: on a small stainless angle bracket (30 x 30 x 12 mm, two M4 screws into rivet nuts in the right frame wall) near the front at drawer height, its two M3 flange screws into the bracket. Magnet: two M3 screws (or 3.2 mm stainless rivets) on the outside of the drawer's right side wall, lined up with the switch, 6 mm gap when the drawer is shut. Probe: slid into a 4 mm 304 tube crimped shut at the tip, held by a stainless P-clip riveted to a leaf spring (12 mm strip of 0.3 mm 301 spring stainless, bent to a Z and riveted to the frame behind the drawer) so the sleeve presses on the drawer's back wall when it is shut and reads the wall, not the intake air flowing past. Both cables (PTFE) run along the frame to the module controller at the rear. Tools: drill, rivet-nut tool, crimp tool."
+ },
+ "s_air_switch": {
+  "unit_usd": 133,
+  "basis": "AFS-222-121 switch $56.69 (Zoro) + 2× Ham-Let ¼\" tube × ¼\" MNPT 316 connector $12.29 each (Zoro) + ¼\" OD × 6 ft welded 316 tube $27.15 (Zoro) + 2 mm 304 bracket ~$15 (SendCutSend, estimate) + cable and ½\" conduit fitting ~$10 (estimate) = $133.",
+  "buy": [
+   {
+    "label": "Zoro – Cleveland Controls AFS-222-121 SPDT air sensing switch, 0.05–12\" WC",
+    "url": "https://zoro.com/cleveland-controls-spdt-general-purpose-air-sensing-switch-05-120-wc-18469121-afs-222-121/i/G112322516",
+    "price": "$56.69"
+   },
+   {
+    "label": "Cleveland Controls AFS-222 datasheet (body 82 × 155 × 82 mm, −40 to 82 °C, ¼\" tube connections)",
+    "url": "https://www.hvacusa.com/media/datasheetfiles/AFS-222.pdf",
+    "price": "datasheet"
+   },
+   {
+    "label": "Zoro – Ham-Let ¼\" compression × ¼\" MNPT 316 male connector 768L-SS-1/4-X-1/4 (need 2)",
+    "url": "https://www.zoro.com/ham-let-14-compression-x-mnpt-ss-male-connector-768l-ss-14-x-14/i/G6133251",
+    "price": "$12.29 each"
+   },
+   {
+    "label": "Zoro – ¼\" OD × 6 ft welded 316 stainless tubing, 0.028\" wall",
+    "url": "https://www.zoro.com/zoro-select-14-od-x-6-ft-welded-316-stainless-steel-tubing-3cad6/i/G3249504/",
+    "price": "$27.15"
+   },
+   {
+    "label": "SendCutSend – 2 mm 304 stainless, laser-cut and bent bracket",
+    "url": "https://sendcutsend.com/stainless-steel",
+    "price": "~$15 (estimate)"
+   }
+  ],
+  "custom": false,
+  "alt": "Dwyer 1910 / 1911 series differential pressure switches do the same job. A thermal-dispersion airflow switch (no tubes to clog) costs several times more. The hood fabricator may offer its own airflow-proving switch with the hood.",
+  "chk": {
+   "v": "check",
+   "why": "The switch, connectors and tube are real listings (Zoro, checked 2026-12-01) and the datasheet confirms the size, the 0.05\" WC minimum set point, ¼\" tube connections and a −40 to 82 °C rating. Still open: what the -121 suffix adds over the plain AFS-222 is not stated on the listing; the bracket (~$15) and cable (~$10) are estimates; the hood top beside the collar must stay under 82 °C when the exhaust stops (hence the stand-off bracket, not yet measured); and the probe that faces the greasy flow needs blowing out on the monthly hood clean. A 2-grill line needs the 10\" collar, or its airflow reads below the switch's range; an 8-grill line has two 12\" collars and so two switches.",
+   "date": "2026-12-01",
+   "mat": "The switch body is rated only to 82 °C: keep it on the stand-off bracket away from the hood skin and out of the rising air at the front lip."
+  },
+  "fit": "The hood fabricator welds two ¼\" NPT half-couplings into the collar wall on the side facing the switch, one 40 mm above the other, before the hood is finished. Screw a ¼\" tube × ¼\" NPT connector into each (PTFE paste). Tube H: bend a 90° end so its open tip sits ~1/3 into the collar facing down into the rising air (the total-pressure probe); tube L: cut flush with the inside wall (the static tap). Bolt the 2 mm 304 L-bracket to the hood top beside the collar (2× M6 into rivet nuts), then the switch to the bracket with 2× M4 through its 98 mm-spaced holes, diaphragm vertical, connectors pointing down. Run the tubes to H and L with no low loops. Wire the normally-open contact (closed while the air flows) with 2 × 0.75 mm² cable to a controller 24 V input through a ½\" conduit fitting, next to the signal-tower cable. Set it with a digital manometer at commissioning: trip at 0.05\" WC on a 10\" collar or 0.10\" on a 12\" (about 2/3 of the required airflow), check it re-closes at the required airflow. Tools: tube bender, tube cutter, 9/16\" and 7/16\" wrenches, drill and rivet-nut tool, manometer."
+ },
+ "g_mast": {
+  "unit_usd": 55,
+  "basis": "Estimate: 250 mm of 20 x 20 x 1.5 mm 304 square tube (about $8 of material) + a laser-cut 2 mm 304 head plate (about $8) + TIG weld, slot for the bushing and two tapped holes for the bracket (about $30 at a job shop) + a PTFE wiper cut from 1.5 mm sheet (about $3).",
+  "buy": [
+   {
+    "label": "Amazon - search: 304 stainless square tube 20 x 20 x 1.5 mm (or 3/4 in x 0.065 in)",
+    "url": "https://www.amazon.com/s?k=304+stainless+square+tube+20x20x1.5mm",
+    "price": "about $10-20 per 300-500 mm (not confirmed)"
+   },
+   {
+    "label": "Amazon - search: PTFE sheet 1.5 mm",
+    "url": "https://www.amazon.com/s?k=PTFE+sheet+1.5mm",
+    "price": "$8-15 per sheet"
+   }
+  ],
+  "custom": true,
+  "fab": [
+   {
+    "service": "Xometry",
+    "url": "https://www.xometry.com/capabilities/sheet-metal-fabrication/stainless-steel/",
+    "process": "tube cut + laser-cut 2 mm 304 plate + TIG weld, 16 pcs",
+    "est_usd": "$40-70 each",
+    "lead": "10-15 days"
+   },
+   {
+    "service": "Local TIG welder",
+    "url": "",
+    "process": "cut tube, weld plate, drill the 8 mm bushing bore",
+    "est_usd": "$25-45 each",
+    "lead": "days"
+   }
+  ],
+  "alt": "Metric 20 x 20 x 1.5 tube is a European stock size; in the US use 3/4 in x 0.065 in 304 tube, which fits the same slot with a 1 mm tighter wiper.",
+  "chk": {
+   "v": "fab",
+   "why": "Plain 304 square tube plus a welded plate - routine TIG work. No single tube listing was confirmed, so the material price is an estimate.",
+   "date": "2026-12-01"
+  },
+  "fit": "The tube drops through its wiped slot in the drive-box top from above before the head parts go on. Inside the box the rail-block bracket (2 x M3) and the lead-screw nut arm (2 x M4) bolt to its side and front; the turning motor bolts to its foot with 4 x M3. The PTFE wiper is held under a thin stainless clamp ring with 4 x M2 screws. Hand tools; set the mast square to the box top with a try-square before tightening."
+ },
+ "g_bevel": {
+  "unit_usd": 110,
+  "basis": "2 x KHK SUMA1-20 stainless miter gears at $47.29 (Zoro) = $94.58, a 6 mm stainless shaft about $5, 2 sintered-bronze bushings about $3, a module-2 14 T brass pinion about $8 cut to order. Housing is a bent 1.5 mm 304 cover, counted in the mast.",
+  "buy": [
+   {
+    "label": "Zoro - KHK SUMA1-20 stainless miter gear (m1, 20 T, 1:1), each",
+    "url": "https://www.zoro.com/khk-usa-stainless-steel-miter-gears-suma1-20/i/G404841527",
+    "price": "$47.29"
+   },
+   {
+    "label": "KHK USA catalog - SUMA1-20",
+    "url": "https://www.khkgears.us/catalog/product/?id=SUMA1-20",
+    "price": "see page"
+   },
+   {
+    "label": "RobotShop - ServoCity 6 mm stainless shaft, 300 mm",
+    "url": "https://www.robotshop.com/products/servocity-6mm-shaft-stainless-steel-300mm-length",
+    "price": "$4.99"
+   },
+   {
+    "label": "Motion - SAE 841 sintered-bronze sleeve bushing 6 x 8 x 6 mm",
+    "url": "https://www.motion.com/products/sku/04540104",
+    "price": "$1.51"
+   }
+  ],
+  "custom": false,
+  "fab": [
+   {
+    "service": "SendCutSend",
+    "url": "https://sendcutsend.com/materials/",
+    "process": "14 T module-2 pinion from 1/4 in brass, laser or waterjet, bore reamed to 6 mm",
+    "est_usd": "$6-12 each at qty 16",
+    "lead": "4-8 days"
+   }
+  ],
+  "alt": "A cheaper pair: generic m1 20 T stainless miter gears on AliExpress (~$10 a pair) - not checked. Or a flexible shaft instead of the bevel pair, which needs a 90 degree bend radius the head does not have.",
+  "chk": {
+   "v": "check",
+   "why": "The KHK gears are a confirmed listing. Not confirmed: the ServoCity shaft's stainless grade (not stated; 303 from Nordex at Zoro costs $30.95 instead), whether that Motion SKU is the 6 x 8 x 6 bushing, and whether SendCutSend cuts 1/4 in brass. The head sits about 6 cm over 600-800 C coals and is estimated at 150-200 C: the bronze bushings (rated about 220 C) and dry-running stainless gears are near their limit.",
+   "date": "2026-12-01"
+  },
+  "fit": "The upright 6 mm shaft runs inside the mast from the turning motor's gearbox (5-to-6 mm coupler) up to the lower miter gear, in a bronze bushing at each end. The second miter gear sits on the short forward shaft, which passes the head plate in a bronze bushing and carries the pinion. Gears are set-screwed to their shafts (threadlocker rated to 230 C); set the gear backlash with a feeler before tightening the cover's 2 x M3. Fit the pinion last and check it meshes with the wheel through a full turn."
+ },
+ "s_press_relief": {
+  "chk": {
+   "v": "ok",
+   "why": "Water Source 1/2\" lead-free brass relief valve for well pressure tanks, opens at 75 psi, $17.99 at Tractor Supply. The tank maker's manual requires a relief valve of 75 psi or more where the tank joins the pipe, checked every 3 years. The pump stops at 70 psi, so in normal use it stays shut. Weight is an estimate.",
+   "date": "2026-12-28"
+  },
+  "fit": "Screws into the front tee of the floor pipe with a 3/4\" to 1/2\" bushing, outlet pointing down. Needs a short hose from its outlet to a drain or a bucket, so a leak is seen and does not wet the bay. PTFE tape and a spanner.",
+  "buy": [
+   {
+    "label": "Tractor Supply – Water Source brass relief valve, 1/2 in, 75 psi",
+    "url": "https://www.tractorsupply.com/tsc/product/water-source-brass-relief-valve-for-use-with-well-pressure-tanks-1-2-in-1028065",
+    "price": "$17.99"
+   }
+  ],
+  "unit_usd": 18,
+  "basis": "Water Source 1/2\" relief valve $17.99"
+ }
+}
