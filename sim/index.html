@@ -3,7 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>Open Mangal — 3D simulator</title>
+<title>Open Mangal: robotic charcoal kebab grill in 3D</title>
+<meta name="description" content="Open-source design of a robotic charcoal grill (mangal) for kebab, shashlik and BBQ skewers. Run the machine in 3D in your browser. A concept, not built yet.">
+<link rel="canonical" href="https://hos.github.io/open-mangal/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Open Mangal">
+<meta property="og:title" content="Open Mangal: robotic charcoal kebab grill in 3D">
+<meta property="og:description" content="Open-source design of a robotic charcoal grill (mangal) for kebab, shashlik and BBQ skewers. Run the machine in 3D in your browser. A concept, not built yet.">
+<meta property="og:url" content="https://hos.github.io/open-mangal/">
+<meta property="og:image" content="https://hos.github.io/open-mangal/img/open-mangal-robotic-charcoal-grill.jpg">
+<meta property="og:image:width" content="1240">
+<meta property="og:image:height" content="690">
+<meta property="og:image:alt" content="The Open Mangal line: fridges with raw skewers, four charcoal grills under a hood, and a toppings module">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "Open Mangal", "alternateName": ["Open Mangal 3D simulator", "Open-source robotic charcoal grill"], "url": "https://hos.github.io/open-mangal/", "description": "Open-source design of a robotic charcoal grill (mangal) for kebab, shashlik and BBQ skewers. Run the machine in 3D in your browser. A concept, not built yet.", "image": "https://hos.github.io/open-mangal/img/open-mangal-robotic-charcoal-grill.jpg", "applicationCategory": "DesignApplication", "operatingSystem": "Any", "browserRequirements": "Requires WebGL", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "license": "https://github.com/hos/open-mangal/blob/main/LICENSE", "sameAs": ["https://github.com/hos/open-mangal"]}
+</script>
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -14,14 +29,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=risk1">
+<link rel="stylesheet" href="style.css?v=seo1">
 </head>
 <body>
 <div id="view"></div>
 <div id="labels"></div>
 
 <header id="bar">
-  <div class="brand"><b>Open Mangal</b><span>3D simulator</span></div>
+  <div class="brand"><b>Open Mangal</b><span>3D simulator</span><a href="about.html">About</a></div>
   <div class="sp"></div>
   <button id="onlineBtn" title="Who else is looking"></button>
   <button id="specChip" title="Size and weight"></button>
@@ -154,6 +169,7 @@
   <p>Nobody has built Open Mangal yet. The 3D shows how the design should behave, and its heat figures are estimates.</p>
   <p>You are free to use, change, build or sell it, <b>at your own risk</b>. It burns charcoal, so a real one needs fire, gas and food safety checks by qualified people.</p>
   <p>We have not checked whether any part of it is covered by someone else's patent.</p>
+  <p><a href="about.html">What Open Mangal is and how it works</a></p>
   <form method="dialog"><button class="primary" autofocus>I understand</button></form>
 </dialog>
 <script>

@@ -1,11 +1,13 @@
-# Open Mangal
+# Open Mangal: an open-source robotic charcoal grill
 
-An open design for a robotic charcoal mangal: it stores raw skewers, lights and feeds its own coal,
-turns and lifts every skewer on its own recipe, and hands the food out when it is done.
+An open design for a robotic mangal, the charcoal grill used for kebab, shashlik, khorovats and other
+barbecue on skewers. It stores raw skewers, lights and feeds its own coal, turns and lifts every skewer
+on its own recipe, and hands the food out when it is done.
 
-![The Open Mangal line in the 3D simulator](docs/line.jpg)
+![Open Mangal, an automatic charcoal kebab grill, in the 3D simulator](sim/img/open-mangal-robotic-charcoal-grill.jpg)
 
 **[Open the live 3D](https://hos.github.io/open-mangal/)**. It runs in the browser, on a phone too.
+New here? Read [how it works](https://hos.github.io/open-mangal/about.html).
 
 > [!WARNING]
 > **This is a concept. Nobody has built or tested it.** It involves burning charcoal, carbon monoxide,
@@ -43,7 +45,7 @@ every push to `main`. Only the list of other viewers needs `sim-server.mjs`.
 The simulator shows what the designed machine would physically do, including where it fails. If fuel
 does not reach a corner, that corner stays cold.
 
-![Skewers over the coals](docs/grill.jpg)
+![Kebab skewers turning over charcoal in the simulator](sim/img/kebab-skewers-over-charcoal.jpg)
 
 ## Where help is needed
 

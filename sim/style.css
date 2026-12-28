@@ -64,6 +64,7 @@ a { color: var(--link); }
 .brand { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
 .brand b { font: 700 19px/1 var(--cond); letter-spacing: -.01em; }
 .brand span { font-size: 13px; color: var(--steel); }
+.brand a { margin-left: 4px; font-size: 13px; color: var(--link); text-underline-offset: 3px; }
 .sp { flex: 1; }
 #bar > button { height: 38px; flex: none; }
 #specChip, #costChip { display: inline-flex; align-items: center; gap: 14px; padding: 0 12px; }
@@ -725,6 +726,7 @@ h3 .cnt { display: inline-block; min-width: 18px; padding: 1px 6px; margin-left:
 #risk::backdrop { background: rgba(30, 35, 40, .5); }
 #risk h2 { margin: 0 0 12px; font: 700 22px/1.2 var(--cond); text-wrap: balance; }
 #risk p { margin: 0 0 10px; font-size: 15px; line-height: 1.5; }
+#risk a { color: var(--link); text-underline-offset: 3px; }
 #risk form { margin: 18px 0 0; }
 #risk button { width: 100%; min-height: 46px; font-size: 15px; }
 
@@ -741,7 +743,7 @@ h3 .cnt { display: inline-block; min-width: 18px; padding: 1px 6px; margin-left:
 @media (max-width: 820px) {
   :root { --bar: 50px; }
   #bar { padding: 0 8px 0 12px; gap: 6px; }
-  .brand span { display: none; }
+  .brand span, .brand a { display: none; }
   #bar > button { height: 36px; }
   #specChip { gap: 10px; padding: 0 10px; }
   #specChip .v + .v { display: flex; padding-left: 10px; }

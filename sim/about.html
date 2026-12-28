@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a robotic charcoal kebab grill works | Open Mangal</title>
+<meta name="description" content="How Open Mangal, an open-source robotic grill concept, stores, cooks and serves charcoal kebab, shashlik and khorovats skewers. Parts, cost and open risks.">
+<link rel="canonical" href="https://hos.github.io/open-mangal/about.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Open Mangal">
+<meta property="og:title" content="How a robotic charcoal kebab grill works | Open Mangal">
+<meta property="og:description" content="How Open Mangal, an open-source robotic grill concept, stores, cooks and serves charcoal kebab, shashlik and khorovats skewers. Parts, cost and open risks.">
+<meta property="og:url" content="https://hos.github.io/open-mangal/about.html">
+<meta property="og:image" content="https://hos.github.io/open-mangal/img/open-mangal-robotic-charcoal-grill.jpg">
+<meta property="og:image:width" content="1240">
+<meta property="og:image:height" content="690">
+<meta property="og:image:alt" content="The Open Mangal line: fridges with raw skewers, four charcoal grills under a hood, and a toppings module">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How a robotic charcoal kebab grill works", "description": "How Open Mangal, an open-source robotic grill concept, stores, cooks and serves charcoal kebab, shashlik and khorovats skewers. Parts, cost and open risks.", "image": "https://hos.github.io/open-mangal/img/open-mangal-robotic-charcoal-grill.jpg", "url": "https://hos.github.io/open-mangal/about.html", "inLanguage": "en", "datePublished": "2026-12-28", "license": "https://github.com/hos/open-mangal/blob/main/LICENSE-DESIGN", "isPartOf": {"@type": "WebSite", "name": "Open Mangal", "url": "https://hos.github.io/open-mangal/"}}
+</script>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<style>
+  :root { --ink: #1e2328; --steel: #5d6873; --rule: #d9dee2; --wash: #f1f4f6; --link: #2459a0; --yellow: #ffc21a; }
+  body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.6 "Barlow", -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  main { box-sizing: border-box; max-width: 760px; margin: 0 auto; padding: 32px 20px 72px; }
+  h1, h2 { font-family: "Barlow Semi Condensed", "Barlow", sans-serif; line-height: 1.2; text-wrap: balance; }
+  h1 { margin: 20px 0 12px; font-size: clamp(30px, 6vw, 42px); letter-spacing: -.01em; }
+  h2 { margin: 44px 0 10px; font-size: 25px; }
+  p, ol, ul { margin: 0 0 14px; }
+  ol, ul { padding-left: 22px; }
+  li { margin-bottom: 8px; }
+  a { color: var(--link); text-underline-offset: 3px; }
+  img { display: block; width: 100%; height: auto; border-radius: 10px; }
+  figure { margin: 24px 0; }
+  figcaption { margin-top: 8px; font-size: 14px; color: var(--steel); }
+  .top { font-weight: 600; }
+  .go { display: inline-block; margin: 6px 0 4px; padding: 13px 20px; border-radius: 9px; background: var(--yellow); color: var(--ink); font-weight: 700; text-decoration: none; }
+  .warn { padding: 14px 16px; border-radius: 10px; background: var(--wash); }
+  .tbl { overflow-x: auto; margin-bottom: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 16px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+</style>
+</head>
+<body>
+<main>
+  <a class="top" href="./">Open Mangal</a>
+  <h1>How a robotic charcoal kebab grill works</h1>
+  <p>Open Mangal is an open-source design for a robotic charcoal grill. It stores raw skewers in a fridge, lights and
+  feeds its own charcoal, turns and lifts each skewer on its own recipe, and hands the food out when it is done.</p>
+  <p><a class="go" href="./">Run it in 3D</a></p>
+  <p class="warn"><b>This is a concept. Nobody has built or tested it.</b> It involves burning charcoal, carbon monoxide,
+  hot moving metal and food, and patents have not been checked. You use it at your own risk:
+  <a href="https://github.com/hos/open-mangal/blob/main/DISCLAIMER.md">read the disclaimer</a>.</p>
+
+  <figure>
+    <img src="img/open-mangal-robotic-charcoal-grill.jpg" width="1240" height="690" alt="3D model of an automatic kebab line: two fridges with raw skewers, four charcoal grills under a hood, a heated pass and a toppings module">
+    <figcaption>The default line in the simulator: two fridges, four grills, a heated pass and the toppings module.</figcaption>
+  </figure>
+
+  <h2>What it cooks</h2>
+  <p>Food on flat skewers over charcoal: pork, chicken, lamb and vegetables. This is the family of dishes known as shish
+  kebab, shashlik (<span lang="ru">шашлык</span>), khorovats (<span lang="hy">խորոված</span>) and
+  <span lang="tr">şiş kebap</span>. A mangal (<span lang="ru">мангал</span>) is the open charcoal grill they are cooked on.</p>
+
+  <h2>From order to plate</h2>
+  <ol>
+    <li><b>Order.</b> An order arrives through an API, for example three pork skewers and two vegetable ones.</li>
+    <li><b>Pick.</b> A robot on overhead rails takes the raw skewers out of the fridge and sets them on the grill.</li>
+    <li><b>Fire.</b> Each grill feeds charcoal from a drawer of about 15 kg, lights it in a separate chamber and pushes
+    the burning coals under the food.</li>
+    <li><b>Cook.</b> Every skewer has its own motors for turning and height, so chicken and vegetables can cook side by
+    side on different recipes. Cameras follow the surface temperature and colour.</li>
+    <li><b>Hold.</b> Finished skewers wait on a shelf heated to 60–70 °C.</li>
+    <li><b>Serve.</b> An optional module slides the food off the skewer into a tray and adds onion, herbs, spices and
+    sauce by weight.</li>
+  </ol>
+
+  <figure>
+    <img src="img/kebab-skewers-over-charcoal.jpg" width="960" height="552" loading="lazy" alt="Simulated kebab skewers turning over glowing charcoal in the robotic grill">
+    <figcaption>Skewers over the coals. If coal does not reach a corner in the design, that corner stays cold in the 3D.</figcaption>
+  </figure>
+
+  <h2>Size and cost</h2>
+  <div class="tbl"><table>
+    <tr><th>Line</th><th>Skewers on the fire</th><th>Raw skewers stored</th><th>Length</th><th>Parts</th></tr>
+    <tr><td>2 grills, 1 fridge</td><td>8</td><td>156</td><td>1.88 m</td><td>about $26,000</td></tr>
+    <tr><td>4 grills, 2 fridges, toppings</td><td>16</td><td>312</td><td>4.60 m</td><td>about $54,000</td></tr>
+    <tr><td>8 grills, 2 fridges, toppings</td><td>32</td><td>312</td><td>6.04 m</td><td>about $81,000</td></tr>
+  </table></div>
+  <p>These are estimates for materials only, at prototype quantities. Labour and the restaurant's own exhaust duct are extra.</p>
+
+  <h2>Can I build one?</h2>
+  <p>You may use, change, build and sell it. It is not ready to build as it stands: 34 of the 118 parts are unconfirmed,
+  and the coal unit is the riskiest mechanism. The sensible first step is one grill on a bench, without the robot.</p>
+  <ul>
+    <li><a href="https://github.com/hos/open-mangal/blob/main/design.md">Full machine design</a>: mechanics, electronics, software, safety and known risks</li>
+    <li><a href="https://github.com/hos/open-mangal/blob/main/research.md">Existing kebab machines, DIY rotisserie projects and related patents</a></li>
+    <li><a href="https://github.com/hos/open-mangal">Source code and parts data on GitHub</a></li>
+  </ul>
+  <p>The software is under the MIT license and the machine design under CERN-OHL-P-2.0.</p>
+</main>
+</body>
+</html>
