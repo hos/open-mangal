@@ -5,7 +5,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { buildLine, makeSkewer, DIM, TANK, rackPt, POST, makeTray, toppingMesh, sauceMesh, foodBatchMaterial, HOT, collarSize } from './build.js?v=tank2';
 import { makePost } from './post.js?v=pretty1';
 import { makeBatcher, makeGeoPool, PROXY_LAYER } from './batch.js?v=perf1';
-import { PARTS, GROUPS, PRODUCTS, DEFAULT_PROFILES, CUTS, lineLength, defaultFridges } from './parts.js?v=tank2';
+import { PARTS, GROUPS, PRODUCTS, DEFAULT_PROFILES, CUTS, lineLength, defaultFridges } from './parts.js?v=cut1';
 import { VAR, VAR_DEFAULT, VAR_FIRST, VERSIONS, RACK_N, PRESS, NEED, FLOW, hasPress, pressTanks } from './variants.js?v=tank2';
 import { makePresence, color as peerColor } from './presence.js?v=rev1';
 import { makeAlarm } from './alarm.js?v=rev1';
@@ -1438,8 +1438,6 @@ function stepSim(dt) {
     const target = s.hT + (s.flareT > 0 ? (sk?.prof?.flareLift ?? 60) : 0);
     const dh = clamp(target, 60, 250) - s.h; s.h += Math.sign(dh) * Math.min(Math.abs(dh), 25 * dt);
   }
-  // one shared turning motor per grill: every skewer place on it turns with the first cooking one
-  if (cutsOn.has('shared_rotation')) for (const m of S.mods) { const k = leadOn(m); if (k) for (const x of S.slots) if (x.m === m) x.angle = k.slot.angle; }
   // lids: only the chamber being picked from opens
   if (S.powerOff > 0) {
     S.powerOff -= dt;
@@ -1640,11 +1638,10 @@ function pullHandValve() {
   for (const m of S.mods) flood(m, 'tank', l, m.i * 0.15);
   log(`💧 Hand valve open, no power needed: the pressure ${tanksTxt()} push ${L1(S.press)} through the red pipes, about ${L1(l)} to each of the ${S.mods.length} grills.`.replace('tank push', 'tank pushes'));
 }
-// how a skewer turns: its own profile, or with one shared motor per grill, the first cooking skewer's on that grill
-function leadOn(m) { return S.slots.find((x) => x.m === m && cooking(x.sk))?.sk; }
-function turning(sk, s) {
-  const k = (cutsOn.has('shared_rotation') && s && leadOn(s.m)) || sk, ph = k.prof.phases[k.phase];
-  return { mode: k.override?.mode ?? ph.mode, rpm: k.override?.rpm ?? ph.rpm, shared: k !== sk || cutsOn.has('shared_rotation') };
+// how a skewer turns: its own recipe, unless changed by hand on that skewer
+function turning(sk) {
+  const ph = sk.prof.phases[sk.phase];
+  return { mode: sk.override?.mode ?? ph.mode, rpm: sk.override?.rpm ?? ph.rpm };
 }
 function heatQ(sk, s) { const hm = clamp(s.h, 40, 300) / 1000; return Math.pow(s.m.T / 650, 4) * Math.pow(0.12 / hm, 1.6); }
 // the coals' heat into the food, whatever the controller is doing (also with no power), and the fat that may catch fire
@@ -1666,7 +1663,7 @@ function cookStep(sk, s, dt) {
   s.hT = waitFl ? 200 : clamp(sk.override?.height ?? ph.height, DIM.hMin * 1000, 250);
   // only skewers in their flame phase sit in an open flame; the rest of the grill lifts out of it while it burns
   if (fl > 0.1 && !ph.flame) s.hT = 250;
-  const { mode, rpm } = turning(sk, s);
+  const { mode, rpm } = turning(sk);
   const w = rpm * Math.PI * 2 / 60;
   if (mode === 'continuous') s.angle += w * dt;
   else if (mode === 'step') { sk.stepClock += dt; if (sk.stepClock > (ph.dwell ?? 25)) { sk.stepClock = 0; sk.angleT += (ph.stepDeg ?? 90) * Math.PI / 180; } s.angle += clamp(sk.angleT - s.angle, -2 * dt, 2 * dt); }
@@ -2201,9 +2198,6 @@ let cutHidden = new Set();
 function applyCuts3D() {
   cutHidden = new Set(); for (const id of cutsOn) (CUT[id].hide || []).forEach((p) => cutHidden.add(p));
   W.root.traverse((o) => { if (o.isMesh && CUT_PARTS.has(o.userData.part)) o.visible = !cutHidden.has(o.userData.part); });
-  // one shared turning motor: only the first skewer place on each grill keeps its motor
-  const shared = cutsOn.has('shared_rotation');
-  W.grills.forEach((g) => g.userData.slots.forEach((sl, si) => sl.car.traverse((o) => { if (o.isMesh && o.userData.part === 'g_rot_motor') o.visible = !shared || si === 0; })));
   W.batch.refresh(hiPart);
 }
 function specChip() {
@@ -2617,14 +2611,14 @@ function renderSkewer() {
     if (P.target) h += `<div class="skp"><span>Inside</span><b>about ${Math.round(sk.core)} °C</b><small>done at ${P.target} °C</small></div><div class="bar"><i style="width:${clamp(sk.core / P.target * 100, 0, 100)}%"></i></div>`;
     else h += `<div class="skp"><span>Browned</span><b>${Math.round(sk.brown * 100)}%</b><small>done by time and colour</small></div><div class="bar"><i style="width:${clamp(sk.brown * 100, 0, 100)}%"></i></div>`;
     h += `<div class="kv"><div>Step</div><div><b>${esc(cap1(ph.name))}</b> · ${sk.phase + 1} of ${sk.prof.phases.length}${cooking(sk) ? ` · ${mmss(ph.min * 60 - sk.phaseT)} left` : ''}</div>`;
-    if (s) h += `<div>Height</div><div>${Math.round(s.h)} mm above the coals${s.flareT > 0 ? ' (lifted away from a flare-up)' : ''}</div><div>Turning</div><div>${(() => { const r = turning(sk, s); return `${TURN_NAME[r.mode] || esc(cap1(r.mode))}${r.mode === 'hold' || !r.rpm ? '' : ` · ${r.rpm} turns a minute`}${r.shared ? ' (same for the whole grill)' : ''}`; })()}</div><div>Heat on the food</div><div>${heatWord(heatQ(sk, s))} · coals at ${Math.round(s.m.T)} °C</div>`;
+    if (s) h += `<div>Height</div><div>${Math.round(s.h)} mm above the coals${s.flareT > 0 ? ' (lifted away from a flare-up)' : ''}</div><div>Turning</div><div>${(() => { const r = turning(sk); return `${TURN_NAME[r.mode] || esc(cap1(r.mode))}${r.mode === 'hold' || !r.rpm ? '' : ` · ${r.rpm} turns a minute`}`; })()}</div><div>Heat on the food</div><div>${heatWord(heatQ(sk, s))} · coals at ${Math.round(s.m.T)} °C</div>`;
     h += `${P.target ? `<div>Browned</div><div>${Math.round(sk.brown * 100)}%</div>` : ''}<div>Time on the fire</div><div>${mmss(sk.t)} <span class="muted">(never longer than ${sk.prof.maxMin} min)</span></div></div>`;
     if (s && cooking(sk) && !s.m.out) {
       const curMode = sk.override?.mode ?? ph.mode;
       h += `<h3>Change this skewer now</h3>
       <label>Height above the coals: <b id="hv">${sk.override?.height ?? ph.height}</b> mm <span class="muted">· lower is hotter</span></label><input id="hs" aria-label="Height above the coals" type="range" min="${PH_LIM.height[0]}" max="250" step="5" value="${sk.override?.height ?? ph.height}">
-      ${cutsOn.has('shared_rotation') && leadOn(s.m) !== sk ? `<p class="cutnote">Turning is shared by all 4 skewers on this grill, because the cost cut <b>One turning motor per grill</b> is on. The first skewer on the grill sets it.</p><div class="row">` : `<label>Turning speed: <b id="rv">${sk.override?.rpm ?? ph.rpm}</b> turns a minute${cutsOn.has('shared_rotation') ? ' <span class="muted">(sets the whole grill)</span>' : ''}</label><input id="rs" aria-label="Turning speed" type="range" min="0" max="10" step="0.5" value="${sk.override?.rpm ?? ph.rpm}">
-      <div class="row"><select id="ms" aria-label="How it turns">${['continuous', 'step', 'oscillate', 'hold'].map((m) => `<option value="${m}" ${m === curMode ? 'selected' : ''}>${TURN_NAME[m]}</option>`).join('')}</select>`}
+      <label>Turning speed: <b id="rv">${sk.override?.rpm ?? ph.rpm}</b> turns a minute</label><input id="rs" aria-label="Turning speed" type="range" min="0" max="10" step="0.5" value="${sk.override?.rpm ?? ph.rpm}">
+      <div class="row"><select id="ms" aria-label="How it turns">${['continuous', 'step', 'oscillate', 'hold'].map((m) => `<option value="${m}" ${m === curMode ? 'selected' : ''}>${TURN_NAME[m]}</option>`).join('')}</select>
       <button id="rst">Back to the recipe</button><button id="fin">Take it off now</button></div>
       <p class="muted">Normally the recipe sets all of this (Recipes tab). Change it here only to try something on this one skewer.</p>`;
     }
